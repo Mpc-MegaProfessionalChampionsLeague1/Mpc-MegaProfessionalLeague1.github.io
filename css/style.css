@@ -690,3 +690,100 @@ body {
     color: #cd7f32;
     border-color: #cd7f32;
 }
+
+
+/* ==========================================
+   1. ПЛАВНОЕ ПОЯВЛЕНИЕ (FADE IN UP)
+   ========================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Применяем к карточкам и блокам */
+.glass-card, .match-card, .player-row, .news-item, .team-card, .hltv-table-wrapper {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0; /* Изначально скрыто, анимация покажет */
+}
+
+/* Задержки для эффекта "каскада" (чтобы появлялись по очереди) */
+.glass-card:nth-child(1) { animation-delay: 0.1s; }
+.glass-card:nth-child(2) { animation-delay: 0.2s; }
+.glass-card:nth-child(3) { animation-delay: 0.3s; }
+.match-card:nth-child(1) { animation-delay: 0.1s; }
+.match-card:nth-child(2) { animation-delay: 0.2s; }
+.match-card:nth-child(3) { animation-delay: 0.3s; }
+.match-card:nth-child(4) { animation-delay: 0.4s; }
+.match-card:nth-child(5) { animation-delay: 0.5s; }
+
+/* ==========================================
+   2. ПЛАВНЫЕ HOVER-ЭФФЕКТЫ
+   ========================================== */
+.match-card, .team-card, .player-row {
+    transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                box-shadow 0.25s ease, 
+                border-color 0.25s ease !important;
+}
+
+.match-card:hover, .team-card:hover {
+    transform: translateY(-4px) scale(1.01) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(200, 255, 0, 0.1) !important;
+    border-color: var(--accent) !important;
+    z-index: 10;
+}
+
+.player-row:hover {
+    transform: translateX(5px) !important;
+    background: var(--surface-2) !important;
+}
+
+/* Кнопки */
+button, .nav-btn, .tab-btn {
+    transition: all 0.2s ease-in-out !important;
+}
+button:hover, .nav-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.2);
+}
+
+/* ==========================================
+   3. СКАНЛАЙН (CRT-ЭФФЕКТ)
+   ========================================== */
+@keyframes scanline {
+    0% { transform: translateY(-100vh); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 10px;
+    background: linear-gradient(to bottom, transparent, rgba(200,255,0,0.1), transparent);
+    animation: scanline 8s linear infinite;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+/* ==========================================
+   4. МИГАЮЩИЙ КУРСОР (Эффект терминала)
+   ========================================== */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Если хочешь добавить мигающий курсор в заголовки */
+.terminal-cursor::after {
+    content: '_';
+    animation: blink 1s step-end infinite;
+    color: var(--accent);
+    font-weight: 800;
+}
