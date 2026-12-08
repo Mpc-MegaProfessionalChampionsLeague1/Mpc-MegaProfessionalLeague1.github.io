@@ -301,3 +301,66 @@ body {
 /* Для турниров */
 .prize-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .prize-card { background: var(--surface-2); padding: 15px; border: 1px solid var(--border); text-align: center; border-radius: 2px; }
+
+
+/* ============================================
+   ИСПРАВЛЕНИЕ СЕТКИ ГЛАВНОЙ СТРАНИЦЫ
+   ============================================ */
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr; /* Левая, Центр, Правая колонки */
+    gap: 16px;
+    align-items: start; /* Чтобы колонки не растягивались по высоте самой длинной */
+}
+
+/* Адаптив для планшетов и телефонов */
+@media (max-width: 1100px) {
+    .main-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Исправление белых кнопок в настройках (кнопки Игроки/Команды) */
+.sub-nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 8px 16px;
+    font-weight: 600;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.15s;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 0;
+}
+.sub-nav-btn:hover {
+    color: var(--accent);
+}
+.sub-nav-btn.active {
+    background: var(--surface-2);
+    color: var(--accent);
+}
+
+/* Исправление карточек игроков в рейтинге (чтобы не были узкими) */
+.player-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    transition: 0.15s;
+    cursor: pointer;
+    gap: 10px;
+}
+.player-row:hover {
+    background: var(--surface-2);
+}
