@@ -13,7 +13,24 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
 
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=52">
+    <link rel="stylesheet" href="css/style.css?v=51">
+    <style>
+        .team-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 12px 16px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 12px; border-radius: 6px; }
+        .team-card:hover { transform: translateX(4px); background: var(--surface-2); border-left-color: var(--accent); }
+        .transfer-row { display: flex; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--border); transition: 0.15s; }
+        .transfer-row:hover { background: var(--surface-2); }
+        .transfer-row:last-child { border-bottom: none; }
+        .transfer-photo { width: 40px; height: 40px; border-radius: 4px; background: var(--bg); border: 1px solid #777; overflow: hidden; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; }
+        .transfer-photo .team-bg { position: absolute; width: 80%; height: 80%; opacity: 0.3; z-index: 1; object-fit: contain; }
+        .transfer-photo .player-img { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
+        .transfer-name { flex: 1; margin-left: 10px; font-weight: 600; font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .transfer-arrow { color: var(--dim); margin: 0 8px; font-size: 12px; }
+        .transfer-logo { width: 40px; height: 40px; padding: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .transfer-logo img { width: 100%; height: 100%; object-fit: contain; }
+        
+        #heroBanner { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent); padding: 24px 30px; display: flex; align-items: center; gap: 24px; position: relative; overflow: hidden; margin-bottom: 16px; border-radius: 8px; transition: transform 0.1s ease; transform-style: preserve-3d; }
+        #settingsPanel { display: none; position: absolute; top: 60px; right: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8); width: 250px; flex-direction: column; gap: 12px; }
+    </style>
 </head>
 <body class="theme-terminal">
 <div class="container">
@@ -113,21 +130,56 @@
 <script src="js/data.js"></script>
 <script src="js/mvp.js"></script>
 <script>
-    // ==========================================
-    // СИНХРОНИЗАЦИЯ ТЕМ
-    // ==========================================
-    function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
+    function toggleTheme() { 
+        document.body.classList.toggle('light'); 
+        document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; 
+    }
     let lang = 'ru';
-    function toggleLang() { lang = lang === 'ru' ? 'en' : 'ru'; document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU'; }
-    function toggleSettings() { const panel = document.getElementById('settingsPanel'); panel.style.display = panel.style.display === 'none' ? 'flex' : 'none'; }
-    function changeTheme(themeName) { localStorage.setItem('mpl_theme', themeName); document.body.className = themeName; location.reload(); }
-    function resetBg() { document.body.style.backgroundImage = 'none'; document.body.style.backgroundColor = 'var(--bg)'; localStorage.removeItem('mpl_bg'); document.getElementById('bgUpload').value = ''; }
-    document.getElementById('bgUpload').addEventListener('change', function(e) { const file = e.target.files[0]; if (file) { const reader = new FileReader(); reader.onload = function(event) { document.body.style.backgroundImage = `url(${event.target.result})`; document.body.style.backgroundSize = 'cover'; document.body.style.backgroundPosition = 'center'; localStorage.setItem('mpl_bg', event.target.result); }; reader.readAsDataURL(file); } });
-    window.addEventListener('DOMContentLoaded', () => { const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal'; document.body.className = savedTheme; const select = document.getElementById('themeSelect'); if (select) select.value = savedTheme; const savedBg = localStorage.getItem('mpl_bg'); if (savedBg) { document.body.style.backgroundImage = `url(${savedBg})`; document.body.style.backgroundSize = 'cover'; document.body.style.backgroundPosition = 'center'; } });
+    function toggleLang() { 
+        lang = lang === 'ru' ? 'en' : 'ru'; 
+        document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU'; 
+    }
+    function toggleSettings() { 
+        const panel = document.getElementById('settingsPanel'); 
+        panel.style.display = panel.style.display === 'none' ? 'flex' : 'none'; 
+    }
+    function changeTheme(themeName) { 
+        localStorage.setItem('mpl_theme', themeName); 
+        document.body.className = themeName; 
+        location.reload(); 
+    }
+    function resetBg() { 
+        document.body.style.backgroundImage = 'none'; 
+        document.body.style.backgroundColor = 'var(--bg)'; 
+        localStorage.removeItem('mpl_bg'); 
+        document.getElementById('bgUpload').value = ''; 
+    }
+    document.getElementById('bgUpload').addEventListener('change', function(e) { 
+        const file = e.target.files[0]; 
+        if (file) { 
+            const reader = new FileReader(); 
+            reader.onload = function(event) { 
+                document.body.style.backgroundImage = `url(${event.target.result})`; 
+                document.body.style.backgroundSize = 'cover'; 
+                document.body.style.backgroundPosition = 'center'; 
+                localStorage.setItem('mpl_bg', event.target.result); 
+            }; 
+            reader.readAsDataURL(file); 
+        } 
+    });
 
-    // ==========================================
-    // ДАННЫЕ
-    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
+        document.body.className = savedTheme; 
+        const select = document.getElementById('themeSelect'); if (select) select.value = savedTheme;
+        const savedBg = localStorage.getItem('mpl_bg'); 
+        if (savedBg) { 
+            document.body.style.backgroundImage = `url(${savedBg})`; 
+            document.body.style.backgroundSize = 'cover'; 
+            document.body.style.backgroundPosition = 'center'; 
+        }
+    });
+
     const tf2Roster = ['bomba69', 'Хомяк с авт', 'uxaxaxaxa', 'AFKE'];
     const magicRoster = ['abdalbek', 'Gonduras228', 'Adjiare Gudju', 'baksyhanovvand...'];
     const defaultImg = 'img/default.png';
@@ -187,8 +239,10 @@
         container.innerHTML = keys.map(id => {
             const m = matchData[id];
             const isLoss = m.loser.includes('Team 1');
+            
             const mvpData = calculateMatchMVP(m);
             let mvpText = mvpData ? `${mvpData.name} (${mvpData.k}-${mvpData.d})` : '—';
+            
             return `
                 <div class="match-card ${isLoss ? 'loss' : ''}" onclick="location.href='match.html?id=${id}'">
                     <div class="match-top"><span class="title">${m.title}</span><span class="date">${m.date} · ${m.score}</span></div>
@@ -205,12 +259,14 @@
 
     function renderSchedule() {
         const container = document.getElementById('scheduleList');
+        
         const scheduleData = [
             { date: "2 Янв", time: "14:00", match: "Вайлдкард (TBD vs TBD)", format: "BO1", tour: "MPL KICKOFF 2027" },
             { date: "2 Янв", time: "18:00", match: "Полуфинал 1 (TBD vs TBD)", format: "BO3", tour: "MPL KICKOFF 2027" },
             { date: "2 Янв", time: "19:00", match: "Полуфинал 2 (TBD vs TBD)", format: "BO3", tour: "MPL KICKOFF 2027" },
             { date: "3 Янв", time: "12:00", match: "Гранд-Финал (TBD vs TBD)", format: "BO5", tour: "MPL KICKOFF 2027" }
         ];
+
         container.innerHTML = scheduleData.map(item => {
             const link = `match.html?upcoming=true&format=${encodeURIComponent(item.format)}&tour=${encodeURIComponent(item.tour)}&date=${encodeURIComponent(item.date + " " + item.time)}`;
             return `
@@ -342,9 +398,9 @@
                 const displayVal = type === 'kd' ? p.kd : p.rating;
                 let teamLogo = fallbackSVG; if (tf2Roster.includes(p.name)) teamLogo = 'img/tf2.png'; else if (magicRoster.includes(p.name)) teamLogo = 'img/magic.png';
                 return `
-                <div class="player-row" onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'">
+                <div class="player-row" onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'" style="border-bottom:none; padding:6px 8px;">
                     <span class="rank">#${i+4}</span>
-                    <div class="player-avatar-mini">
+                    <div class="player-avatar-mini" style="width:30px; height:30px; border:1px solid #777; background:#1a1a1a; position:relative; overflow:hidden; border-radius:4px; display:flex; align-items:center; justify-content:center;">
                         <img src="${teamLogo}" style="position:absolute; width:80%; height:80%; opacity:0.3; z-index:1; object-fit:contain;"><img src="${defaultImg}" style="position:relative; z-index:2; width:100%; height:100%; object-fit:cover;">
                     </div>
                     <span class="pname ${p.you ? 'you' : ''}">${p.name}</span><span class="badge-kd">${displayVal.toFixed(2)}</span>
