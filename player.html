@@ -37,32 +37,6 @@
         .btn-steam:hover { background: #66c0f4; color: #000; box-shadow: 0 0 15px rgba(102, 192, 244, 0.4); }
         .btn-steam svg { width: 14px; height: 14px; fill: currentColor; }
 
-        /* КНОПКА PLAYER STATS (как на HLTV) */
-        .btn-player-stats {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 8px 16px;
-            font-family: var(--sans);
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 4px;
-            transition: 0.2s;
-            margin-top: 10px;
-            width: fit-content;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .btn-player-stats:hover {
-            background: var(--accent);
-            color: #000;
-            border-color: var(--accent);
-        }
-
         .hltv-info-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .hltv-info-table td { padding: 6px 0; border-bottom: 1px solid var(--border); }
         .hltv-info-table td:first-child { color: var(--muted); width: 140px; }
@@ -338,6 +312,17 @@
                 <div class="hltv-profile-photo">
                     <img src="${teamLogo}" class="bg-logo">
                     <img src="${defaultImg}" class="player">
+                    
+                    <!-- КНОПКА PLAYER STATS (КАК НА СКРИНШОТЕ) -->
+                    <a href="player-stats.html?name=${encodeURIComponent(player.name)}" 
+                       style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 10; 
+                              background: rgba(0,0,0,0.8); border: 1px solid var(--border-2); color: var(--text); 
+                              padding: 6px 12px; border-radius: 4px; font-family: var(--mono); font-size: 11px; 
+                              text-decoration: none; text-transform: uppercase; font-weight: 700; transition: 0.2s;"
+                       onmouseover="this.style.background='var(--accent)'; this.style.color='#000';"
+                       onmouseout="this.style.background='rgba(0,0,0,0.8)'; this.style.color='var(--text)';">
+                        Player stats
+                    </a>
                 </div>
                 <div class="hltv-profile-info">
                     <div class="hltv-profile-name">
@@ -356,9 +341,6 @@
                         <tr><td>Текущая команда</td><td><img src="${teamLogo}" style="width:16px; height:16px; display:inline-block; vertical-align:middle; margin-right:6px;" onerror="this.src='${shieldSVG}';"> ${teamName}</td></tr>
                         <tr><td>Место в топе (Rating)</td><td>#${rank}</td></tr>
                     </table>
-
-                    <!-- КНОПКА PLAYER STATS -->
-                    <a href="player-stats.html?name=${encodeURIComponent(player.name)}" class="btn-player-stats">Player stats</a>
                 </div>
             </div>
 
