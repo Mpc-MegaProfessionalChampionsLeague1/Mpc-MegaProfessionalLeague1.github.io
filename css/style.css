@@ -1,66 +1,23 @@
 /* ============================================
-   MPL — CORE STYLE (СИСТЕМА ТЕМ)
+   MPL — ЧИСТЫЙ СТИЛЬ (БЕЗ КОНФЛИКТОВ)
    ============================================ */
-
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    /* Базовые значения по умолчанию (Тема Terminal) */
-    --bg:        #0a0a0a;
-    --surface:   #101010;
+    --bg: #0a0a0a;
+    --surface: #101010;
     --surface-2: #161616;
-    --border:    #262626;
-    --border-2:  #3a3a3a;
-    --text:      #e8e8e8;
-    --muted:     #737373;
-    --dim:       #4a4a4a;
-    --accent:    #c8ff00; 
-    --accent-dim:#8fb800;
-    --danger:    #ff3b3b;
-    --success:   #00ff88;
-    --warning:   #ffb020;
-    --mono:      'JetBrains Mono', ui-monospace, monospace;
-    --sans:      'Inter', -apple-system, sans-serif;
+    --border: #262626;
+    --border-2: #3a3a3a;
+    --text: #e8e8e8;
+    --muted: #737373;
+    --dim: #4a4a4a;
+    --accent: #c8ff00; 
+    --danger: #ff3b3b;
+    --success: #00ff88;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
 }
-
-/* ============================================
-   ПЕРЕОПРЕДЕЛЕНИЕ ТЕМ (КЛАССЫ НА BODY)
-   ============================================ */
-
-body.theme-terminal {
-    --bg: #0a0a0a; --surface: #101010; --surface-2: #161616; --border: #262626; --border-2: #3a3a3a;
-    --text: #e8e8e8; --muted: #737373; --dim: #4a4a4a; --accent: #c8ff00; --accent-dim: #8fb800; --success: #00ff88; --danger: #ff3b3b;
-}
-
-body.theme-cyberpunk {
-    --bg: #0b0c10; --surface: #15171e; --surface-2: #1f232c; --border: #2e3440; --border-2: #4a5a6e;
-    --text: #f0f4f8; --muted: #8b9bb0; --dim: #4a5a6e; --accent: #ff0055; --accent-dim: #b3003b; --success: #00d2ff; --danger: #ff3b3b;
-}
-
-body.theme-ocean {
-    --bg: #050a15; --surface: #0a1428; --surface-2: #0f1c38; --border: #1a2c4e; --border-2: #2a4a7a;
-    --text: #e0e8f0; --muted: #6e8fb0; --dim: #3a5a7a; --accent: #00d2ff; --accent-dim: #0093b3; --success: #00ff88; --danger: #ff3b3b;
-}
-
-body.theme-blood {
-    --bg: #0d0404; --surface: #160707; --surface-2: #240c0c; --border: #3a1414; --border-2: #5e2020;
-    --text: #f0e6e6; --muted: #9e7373; --dim: #5e3a3a; --accent: #ff3b3b; --accent-dim: #b32929; --success: #ffb020; --danger: #c0392b;
-}
-
-body.theme-matrix {
-    --bg: #000000; --surface: #050505; --surface-2: #0a0a0a; --border: #112211; --border-2: #1b3b1b;
-    --text: #00ff41; --muted: #008f11; --dim: #004d0a; --accent: #00ff41; --accent-dim: #00b32e; --success: #00ff88; --danger: #ff3b3b;
-}
-
-/* Светлая тема (если она нужна) */
-body.light {
-    --bg: #f5f5f7; --surface: #ffffff; --surface-2: #f0f0f2; --border: #e0e0e5; --border-2: #d0d0d5;
-    --text: #1a1a1a; --muted: #666666; --dim: #999999; --accent: #5e6ad2; --success: #00b359; --danger: #ff3b3b;
-}
-
-/* ============================================
-   БАЗОВЫЕ СТИЛИ
-   ============================================ */
 
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior: smooth; }
@@ -69,12 +26,9 @@ body {
     font-family: var(--sans);
     background: var(--bg);
     color: var(--text);
-    font-feature-settings: "tnum" 1, "cv11" 1;
-    -webkit-font-smoothing: antialiased;
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    transition: background 0.3s ease, color 0.3s ease;
 }
 
 .container {
@@ -83,374 +37,87 @@ body {
     padding: 0 20px;
 }
 
-/* Скроллбар */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
-
 /* ============================================
-   HEADER И NAV
+   СЕТКА ГЛАВНОЙ СТРАНИЦЫ (ИСПРАВЛЕНИЕ!)
    ============================================ */
-
-.header {
-    position: sticky; top: 0; z-index: 100;
-    background: var(--bg); border-bottom: 2px solid var(--border);
-    padding: 14px 20px; display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 -20px;
-    transition: background 0.3s ease, border-color 0.3s ease;
-}
-
-.logo h1 {
-    font-family: var(--mono); font-size: 22px; font-weight: 800;
-    color: var(--text); cursor: pointer; letter-spacing: -1px;
-    transition: color 0.15s; display: inline-flex; align-items: center; gap: 6px;
-}
-.logo h1:hover { color: var(--accent); }
-.logo small { font-family: var(--sans); font-size: 11px; color: var(--muted); font-weight: 400; margin-left: 8px; }
-
-.header-right { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); flex-wrap: wrap; }
-.header-right .status { background: var(--success); color: #000; padding: 3px 10px; font-weight: 800; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; border-radius: 4px; }
-
-.theme-toggle, .lang-toggle {
-    background: transparent; border: 1px solid var(--border-2); color: var(--text);
-    padding: 5px 12px; cursor: pointer; font-size: 11px; font-family: var(--mono);
-    font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
-    transition: 0.15s; border-radius: 4px;
-}
-.theme-toggle:hover, .lang-toggle:hover { background: var(--accent); color: #000; border-color: var(--accent); }
-
-.nav { display: flex; gap: 0; margin: 20px 0; border: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; border-radius: 4px; }
-.nav-btn {
-    background: transparent; border: none; border-right: 1px solid var(--border);
-    color: var(--muted); padding: 12px 22px; font-weight: 600; font-size: 12px;
-    cursor: pointer; transition: 0.15s; font-family: var(--mono);
-    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-    text-transform: uppercase; letter-spacing: 0.5px;
-}
-.nav-btn:last-child { border-right: none; }
-.nav-btn:hover { color: var(--accent); background: var(--surface-2); }
-.nav-btn.active { background: var(--accent); color: #000; font-weight: 800; }
-
-/* ============================================
-   КАРТОЧКИ И БЛОКИ
-   ============================================ */
-
-.glass-card {
-    background: var(--surface); border: 1px solid var(--border);
-    padding: 20px; border-radius: 4px; transition: 0.2s; position: relative;
-}
-.glass-card:hover { border-color: var(--border-2); }
-
-.panel-title {
-    font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--text);
-    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    text-transform: uppercase; letter-spacing: 1px;
-}
-.panel-title span { color: var(--muted); font-weight: 400; font-size: 10px; font-family: var(--sans); text-transform: none; letter-spacing: 0; }
-
-/* ============================================
-   ЭЛЕМЕНТЫ МАТЧЕЙ И ИГРОКОВ
-   ============================================ */
-
-.badge-kd {
-    background: var(--surface-2); border: 1px solid var(--border-2);
-    padding: 2px 8px; font-size: 11px; font-weight: 700; font-family: var(--mono);
-    min-width: 44px; text-align: center; color: var(--text); border-radius: 2px;
-}
-.badge-kd.gold { background: var(--accent); color: #000; border-color: var(--accent); }
-.badge-kd.silver { background: #d0d0d0; color: #000; border-color: #d0d0d0; }
-.badge-kd.bronze { background: #cd7f32; color: #000; border-color: #cd7f32; }
-.badge-kd.red { background: var(--danger); color: #fff; border-color: var(--danger); }
-
-.scroll-area { max-height: 520px; overflow-y: auto; padding-right: 4px; }
-
-.match-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-left: 3px solid var(--accent); padding: 12px 16px; cursor: pointer;
-    transition: 0.15s; user-select: none; border-radius: 2px;
-}
-.match-card:hover { background: var(--surface-2); border-left-color: var(--accent); transform: translateX(3px); }
-.match-card.loss { border-left-color: var(--danger); }
-
-.match-card .match-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
-.match-card .match-top .title { font-family: var(--mono); font-weight: 700; font-size: 12px; color: var(--text); text-transform: uppercase; letter-spacing: 0.5px; }
-.match-card .match-top .date { color: var(--muted); font-size: 10px; font-family: var(--mono); }
-
-.match-card .match-teams { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; margin-top: 6px; }
-.match-card .match-teams .team { display: flex; align-items: center; gap: 6px; }
-.match-card .match-teams .team .name { font-weight: 600; font-size: 12px; }
-.match-card .match-teams .team .score { font-family: var(--mono); font-weight: 800; font-size: 16px; min-width: 24px; text-align: center; }
-.match-card .match-teams .team.win .score { color: var(--success); }
-.match-card .match-teams .team.loss .score { color: var(--danger); }
-.match-card .match-teams .vs { color: var(--dim); font-weight: 700; font-size: 10px; font-family: var(--mono); }
-
-.match-card .match-stats-row { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 10px; color: var(--muted); font-family: var(--mono); }
-.match-card .match-stats-row b { color: var(--text); }
-.match-card .match-stats-row .mvp { color: var(--accent); }
-.match-card .match-stats-row .bad { color: var(--danger); }
-
-.player-row {
-    display: flex; align-items: center; padding: 8px 10px; transition: 0.15s;
-    cursor: pointer; gap: 10px; border-bottom: 1px solid var(--border); font-size: 12px; border-radius: 2px;
-}
-.player-row:hover { background: var(--surface-2); border-bottom-color: var(--accent); }
-.player-row .rank { font-family: var(--mono); font-weight: 700; font-size: 12px; min-width: 26px; color: var(--muted); }
-.player-row .rank.gold { color: var(--accent); font-weight: 800; }
-.player-row .rank.silver { color: #d0d0d0; }
-.player-row .rank.bronze { color: #cd7f32; }
-
-.player-avatar-mini {
-    width: 30px; height: 30px; background: var(--surface-2); border: 1px solid var(--border-2);
-    display: flex; align-items: center; justify-content: center; font-family: var(--mono);
-    font-size: 12px; font-weight: 800; color: var(--accent); flex-shrink: 0; overflow: hidden; border-radius: 2px;
-}
-.player-avatar-mini img { width: 100%; height: 100%; object-fit: cover; }
-
-.player-row .pname { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
-.player-row .pname.you { color: var(--accent); }
-.player-row .pstats { display: flex; gap: 6px; font-size: 11px; color: var(--muted); font-family: var(--mono); }
-
-/* ============================================
-   ФИЛЬТРЫ И НОВОСТИ
-   ============================================ */
-
-.filter-section { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.filter-section select, .filter-section input {
-    background: var(--surface); border: 1px solid var(--border-2); color: var(--text);
-    padding: 8px 14px; font-size: 12px; outline: none; font-family: var(--mono);
-    border-radius: 2px; transition: 0.15s;
-}
-.filter-section select:focus, .filter-section input:focus { border-color: var(--accent); }
-.filter-section select option { background: var(--bg); color: var(--text); }
-.filter-section .search-input { flex: 1; min-width: 150px; }
-
-.news-item {
-    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-    padding: 12px 16px; transition: 0.15s; cursor: pointer; border-radius: 2px;
-}
-.news-item:hover { background: var(--surface-2); transform: translateX(3px); }
-.news-item .news-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
-.news-item .news-title { font-weight: 700; font-size: 13px; color: var(--text); }
-.news-item .news-meta { font-size: 10px; color: var(--muted); display: flex; align-items: center; gap: 8px; font-family: var(--mono); }
-.news-item .news-meta .author { color: var(--accent); }
-.news-item .news-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
-
-/* ============================================
-   СЕТКИ
-   ============================================ */
-
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
-.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-@media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 500px) { .grid-3 { grid-template-columns: 1fr; } }
-
-/* ============================================
-   ФУТЕР И ЗАГОЛОВКИ
-   ============================================ */
-
-.footer {
-    margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
-    text-align: center; font-size: 11px; color: var(--dim);
-    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px;
-}
-.footer b { color: var(--accent); }
-
-.page-title { font-family: var(--mono); font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 6px; letter-spacing: -0.5px; }
-.page-subtitle { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
-
-/* ============================================
-   ТАБЫ, КНОПКИ, ФОРМЫ (ОБЩИЕ)
-   ============================================ */
-
-.tabs-container { display: flex; gap: 0; margin-bottom: 20px; background: var(--surface); border: 1px solid var(--border); flex-wrap: wrap; border-radius: 2px; }
-.tab-btn { background: transparent; border: none; border-right: 1px solid var(--border); color: var(--muted); padding: 12px 22px; font-weight: 600; font-size: 12px; cursor: pointer; transition: 0.15s; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; }
-.tab-btn:last-child { border-right: none; }
-.tab-btn:hover { color: var(--accent); background: var(--surface-2); }
-.tab-btn.active { background: var(--accent); color: #000; font-weight: 800; }
-.tab-content { display: none; }
-.tab-content.active { display: block; animation: fadeUp 0.3s ease; }
-
-@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-.back-btn { display: inline-block; color: var(--muted); text-decoration: none; font-size: 12px; margin-bottom: 16px; transition: 0.15s; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; }
-.back-btn:hover { color: var(--accent); }
-
-.month-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 4px 12px; font-size: 10px; cursor: pointer; transition: 0.15s; font-family: var(--mono); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 2px; }
-.month-btn:hover { border-color: var(--accent); color: var(--accent); }
-.month-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 800; }
-
-/* ============================================
-   СПЕЦИАЛЬНЫЕ СТИЛИ ДЛЯ СТРАНИЦ
-   ============================================ */
-
-/* Для статистики (чтобы полоски винрейта были полосками) */
-.winrate-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; }
-.winrate-bar-bg { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
-.winrate-bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 1s ease-out; }
-
-/* Карточки для статистики */
-.stats-card { background: var(--surface); border-radius: 8px; padding: 14px 16px; text-align: center; border: 1px solid var(--border); }
-.stats-card .num { font-size: 28px; font-weight: 800; color: var(--accent); }
-.stats-card .num.good { color: var(--success); }
-.stats-card .num.bad { color: var(--danger); }
-.stats-card .label { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-/* Для турниров */
-.prize-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.prize-card { background: var(--surface-2); padding: 15px; border: 1px solid var(--border); text-align: center; border-radius: 2px; }
-
-
-/* ============================================
-   ИСПРАВЛЕНИЕ СЕТКИ ГЛАВНОЙ СТРАНИЦЫ
-   ============================================ */
-
 .main-grid {
     display: grid;
-    grid-template-columns: 1fr 1.6fr 1fr; /* Левая, Центр, Правая колонки */
+    grid-template-columns: 1fr 1.6fr 1fr;
     gap: 16px;
-    align-items: start; /* Чтобы колонки не растягивались по высоте самой длинной */
+    align-items: start; /* Это предотвращает растягивание колонок! */
 }
-
-/* Адаптив для планшетов и телефонов */
-@media (max-width: 1100px) {
-    .main-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 768px) {
-    .main-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Исправление белых кнопок в настройках (кнопки Игроки/Команды) */
-.sub-nav-btn {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    padding: 8px 16px;
-    font-weight: 600;
-    font-size: 11px;
-    cursor: pointer;
-    transition: 0.15s;
-    font-family: var(--mono);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border-radius: 0;
-}
-.sub-nav-btn:hover {
-    color: var(--accent);
-}
-.sub-nav-btn.active {
-    background: var(--surface-2);
-    color: var(--accent);
-}
-
-/* Исправление карточек игроков в рейтинге (чтобы не были узкими) */
-.player-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
-    transition: 0.15s;
-    cursor: pointer;
-    gap: 10px;
-}
-.player-row:hover {
-    background: var(--surface-2);
-}
-
+@media (max-width: 1100px) { .main-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px) { .main-grid { grid-template-columns: 1fr; } }
 
 /* ============================================
-   ИСПРАВЛЕНИЕ КАРТОЧЕК ИГРОКОВ (СПИСОК В РЕЙТИНГЕ)
+   КАРТОЧКИ И ИГРОКИ (ГЛАВНЫЙ ФИКС!)
    ============================================ */
+.glass-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.panel-title {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
 
 .scroll-area {
+    max-height: 520px;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    max-height: 520px;
-    overflow-y: auto;
-    padding-right: 4px;
 }
 
+/* Строка игрока (исправленная) */
 .player-row {
     display: flex !important;
-    flex-direction: row !important; /* Строго в строку */
+    flex-direction: row !important;
     align-items: center !important;
-    padding: 8px 10px !important;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 4px;
     gap: 10px;
-    transition: 0.15s;
+    padding: 8px 10px !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 4px !important;
     cursor: pointer;
-    width: 100%;
+    width: 100% !important;
+    box-sizing: border-box !important;
 }
+.player-row:hover { background: var(--surface-2) !important; border-color: var(--accent) !important; }
+.player-row .rank { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 24px; text-align: right; }
+.player-avatar-mini { width: 30px !important; height: 30px !important; border-radius: 4px !important; background: var(--surface-2) !important; border: 1px solid var(--border) !important; flex-shrink: 0 !important; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
+.player-avatar-mini img { width: 100%; height: 100%; object-fit: cover; }
+.player-row .pname { flex: 1 !important; font-weight: 600 !important; font-size: 13px !important; color: var(--text) !important; }
+.player-row .badge-kd { background: var(--surface-2) !important; border: 1px solid var(--border) !important; padding: 2px 8px !important; border-radius: 4px !important; font-family: var(--mono) !important; font-size: 11px !important; flex-shrink: 0 !important; }
 
-.player-row:hover {
-    background: var(--surface-2);
-    border-color: var(--accent);
-}
+/* Новости и Матчи */
+.news-item { border-left: 3px solid var(--accent); padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
+.match-card { border-left: 3px solid var(--accent); padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
+.match-card .match-teams { display: flex; justify-content: space-between; margin-top: 6px; }
+.match-card .team .score { font-family: var(--mono); font-weight: 800; font-size: 16px; color: var(--accent); }
 
-/* Место (цифра) */
-.player-row .rank {
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: 12px;
-    min-width: 24px;
-    color: var(--muted);
-    text-align: right;
+/* Кнопки навигации */
+.sub-nav-btn {
+    background: transparent; border: none; color: var(--muted);
+    padding: 8px 16px; font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; cursor: pointer; transition: 0.15s;
 }
+.sub-nav-btn:hover { color: var(--accent); }
+.sub-nav-btn.active { background: var(--surface-2); color: var(--accent); }
 
-/* Аватарка */
-.player-avatar-mini {
-    width: 30px;
-    height: 30px;
-    background: var(--surface-2);
-    border: 1px solid var(--border-2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    overflow: hidden;
-    border-radius: 4px;
-    position: relative;
-}
-
-.player-avatar-mini img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Никнейм */
-.player-row .pname {
-    flex: 1;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 13px;
-    color: var(--text);
-}
-
-/* Бейдж с K/D или рейтингом */
-.player-row .badge-kd {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 2px 6px;
-    font-size: 11px;
-    font-weight: 700;
-    font-family: var(--mono);
-    min-width: 44px;
-    text-align: center;
-    color: var(--text);
-    border-radius: 4px;
-    flex-shrink: 0;
-}
+/* Остальные мелочи */
+.header { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 2px solid var(--border); margin-bottom: 20px; }
+.nav { display: flex; border: 1px solid var(--border); margin-bottom: 20px; border-radius: 4px; }
+.nav-btn { padding: 12px 20px; text-decoration: none; color: var(--muted); font-family: var(--mono); font-size: 12px; border-right: 1px solid var(--border); }
+.nav-btn.active { background: var(--accent); color: #000; font-weight: 800; }
+.footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--dim); font-family: var(--mono); font-size: 11px; }
