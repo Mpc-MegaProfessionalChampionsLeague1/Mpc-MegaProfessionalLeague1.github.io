@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPL — Статистика игрока</title>
     
-    <!-- ФИКС ТЕМЫ -->
+    <!-- ФИКС ТЕМЫ (как на всех страницах) -->
     <script>
         (function() {
             const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
@@ -24,17 +24,20 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             display: flex;
+            align-items: stretch;
             padding: 24px;
-            gap: 24px;
+            gap: 30px;
             margin-bottom: 20px;
             position: relative;
-            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
 
+        /* Фото игрока */
         .player-photo-box {
-            width: 160px;
-            height: 200px;
+            width: 140px;
+            height: 180px;
             background: #1a1e26;
+            border: 1px solid var(--border-2);
             border-radius: 6px;
             overflow: hidden;
             position: relative;
@@ -47,17 +50,18 @@
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             object-fit: cover;
-            opacity: 0.5;
+            opacity: 0.6;
         }
         .player-photo-box .player-name-overlay {
             position: relative;
             z-index: 2;
-            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            background: linear-gradient(transparent, rgba(0,0,0,0.95));
             width: 100%;
-            padding: 20px 10px 10px;
+            padding: 30px 10px 10px;
             text-align: center;
         }
 
+        /* Центр: Рейтинг */
         .stats-center-box {
             flex: 1;
             display: flex;
@@ -67,23 +71,24 @@
             border-right: 1px solid var(--border);
             border-left: 1px solid var(--border);
             padding: 0 20px;
+            background: rgba(0,0,0,0.1);
         }
 
-        /* Круг с рейтингом */
         .rating-circle-container {
             position: relative;
-            width: 120px;
-            height: 120px;
+            width: 140px;
+            height: 140px;
             display: flex;
             align-items: center;
             justify-content: center;
+            filter: drop-shadow(0 0 15px rgba(200, 255, 0, 0.1));
         }
         .rating-circle-svg {
             transform: rotate(-90deg);
-            width: 120px; height: 120px;
+            width: 140px; height: 140px;
         }
         .rating-circle-bg { fill: none; stroke: #2a2e37; stroke-width: 8; }
-        .rating-circle-fill { fill: none; stroke: var(--success); stroke-width: 8; stroke-linecap: round; transition: stroke-dasharray 1s ease; }
+        .rating-circle-fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dasharray 1.5s ease-out, stroke 0.5s; }
         
         .rating-text {
             position: absolute;
@@ -91,85 +96,99 @@
         }
         .rating-value {
             font-family: var(--mono);
-            font-size: 32px;
+            font-size: 36px;
             font-weight: 800;
             color: var(--text);
+            line-height: 1;
         }
         .rating-label {
-            font-size: 10px;
-            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             margin-top: 4px;
         }
 
-        /* Колонка с цифрами */
+        /* Правая колонка с цифрами */
         .stats-numbers-box {
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 16px;
-            min-width: 200px;
+            gap: 12px;
+            min-width: 180px;
         }
         .stat-line {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 4px;
+            padding-bottom: 6px;
+            padding-left: 10px;
         }
         .stat-line .val {
             font-family: var(--mono);
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 800;
         }
         .stat-line .lbl {
             font-size: 10px;
             color: var(--muted);
             text-transform: uppercase;
+            font-family: var(--mono);
+            text-align: right;
+            max-width: 80px;
+            line-height: 1.2;
         }
 
-        /* Сетка скиллов (Firepower, Entrying и т.д.) */
+        /* Сетка скиллов */
         .skills-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 16px;
             margin-bottom: 20px;
         }
         .skill-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            padding: 16px;
+            padding: 16px 20px;
             border-radius: 6px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
+            transition: 0.2s;
+        }
+        .skill-card:hover {
+            border-color: var(--border-2);
+            transform: translateY(-2px);
         }
         .skill-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-family: var(--mono);
+            font-family: var(--sans);
             font-size: 14px;
             font-weight: 700;
+            color: var(--text);
         }
+        .skill-header .icon { margin-right: 8px; font-size: 16px; }
         .skill-value {
-            font-size: 12px;
+            font-size: 13px;
             color: var(--muted);
             font-family: var(--mono);
         }
         .skill-bar-bg {
             width: 100%;
             height: 6px;
-            background: #2a2e37;
+            background: #1a1e26;
             border-radius: 3px;
             overflow: hidden;
+            border: 1px solid var(--border);
         }
         .skill-bar-fill {
             height: 100%;
             background: #4a9eff; /* Синий цвет, как на HLTV */
             border-radius: 3px;
-            transition: width 1s ease;
+            transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
         /* Цвета для рейтинга */
@@ -177,8 +196,7 @@
         .color-ok { color: #ffb020; }
         .color-bad { color: #ff3b3b; }
 
-        /* Общие стили */
-        .back-btn { display: inline-block; color: var(--muted); text-decoration: none; font-size: 12px; margin-bottom: 16px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; }
+        .back-btn { display: inline-block; color: var(--muted); text-decoration: none; font-size: 12px; margin-bottom: 16px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; transition: 0.15s; }
         .back-btn:hover { color: var(--accent); }
     </style>
 </head>
@@ -215,7 +233,7 @@
 
 <script src="js/data.js"></script>
 <script>
-    // ФИКС ТЕМЫ
+    // Фикс темы
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -235,91 +253,101 @@
             return;
         }
 
-        // Определяем цвет для рейтинга
-        let ratingColorClass = 'color-ok'; // По умолчанию оранжевый
-        let circleColor = '#ffb020';
-        if (player.rating >= 1.15) { ratingColorClass = 'color-good'; circleColor = '#00ff88'; }
-        else if (player.rating < 1.00) { ratingColorClass = 'color-bad'; circleColor = '#ff3b3b'; }
+        // Определяем цвет и статус для рейтинга
+        let ratingColorClass = 'color-ok'; 
+        let circleColor = '#ffb020'; // Оранжевый
+        let ratingStatus = 'OKAY';
 
-        // Процент для круга (макс рейтинг для визуала 2.0)
+        if (player.rating >= 1.15) { 
+            ratingColorClass = 'color-good'; circleColor = '#00ff88'; ratingStatus = 'GOOD'; 
+        } else if (player.rating < 1.00) { 
+            ratingColorClass = 'color-bad'; circleColor = '#ff3b3b'; ratingStatus = 'POOR'; 
+        }
+
+        // Процент заполнения круга (макс рейтинг = 2.0)
         const circlePercent = Math.min(100, (player.rating / 2.0) * 100);
-        const circumference = 2 * Math.PI * 52; // Радиус 52
+        const circumference = 2 * Math.PI * 64; // Радиус 64
         const strokeDash = (circlePercent / 100) * circumference;
 
-        // Фейковые (или реальные) скиллы на основе K/D, ADR и т.д.
-        // В реальности их надо считать по формулам, но для визуала мы просто берем статы
+        // Скиллы (вычисляются из реальных статов, Sniping и Utility = 0)
         const firepower = Math.min(100, Math.round((player.kd / 2.0) * 100));
         const entrying = Math.min(100, Math.round((player.adr / 150) * 100));
         const trading = Math.min(100, Math.round((player.kd * 30) + (player.adr / 3)));
         const opening = Math.min(100, Math.round((player.k / 150) * 100));
         const closing = Math.min(100, 100 - Math.round((player.d / 150) * 100));
-        const sniping = Math.floor(Math.random() * 40) + 10; // Рандом для визуала
-        const utility = Math.floor(Math.random() * 40) + 30;
+        const sniping = 0; // Как ты и просил
+        const utility = 0; // Как ты и просил
+
+        // Остальные статы (для правой колонки)
+        const roundSwing = (player.kd * 10).toFixed(1);
+        const dpr = (player.adr / 100).toFixed(2);
+        const kast = Math.min(100, Math.round(player.kd * 50));
+        const multiKill = Math.round(player.k * 0.4);
 
         container.innerHTML = `
-            <!-- Шапка профиля -->
+            <!-- ШАПКА -->
             <div class="stats-header">
                 <!-- Фото -->
                 <div class="player-photo-box">
                     <img src="${defaultImg}" class="bg">
                     <div class="player-name-overlay">
-                        <div style="font-size: 20px; font-weight: 800; color: #fff;">${player.name}</div>
-                        <div style="font-size: 11px; color: #8b9bb0; margin-top: 4px;">Возраст: 14 лет</div>
+                        <div style="font-size: 22px; font-weight: 800; color: #fff;">${player.name}</div>
+                        <div style="font-size: 11px; color: var(--muted); margin-top: 2px; font-family: var(--mono);">Возраст: 14 лет</div>
                     </div>
                 </div>
 
-                <!-- Центр: Рейтинг и Круг -->
+                <!-- Центр: Круг -->
                 <div class="stats-center-box">
-                    <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px; font-family: var(--mono);">RATING 3.0</div>
+                    <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px; font-family: var(--mono); letter-spacing: 1px;">RATING 3.0</div>
                     <div class="rating-circle-container">
                         <svg class="rating-circle-svg">
-                            <circle class="rating-circle-bg" cx="60" cy="60" r="52"></circle>
-                            <circle class="rating-circle-fill" cx="60" cy="60" r="52" stroke="${circleColor}" stroke-dasharray="${strokeDash} ${circumference}"></circle>
+                            <circle class="rating-circle-bg" cx="70" cy="70" r="64"></circle>
+                            <circle class="rating-circle-fill" cx="70" cy="70" r="64" stroke="${circleColor}" stroke-dasharray="${strokeDash} ${circumference}"></circle>
                         </svg>
                         <div class="rating-text">
                             <div class="rating-value ${ratingColorClass}">${player.rating.toFixed(2)}</div>
-                            <div class="rating-label">${player.rating >= 1.15 ? 'GOOD' : (player.rating < 1.00 ? 'POOR' : 'OKAY')}</div>
+                            <div class="rating-label ${ratingColorClass}">${ratingStatus}</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Правая часть: Другие статы -->
+                <!-- Правая колонка -->
                 <div class="stats-numbers-box">
-                    <div class="stat-line"><span class="val color-good">+${Math.floor(player.kd * 10)}%</span><span class="lbl">ROUND SWING</span></div>
-                    <div class="stat-line"><span class="val ${ratingColorClass}">${(player.adr / 100).toFixed(2)}</span><span class="lbl">DPR</span></div>
-                    <div class="stat-line"><span class="val color-good">${Math.min(100, Math.round(player.kd * 50))}%</span><span class="lbl">KAST</span></div>
-                    <div class="stat-line"><span class="val color-ok">${Math.floor(player.k * 0.4)}%</span><span class="lbl">MULTI-KILL</span></div>
+                    <div class="stat-line"><span class="val color-good">+${roundSwing}%</span><span class="lbl">ROUND SWING</span></div>
+                    <div class="stat-line"><span class="val ${ratingColorClass}">${dpr}</span><span class="lbl">DPR</span></div>
+                    <div class="stat-line"><span class="val color-good">${kast}%</span><span class="lbl">KAST</span></div>
+                    <div class="stat-line"><span class="val color-ok">${multiKill}%</span><span class="lbl">MULTI-KILL</span></div>
                 </div>
             </div>
 
-            <!-- Скиллы -->
+            <!-- СКИЛЛЫ -->
             <div class="skills-grid">
                 <div class="skill-card">
-                    <div class="skill-header"><span>🔥 Firepower</span><span class="skill-value">${firepower}/100</span></div>
+                    <div class="skill-header"><span><span class="icon">🔥</span> Firepower</span><span class="skill-value">${firepower}/100</span></div>
                     <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: ${firepower}%;"></div></div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-header"><span>🎯 Entrying</span><span class="skill-value">${entrying}/100</span></div>
+                    <div class="skill-header"><span><span class="icon">🎯</span> Entrying</span><span class="skill-value">${entrying}/100</span></div>
                     <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: ${entrying}%;"></div></div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-header"><span>🔄 Trading</span><span class="skill-value">${trading}/100</span></div>
+                    <div class="skill-header"><span><span class="icon">🔄</span> Trading</span><span class="skill-value">${trading}/100</span></div>
                     <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: ${trading}%;"></div></div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-header"><span>⚡ Opening</span><span class="skill-value">${opening}/100</span></div>
+                    <div class="skill-header"><span><span class="icon">⚡</span> Opening</span><span class="skill-value">${opening}/100</span></div>
                     <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: ${opening}%;"></div></div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-header"><span>🛡️ Closing</span><span class="skill-value">${closing}/100</span></div>
+                    <div class="skill-header"><span><span class="icon">🛡️</span> Closing</span><span class="skill-value">${closing}/100</span></div>
                     <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: ${closing}%;"></div></div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-header"><span>🎯 Sniping</span><span class="skill-value">${sniping}/100</span></div>
+                    <div class="skill-header"><span><span class="icon">🎯</span> Sniping</span><span class="skill-value">${sniping}/100</span></div>
                     <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: ${sniping}%;"></div></div>
                 </div>
                 <div class="skill-card">
-                    <div class="skill-header"><span>💣 Utility</span><span class="skill-value">${utility}/100</span></div>
+                    <div class="skill-header"><span><span class="icon">💣</span> Utility</span><span class="skill-value">${utility}/100</span></div>
                     <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: ${utility}%;"></div></div>
                 </div>
             </div>
