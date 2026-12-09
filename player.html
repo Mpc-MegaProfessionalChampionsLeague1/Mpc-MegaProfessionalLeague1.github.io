@@ -5,19 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPL — Профиль игрока</title>
     
-    <!-- ФИКС ВСПЫШКИ ТЕМЫ -->
+    <!-- ФИКС ТЕМЫ (ставим класс на body) -->
     <script>
         (function() {
             const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
-            document.documentElement.className = savedTheme;
+            document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=52">
+    <link rel="stylesheet" href="css/style.css?v=55">
+    
     <style>
+        /* Твои стили для профиля (оставь как было) */
         .hltv-profile-header { background: var(--surface); border: 1px solid var(--border); display: flex; align-items: stretch; margin-bottom: 20px; border-radius: 4px; overflow: hidden; }
         .hltv-profile-photo { width: 180px; background: var(--bg); position: relative; display: flex; align-items: flex-end; }
         .hltv-profile-photo img.bg-logo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80%; height: 80%; opacity: 0.1; object-fit: contain; }
@@ -26,14 +28,7 @@
         
         .hltv-profile-name { font-size: 32px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
         
-        /* КНОПКА STEAM */
-        .btn-steam { 
-            position: absolute; top: 20px; right: 24px; display: inline-flex; align-items: center; gap: 8px; 
-            background: var(--surface-2); border: 1px solid #66c0f4; color: #66c0f4; 
-            padding: 6px 14px; font-family: var(--mono); font-size: 11px; font-weight: 700; 
-            text-decoration: none; text-transform: uppercase; letter-spacing: 1px; 
-            transition: 0.2s; border-radius: 4px;
-        }
+        .btn-steam { position: absolute; top: 20px; right: 24px; display: inline-flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid #66c0f4; color: #66c0f4; padding: 6px 14px; font-family: var(--mono); font-size: 11px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s; border-radius: 4px; }
         .btn-steam:hover { background: #66c0f4; color: #000; box-shadow: 0 0 15px rgba(102, 192, 244, 0.4); }
         .btn-steam svg { width: 14px; height: 14px; fill: currentColor; }
 
@@ -85,7 +80,6 @@
         .btn-stats { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 4px; font-size: 11px; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: 0.2s; float: right; padding: 4px 12px; }
         .btn-stats:hover { background: var(--accent); color: #000; border-color: var(--accent); }
 
-        #settingsPanel { display: none; position: absolute; top: 60px; right: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8); width: 250px; flex-direction: column; gap: 12px; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
@@ -108,31 +102,11 @@
         <div class="header-right">
             <span>📅 Май-Сентябрь 2026</span>
             <span class="status">● LIVE</span>
-            <button class="lang-toggle" onclick="toggleLang()" id="langBtn">EN</button>
             <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">◐</button>
-            <button class="theme-toggle" onclick="toggleSettings()" id="settingsBtn" title="Настройки">⚙️</button>
-            <div id="settingsPanel">
-                <div style="font-family:var(--mono); font-size:12px; font-weight:700; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:8px;">🎨 Настройки сайта</div>
-                <div>
-                    <div style="font-size:11px; color:var(--muted); margin-bottom:6px;">Тема оформления:</div>
-                    <select id="themeSelect" onchange="changeTheme(this.value)" style="width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); padding:6px; border-radius:4px; font-family:var(--mono); font-size:11px; cursor:pointer;">
-                        <option value="theme-terminal">Terminal (Зеленая)</option>
-                        <option value="theme-cyberpunk">Cyberpunk (Розовая)</option>
-                        <option value="theme-ocean">Ocean (Синяя)</option>
-                        <option value="theme-blood">Blood Moon (Красная)</option>
-                        <option value="theme-matrix">Matrix (Черно-зеленая)</option>
-                    </select>
-                </div>
-                <div>
-                    <div style="font-size:11px; color:var(--muted); margin-bottom:6px;">Свой фон (картинка):</div>
-                    <input type="file" id="bgUpload" accept="image/*" style="width:100%; font-size:10px; color:var(--text); background:var(--bg); border:1px solid var(--border); padding:4px; border-radius:4px; cursor:pointer;">
-                    <button onclick="resetBg()" style="width:100%; margin-top:6px; background:var(--surface-2); border:none; color:var(--text); padding:6px; border-radius:4px; font-size:10px; cursor:pointer;">Сбросить фон</button>
-                </div>
-            </div>
         </div>
     </div>
 
-<div id="nav-placeholder"></div>
+    <div id="nav-placeholder"></div>
     
     <div id="playerContent"></div>
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
@@ -142,20 +116,9 @@
 <script>
     // СИНХРОНИЗАЦИЯ ТЕМ
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
-    let lang = 'ru';
-    function toggleLang() { lang = lang === 'ru' ? 'en' : 'ru'; document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU'; }
-    function toggleSettings() { const panel = document.getElementById('settingsPanel'); panel.style.display = panel.style.display === 'none' ? 'flex' : 'none'; }
-    function changeTheme(themeName) { localStorage.setItem('mpl_theme', themeName); document.documentElement.className = themeName; location.reload(); }
-    function resetBg() { document.body.style.backgroundImage = 'none'; document.body.style.backgroundColor = 'var(--bg)'; localStorage.removeItem('mpl_bg'); document.getElementById('bgUpload').value = ''; }
-    document.getElementById('bgUpload').addEventListener('change', function(e) { const file = e.target.files[0]; if (file) { const reader = new FileReader(); reader.onload = function(event) { document.body.style.backgroundImage = `url(${event.target.result})`; document.body.style.backgroundSize = 'cover'; document.body.style.backgroundPosition = 'center'; localStorage.setItem('mpl_bg', event.target.result); }; reader.readAsDataURL(file); } });
-    
     window.addEventListener('DOMContentLoaded', () => { 
         const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal'; 
-        document.documentElement.className = savedTheme; 
-        const select = document.getElementById('themeSelect'); 
-        if (select) select.value = savedTheme; 
-        const savedBg = localStorage.getItem('mpl_bg'); 
-        if (savedBg) { document.body.style.backgroundImage = `url(${savedBg})`; document.body.style.backgroundSize = 'cover'; document.body.style.backgroundPosition = 'center'; } 
+        document.body.className = savedTheme; // Ставим класс на body!
     });
 
     // ЛОГИКА ПРОФИЛЯ
