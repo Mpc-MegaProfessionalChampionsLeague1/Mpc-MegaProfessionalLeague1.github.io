@@ -266,9 +266,20 @@
     const magicLogo = 'img/magic.png';
     const shieldSVG = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666'><path d='M12 2L2 22h20L12 2z'/></svg>`;
     
-    // Данные для фейкового отображения (потом заполнишь реальными)
+    // ДАННЫЕ ОБ ИГРОКАХ (Имена и возраст)
     const playerInfoExtra = {
-        'bomba69': { realName: 'Влад Братцев', age: 14, team: 'Team Fortress 2' }
+        'bomba69': { realName: 'Влад Братцев', age: 14, team: 'Team Fortress 2' },
+        'uxaxaxaxa': { realName: 'Иван Елизов', age: 14, team: 'Team Fortress 2' },
+        'Хомяк с авт': { realName: 'Олег Власов', age: 14, team: 'Team Fortress 2' },
+        'AFKE': { realName: 'Егор Кибирев', age: 14, team: 'Team Fortress 2' },
+        'Gonduras228': { realName: 'Илья Истомин', age: 14, team: 'Team Magic' },
+        'Adjiare Gudju': { realName: 'Марк Соколов', age: 15, team: 'Team Magic' },
+        'wadsf': { realName: 'Ардан Дамбиев', age: 14, team: 'Без команды' },
+        'abdalbek': { realName: 'Иван Кондаков', age: 14, team: 'Team Magic' },
+        'balchuqov_valera': { realName: 'Валера Бальчугов', age: 13, team: 'Без команды' },
+        'baksyhanovvand...': { realName: 'Вандан Бакшиханов', age: 14, team: 'Team Magic' },
+        'RUS_ENZO': { realName: 'Руслан Солодухин', age: 14, team: 'Без команды' },
+        'andrejlybisin3': { realName: 'Андрей Любишин', age: 14, team: 'Без команды' }
     };
 
     function renderStats() {
@@ -296,7 +307,7 @@
         else if (player.rating < 1.00) { ratingClass = 'color-bad'; ratingStatus = 'POOR'; ratingCircleColor = '#ff3b3b'; }
 
         const circlePercent = Math.min(100, (player.rating / 2.0) * 100);
-        const circumference = 2 * Math.PI * 62; // Радиус 62
+        const circumference = 2 * Math.PI * 62;
         const strokeDash = (circlePercent / 100) * circumference;
 
         // Скиллы
@@ -314,7 +325,7 @@
         const kast = Math.min(100, Math.round(player.kd * 50));
         const multiKill = Math.round(player.k * 0.4);
         const adrVal = Math.round(player.adr);
-        const kpr = (player.k / (player.matches * 25)).toFixed(2); // Примерный подсчет
+        const kpr = (player.k / (player.matches * 25)).toFixed(2);
 
         container.innerHTML = `
             <div class="stats-layout">
@@ -323,9 +334,7 @@
                     <div class="player-photo-large">
                         <img src="${defaultImg}" class="bg">
                         <div class="player-flags">
-                            <!-- Флаг (заглушка) -->
                             <div class="flag-icon" style="background: linear-gradient(to bottom, #fff 33%, #0039a6 33%, #0039a6 66%, #d52b1e 66%);"></div>
-                            <!-- Логотип команды -->
                             <div class="team-logo-icon">
                                 <img src="${teamLogo}" style="width: 20px; height: 20px; object-fit: contain;">
                             </div>
@@ -333,14 +342,13 @@
                     </div>
                     <div class="player-info-bottom">
                         <div class="nickname">${player.name}</div>
-                        <div class="real-name">${extra.realName}</div>
+                        <div class="real-name">${extra.realName} (${extra.age} лет)</div>
                         <a href="player.html?name=${encodeURIComponent(player.name)}" class="profile-btn">Player profile</a>
                     </div>
                 </div>
 
                 <!-- ПРАВАЯ КОЛОНКА (Статистика) -->
                 <div class="stats-main-side">
-                    <!-- Блок рейтинга -->
                     <div class="rating-block">
                         <div class="rating-circle-big">
                             <svg width="140" height="140">
@@ -388,50 +396,14 @@
                         </div>
                     </div>
 
-                    <!-- Скиллы -->
                     <div class="skills-section">
-                        <div class="skill-row">
-                            <div class="skill-icon">🔥</div>
-                            <div class="skill-name">Firepower</div>
-                            <div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${firepower}%;"></div></div>
-                            <div class="skill-value">${firepower}/100</div>
-                        </div>
-                        <div class="skill-row">
-                            <div class="skill-icon">🎯</div>
-                            <div class="skill-name">Entrying</div>
-                            <div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${entrying}%;"></div></div>
-                            <div class="skill-value">${entrying}/100</div>
-                        </div>
-                        <div class="skill-row">
-                            <div class="skill-icon">🔄</div>
-                            <div class="skill-name">Trading</div>
-                            <div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${trading}%;"></div></div>
-                            <div class="skill-value">${trading}/100</div>
-                        </div>
-                        <div class="skill-row">
-                            <div class="skill-icon">⚡</div>
-                            <div class="skill-name">Opening</div>
-                            <div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${opening}%;"></div></div>
-                            <div class="skill-value">${opening}/100</div>
-                        </div>
-                        <div class="skill-row">
-                            <div class="skill-icon">🛡️</div>
-                            <div class="skill-name">Closing</div>
-                            <div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${closing}%;"></div></div>
-                            <div class="skill-value">${closing}/100</div>
-                        </div>
-                        <div class="skill-row">
-                            <div class="skill-icon">🎯</div>
-                            <div class="skill-name">Sniping</div>
-                            <div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${sniping}%;"></div></div>
-                            <div class="skill-value">${sniping}/100</div>
-                        </div>
-                        <div class="skill-row">
-                            <div class="skill-icon">💣</div>
-                            <div class="skill-name">Utility</div>
-                            <div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${utility}%;"></div></div>
-                            <div class="skill-value">${utility}/100</div>
-                        </div>
+                        <div class="skill-row"><div class="skill-icon">🔥</div><div class="skill-name">Firepower</div><div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${firepower}%;"></div></div><div class="skill-value">${firepower}/100</div></div>
+                        <div class="skill-row"><div class="skill-icon">🎯</div><div class="skill-name">Entrying</div><div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${entrying}%;"></div></div><div class="skill-value">${entrying}/100</div></div>
+                        <div class="skill-row"><div class="skill-icon">🔄</div><div class="skill-name">Trading</div><div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${trading}%;"></div></div><div class="skill-value">${trading}/100</div></div>
+                        <div class="skill-row"><div class="skill-icon">⚡</div><div class="skill-name">Opening</div><div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${opening}%;"></div></div><div class="skill-value">${opening}/100</div></div>
+                        <div class="skill-row"><div class="skill-icon">🛡️</div><div class="skill-name">Closing</div><div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${closing}%;"></div></div><div class="skill-value">${closing}/100</div></div>
+                        <div class="skill-row"><div class="skill-icon">🎯</div><div class="skill-name">Sniping</div><div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${sniping}%;"></div></div><div class="skill-value">${sniping}/100</div></div>
+                        <div class="skill-row"><div class="skill-icon">💣</div><div class="skill-name">Utility</div><div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${utility}%;"></div></div><div class="skill-value">${utility}/100</div></div>
                     </div>
                 </div>
             </div>
