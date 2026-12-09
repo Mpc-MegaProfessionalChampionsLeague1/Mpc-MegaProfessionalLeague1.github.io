@@ -52,19 +52,19 @@
         .match-details-popover {
             display: none;
             position: absolute;
-            top: 100%; /* Появляется сразу под матчем */
+            top: 100%;
             left: 50%;
             transform: translateX(-50%);
             margin-top: 10px;
-            width: 350px; /* Чуть уже */
+            width: 360px;
             background: var(--surface);
             border: 1px solid var(--border-2);
             border-radius: 6px;
             padding: 14px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.9);
-            z-index: 9999 !important; /* Максимальный приоритет, чтобы перекрывать всё */
-            max-height: 400px; /* Ограничение по высоте */
-            overflow-y: auto; /* Скролл, если не влезает */
+            z-index: 9999 !important;
+            max-height: 400px;
+            overflow-y: auto;
         }
         .match-details-popover.active { display: block; animation: popIn 0.2s ease-out; }
         
@@ -244,7 +244,7 @@
         `;
     }
 
-    // ПАНЕЛЬ (ПОПОВЕР)
+    // ПАНЕЛЬ
     let currentMatchId = null;
     let activePopover = null;
 
@@ -267,6 +267,10 @@
         const popover = document.createElement('div');
         popover.className = 'match-details-popover active';
         popover.dataset.match = matchId;
+        
+        // ФИКС: Останавливаем всплытие клика на самом поповере, чтобы он не закрывался
+        popover.onclick = (e) => e.stopPropagation();
+        
         popover.innerHTML = `
             <div class="panel-header">
                 <div class="panel-teams">
@@ -315,7 +319,7 @@
 
         updateWinProbabilities();
         
-        // Прокручиваем страницу, чтобы поповер был виден (если он за пределами экрана)
+        // Прокручиваем страницу
         setTimeout(() => {
             popover.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 100);
