@@ -104,29 +104,30 @@
             gap: 16px;
         }
 
-        /* Блок рейтинга */
-        .rating-block {
+        /* Блок рейтинга (HLTV Style) */
+        .rating-block-hltv {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 6px;
             padding: 20px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: 30px;
             position: relative;
             overflow: hidden;
         }
-        .rating-block::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.03) 0%, transparent 60%);
-            pointer-events: none;
+        
+        /* Круг слева */
+        .rating-circle-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 140px;
         }
-
         .rating-circle-big {
             position: relative;
-            width: 140px; height: 140px;
+            width: 130px; height: 130px;
             display: flex; align-items: center; justify-content: center;
         }
         .rating-circle-big svg {
@@ -139,38 +140,41 @@
             position: absolute; text-align: center;
         }
         .rating-center-text .val {
-            font-size: 36px; font-weight: 800; color: #fff; line-height: 1;
+            font-size: 32px; font-weight: 800; color: #fff; line-height: 1;
             font-family: var(--mono);
         }
         .rating-center-text .lbl {
             font-size: 10px; color: var(--muted); text-transform: uppercase;
             letter-spacing: 1px; margin-top: 2px;
         }
+        .rating-status-text {
+            font-size: 11px; font-weight: 800; text-transform: uppercase;
+            margin-top: 8px; letter-spacing: 1px;
+        }
 
-        .rating-stats-grid {
-            display: flex;
-            gap: 20px;
+        /* Сетка цифр справа */
+        .rating-stats-grid-hltv {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px 30px;
             flex: 1;
-            justify-content: space-around;
         }
-        .rating-stat-item {
-            text-align: center;
+        .rating-stat-item-hltv {
+            text-align: left;
         }
-        .rating-stat-item .num {
-            font-size: 20px; font-weight: 800; color: #fff;
+        .rating-stat-item-hltv .num {
+            font-size: 22px; font-weight: 800; color: #fff;
             font-family: var(--mono); margin-bottom: 2px;
+            display: flex; align-items: center; gap: 5px;
         }
-        .rating-stat-item .lbl {
-            font-size: 9px; color: var(--muted); text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .rating-stat-item-hltv .lbl {
+            font-size: 10px; color: var(--muted); text-transform: uppercase;
+            letter-spacing: 0.5px; font-weight: 600;
         }
-        .rating-stat-item .status {
-            font-size: 9px; font-weight: 800; text-transform: uppercase;
+        .rating-stat-item-hltv .status {
+            font-size: 10px; font-weight: 800; text-transform: uppercase;
             margin-top: 2px;
         }
-        .status-good { color: #00ff88; }
-        .status-ok { color: #ffb020; }
-        .status-bad { color: #ff3b3b; }
 
         /* Скиллы */
         .skills-section {
@@ -211,9 +215,9 @@
         .color-good { color: #00ff88; }
         .color-ok { color: #ffb020; }
         .color-bad { color: #ff3b3b; }
-        .bar-good { background: #00ff88; }
-        .bar-ok { background: #ffb020; }
-        .bar-bad { background: #ff3b3b; }
+        .status-good { color: #00ff88; }
+        .status-ok { color: #ffb020; }
+        .status-bad { color: #ff3b3b; }
     </style>
 </head>
 <body>
@@ -294,7 +298,6 @@
             return;
         }
 
-        // Получаем доп инфу
         const extra = playerInfoExtra[player.name] || { realName: 'Имя Неизвестно', age: 14, team: 'Без команды' };
         const teamLogo = extra.team === 'Team Fortress 2' ? tf2Logo : (extra.team === 'Team Magic' ? magicLogo : shieldSVG);
 
@@ -307,7 +310,7 @@
         else if (player.rating < 1.00) { ratingClass = 'color-bad'; ratingStatus = 'POOR'; ratingCircleColor = '#ff3b3b'; }
 
         const circlePercent = Math.min(100, (player.rating / 2.0) * 100);
-        const circumference = 2 * Math.PI * 62;
+        const circumference = 2 * Math.PI * 60;
         const strokeDash = (circlePercent / 100) * circumference;
 
         // Скиллы
@@ -349,46 +352,49 @@
 
                 <!-- ПРАВАЯ КОЛОНКА (Статистика) -->
                 <div class="stats-main-side">
-                    <div class="rating-block">
-                        <div class="rating-circle-big">
-                            <svg width="140" height="140">
-                                <circle class="rating-circle-bg" cx="70" cy="70" r="62"></circle>
-                                <circle class="rating-circle-fill" cx="70" cy="70" r="62" stroke="${ratingCircleColor}" stroke-dasharray="${strokeDash} ${circumference}"></circle>
-                            </svg>
-                            <div class="rating-center-text">
-                                <div class="val ${ratingClass}">${player.rating.toFixed(2)}</div>
-                                <div class="lbl">RATING 3.0</div>
-                                <div class="status ${ratingClass}">${ratingStatus}</div>
+                    <!-- Блок рейтинга (HLTV Style) -->
+                    <div class="rating-block-hltv">
+                        <div class="rating-circle-side">
+                            <div class="rating-circle-big">
+                                <svg width="130" height="130">
+                                    <circle class="rating-circle-bg" cx="65" cy="65" r="60"></circle>
+                                    <circle class="rating-circle-fill" cx="65" cy="65" r="60" stroke="${ratingCircleColor}" stroke-dasharray="${strokeDash} ${circumference}"></circle>
+                                </svg>
+                                <div class="rating-center-text">
+                                    <div class="val ${ratingClass}">${player.rating.toFixed(2)}</div>
+                                    <div class="lbl">RATING 3.0</div>
+                                </div>
                             </div>
+                            <div class="rating-status-text ${ratingClass}">${ratingStatus}</div>
                         </div>
 
-                        <div class="rating-stats-grid">
-                            <div class="rating-stat-item">
+                        <div class="rating-stats-grid-hltv">
+                            <div class="rating-stat-item-hltv">
                                 <div class="num ${roundSwing > 0 ? 'color-good' : 'color-bad'}">${roundSwing > 0 ? '+' : ''}${roundSwing}%</div>
                                 <div class="lbl">ROUND SWING</div>
                                 <div class="status ${roundSwing > 0 ? 'status-good' : 'status-bad'}">${roundSwing > 0 ? 'GOOD' : 'POOR'}</div>
                             </div>
-                            <div class="rating-stat-item">
+                            <div class="rating-stat-item-hltv">
                                 <div class="num color-ok">${dpr}</div>
                                 <div class="lbl">DPR</div>
                                 <div class="status status-ok">OKAY</div>
                             </div>
-                            <div class="rating-stat-item">
+                            <div class="rating-stat-item-hltv">
                                 <div class="num color-good">${kast}%</div>
                                 <div class="lbl">KAST</div>
                                 <div class="status status-good">GOOD</div>
                             </div>
-                            <div class="rating-stat-item">
+                            <div class="rating-stat-item-hltv">
                                 <div class="num color-bad">${multiKill}%</div>
                                 <div class="lbl">MULTI-KILL</div>
                                 <div class="status status-bad">POOR</div>
                             </div>
-                            <div class="rating-stat-item">
+                            <div class="rating-stat-item-hltv">
                                 <div class="num color-ok">${adrVal}</div>
                                 <div class="lbl">ADR</div>
                                 <div class="status status-ok">OKAY</div>
                             </div>
-                            <div class="rating-stat-item">
+                            <div class="rating-stat-item-hltv">
                                 <div class="num color-bad">${kpr}</div>
                                 <div class="lbl">KPR</div>
                                 <div class="status status-bad">POOR</div>
@@ -396,6 +402,7 @@
                         </div>
                     </div>
 
+                    <!-- Скиллы (HLTV Style) -->
                     <div class="skills-section">
                         <div class="skill-row"><div class="skill-icon">🔥</div><div class="skill-name">Firepower</div><div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${firepower}%;"></div></div><div class="skill-value">${firepower}/100</div></div>
                         <div class="skill-row"><div class="skill-icon">🎯</div><div class="skill-name">Entrying</div><div class="skill-bar-container"><div class="skill-bar-fill" style="width: ${entrying}%;"></div></div><div class="skill-value">${entrying}/100</div></div>
