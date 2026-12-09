@@ -5,12 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPL - Турнир</title>
     
-    <!-- ФИКС ТЕМЫ (ставим на body, как у тебя везде) -->
     <script>
         (function() {
             const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
             document.documentElement.setAttribute('data-theme', savedTheme);
-            // Класс на body поставим после загрузки DOM
         })();
     </script>
 
@@ -19,7 +17,7 @@
     <link rel="stylesheet" href="css/style.css?v=55">
     
     <style>
-        /* ===== СТИЛИ ДЛЯ СЕТКИ (Более HLTV-стайл) ===== */
+        /* ===== СТИЛИ ДЛЯ СЕТКИ ===== */
         .bracket-container { 
             display: flex; 
             gap: 60px; 
@@ -28,11 +26,12 @@
             padding-bottom: 40px; 
             overflow-x: auto; 
             align-items: center;
+            position: relative;
         }
         .bracket-col { display: flex; flex-direction: column; justify-content: space-around; gap: 30px; position: relative; }
         .bracket-title { font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: center; text-transform: uppercase; margin-bottom: 20px; font-weight: 800; letter-spacing: 1px; }
         
-        .bracket-match-wrapper { display: flex; flex-direction: column; width: 240px; position: relative; }
+        .bracket-match-wrapper { display: flex; flex-direction: column; width: 240px; position: relative; cursor: pointer; }
         .bracket-match-date { font-family: var(--mono); font-size: 10px; color: var(--accent); text-align: center; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
 
         .bracket-match { 
@@ -42,11 +41,11 @@
             border: 1px solid var(--border); 
             border-radius: 4px; 
             transition: 0.2s; 
-            cursor: pointer;
             position: relative;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
         }
         .bracket-match:hover { border-color: var(--accent); box-shadow: 0 0 15px rgba(200,255,0,0.1); }
+        .bracket-match.active-match { border-color: var(--accent); border-width: 2px; }
         
         .bracket-team { padding: 10px 14px; font-family: var(--mono); font-size: 12px; color: var(--text); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
         .bracket-team:last-child { border-bottom: none; }
@@ -54,76 +53,62 @@
         .bracket-team.loser { color: var(--dim); opacity: 0.6; }
         .bracket-score { font-weight: 800; color: var(--muted); background: var(--bg); padding: 2px 8px; border-radius: 2px; border: 1px solid var(--border); font-size: 14px; }
 
-        /* Линии (псевдо-стрелки) для соединения */
-        .bracket-match-wrapper::after {
-            content: '';
-            position: absolute;
-            right: -30px;
-            top: 50%;
-            width: 30px;
-            height: 2px;
-            background: var(--border-2);
-        }
-        .bracket-col:last-child .bracket-match-wrapper::after { display: none; } /* У последней колонки нет линии */
-
-        /* Отступы для правильного выравнивания */
         .match-spacing-wildcard { margin-top: 120px; }
         .match-spacing-semi1 { margin-top: 60px; }
         .match-spacing-semi2 { margin-top: 60px; }
         .match-spacing-final { margin-top: 80px; }
         .match-spacing-champ { margin-top: 100px; }
 
-        /* ===== МОДАЛЬНОЕ ОКНО (Компактное, как на HLTV) ===== */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8); backdrop-filter: blur(4px);
-            display: none; align-items: center; justify-content: center; z-index: 10000;
+        /* ===== ПАНЕЛЬ СЕТКИ (СПРАВА/СНИЗУ) ===== */
+        .match-details-panel {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border-2);
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
         }
-        .modal-content {
-            background: var(--surface); border: 1px solid var(--border-2);
-            border-radius: 6px; width: 100%; max-width: 600px; 
-            padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-            position: relative; max-height: 90vh; overflow-y: auto;
-        }
-        .modal-close { position: absolute; top: 12px; right: 12px; background: transparent; border: none; color: var(--muted); font-size: 18px; cursor: pointer; }
-        .modal-close:hover { color: var(--danger); }
-        
-        .hltv-header-teams {
+        .match-details-panel.active { display: block; animation: fadeUp 0.3s ease; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .panel-header {
             display: flex; justify-content: space-between; align-items: center;
-            background: #1a1e26; padding: 12px 16px; border-radius: 4px; margin-bottom: 16px;
-            border: 1px solid var(--border);
+            border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 15px;
         }
-        .hltv-header-team { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 15px; font-weight: 700; color: #fff; }
-        .hltv-header-team .logo { width: 32px; height: 32px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
-        .hltv-header-vs { font-family: var(--mono); font-size: 18px; color: var(--dim); }
+        .panel-teams { display: flex; align-items: center; gap: 15px; font-family: var(--mono); font-size: 16px; font-weight: 800; color: #fff; }
+        .panel-team-logo { width: 40px; height: 40px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--muted); }
+        .panel-vs { color: var(--dim); font-size: 20px; }
         
-        .lineups-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .lineup-col { display: flex; flex-direction: column; gap: 8px; }
-        .lineup-title { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+        .close-panel-btn { background: transparent; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
+        .close-panel-btn:hover { color: var(--danger); }
+
+        .lineups-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .lineup-side { display: flex; flex-direction: column; gap: 8px; }
+        .lineup-side-title { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 5px; }
         
-        .player-slot {
-            display: flex; justify-content: space-between; align-items: center;
-            background: var(--surface-2); border: 1px solid var(--border); padding: 8px 10px;
-            border-radius: 4px; font-family: var(--mono); font-size: 12px; color: var(--text);
+        .player-select-row {
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--surface-2); border: 1px solid var(--border); padding: 10px 12px;
+            border-radius: 4px; font-family: var(--mono); font-size: 13px;
         }
-        .player-slot select {
+        .player-select-row select {
             background: transparent; border: none; color: var(--text); font-family: var(--mono);
             font-size: 13px; outline: none; cursor: pointer; flex: 1;
         }
-        .player-slot select option { background: var(--bg); color: var(--text); }
-        .player-rating { font-weight: 800; color: var(--accent); }
+        .player-select-row select option { background: var(--bg); color: var(--text); }
+        .player-select-row .p-rating { font-weight: 800; color: var(--accent); margin-left: 10px; }
 
-        .win-prob-container { margin-top: 16px; background: #1a1e26; padding: 14px; border-radius: 4px; border: 1px solid var(--border); }
-        .win-prob-header { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
-        .win-prob-bars { display: flex; gap: 4px; height: 24px; border-radius: 4px; overflow: hidden; }
-        .win-bar-left { background: #66c0f4; display: flex; align-items: center; justify-content: flex-start; padding-left: 8px; font-family: var(--mono); font-weight: 800; font-size: 11px; color: #000; transition: width 0.4s ease; }
-        .win-bar-right { background: var(--accent); display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-family: var(--mono); font-weight: 800; font-size: 11px; color: #000; transition: width 0.4s ease; }
-        
-        .modal-btn { width: 100%; margin-top: 16px; padding: 10px; background: var(--accent); color: #000; font-family: var(--mono); font-size: 13px; font-weight: 800; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: 0.2s; }
-        .modal-btn:hover { background: #fff; }
+        .prob-section { margin-top: 20px; background: #1a1e26; padding: 15px; border-radius: 4px; border: 1px solid var(--border); }
+        .prob-title { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+        .prob-bars { display: flex; gap: 4px; height: 24px; border-radius: 4px; overflow: hidden; }
+        .prob-bar-left { background: #66c0f4; display: flex; align-items: center; justify-content: flex-start; padding-left: 8px; font-family: var(--mono); font-weight: 800; font-size: 11px; color: #000; transition: width 0.4s ease; }
+        .prob-bar-right { background: var(--accent); display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-family: var(--mono); font-weight: 800; font-size: 11px; color: #000; transition: width 0.4s ease; }
 
-        .tab-content { display: none; }
-        .tab-content.active { display: block; animation: fadeUp 0.3s ease; }
+        .save-btn { width: 100%; margin-top: 15px; padding: 10px; background: var(--accent); color: #000; font-family: var(--mono); font-size: 13px; font-weight: 800; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: 0.2s; }
+        .save-btn:hover { background: #fff; }
     </style>
 </head>
 <body>
@@ -141,7 +126,6 @@
             </div>
             <div style="font-family:'JetBrains Mono', monospace; font-size:9px; color:#00d2ff; letter-spacing: 3px; margin-top:-6px; margin-left: 2px;">FRIENDLY MATCHES</div>
         </div>
-
         <div class="header-right">
             <span>📅 Январь 2027</span>
             <span class="status">● UPCOMING</span>
@@ -163,7 +147,7 @@
             <h1 style="font-family: var(--mono); font-size: 42px; font-weight: 800; color: var(--text); letter-spacing: -2px; margin: 0;" id="t-name">MPL KICKOFF 2027</h1>
         </div>
         
-        <!-- ВКЛАДКИ (ВОЗВРАЩАЮ) -->
+        <!-- ВКЛАДКИ -->
         <div class="tabs-container" style="margin: 0; border: none; border-bottom: 1px solid var(--border);">
             <button class="tab-btn active" onclick="switchTab('overview')" id="tab-overview" style="flex: 1; padding: 15px;">Обзор</button>
             <button class="tab-btn" onclick="switchTab('matches')" id="tab-matches" style="flex: 1; padding: 15px;">Матчи</button>
@@ -175,7 +159,6 @@
     <div id="content-overview" class="tab-content active">
         <h2 class="panel-title">Участники <span>Team list</span></h2>
         <div class="teams-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;">
-            <!-- Сюда вставь свои карточки участников -->
             <div class="team-card" style="background: var(--surface); border: 1px solid var(--border); padding: 20px 10px; text-align: center;"><div style="font-size: 24px; color: var(--dim);">?</div><div style="font-family: var(--mono); font-size: 12px; margin-top: 5px; color: var(--muted);">TBD</div></div>
             <div class="team-card" style="background: var(--surface); border: 1px solid var(--border); padding: 20px 10px; text-align: center;"><div style="font-size: 24px; color: var(--dim);">?</div><div style="font-family: var(--mono); font-size: 12px; margin-top: 5px; color: var(--muted);">TBD</div></div>
         </div>
@@ -195,66 +178,60 @@
     <!-- СЕКЦИЯ СЕТКИ -->
     <div id="content-bracket" class="tab-content" style="overflow-x: auto;">
         <div id="bracket-container" class="bracket-container"></div>
+        
+        <!-- ПАНЕЛЬ С СОСТАВАМИ (Открывается здесь) -->
+        <div id="matchDetailsPanel" class="match-details-panel">
+            <div class="panel-header">
+                <div class="panel-teams">
+                    <div class="panel-team-logo" id="panelTeam1Logo">?</div>
+                    <span id="panelTeam1Name">TBD</span>
+                    <span class="panel-vs">vs</span>
+                    <span id="panelTeam2Name">TBD</span>
+                    <div class="panel-team-logo" id="panelTeam2Logo">?</div>
+                </div>
+                <button class="close-panel-btn" onclick="closePanel()">✕</button>
+            </div>
+
+            <div class="lineups-container">
+                <div class="lineup-side" id="lineupTeam1">
+                    <div class="lineup-side-title">Состав Team 1</div>
+                    <!-- Сюда генерируются слоты -->
+                </div>
+                <div class="lineup-side" id="lineupTeam2">
+                    <div class="lineup-side-title">Состав Team 2</div>
+                </div>
+            </div>
+
+            <div class="prob-section">
+                <div class="prob-title">Win Probability</div>
+                <div class="prob-bars">
+                    <div class="prob-bar-left" id="probBarLeft" style="width: 50%;">50%</div>
+                    <div class="prob-bar-right" id="probBarRight" style="width: 50%;">50%</div>
+                </div>
+            </div>
+
+            <button class="save-btn" onclick="saveLineups()">Сохранить состав</button>
+        </div>
     </div>
 
     <div class="footer">MPL · Mega Professional League · <b>TOURNAMENT</b></div>
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО (Компактное) -->
-<div id="matchModal" class="modal-overlay">
-    <div class="modal-content">
-        <button class="modal-close" onclick="closeModal()">✕</button>
-        
-        <div class="hltv-header-teams">
-            <div class="hltv-header-team">
-                <div class="logo" id="modalTeam1Logo">?</div>
-                <span id="modalTeam1Name">TBD</span>
-            </div>
-            <div class="hltv-header-vs">vs</div>
-            <div class="hltv-header-team">
-                <span id="modalTeam2Name">TBD</span>
-                <div class="logo" id="modalTeam2Logo">?</div>
-            </div>
-        </div>
-
-        <div class="lineups-grid">
-            <div class="lineup-col" id="lineupTeam1">
-                <div class="lineup-title">Состав Team 1</div>
-            </div>
-            <div class="lineup-col" id="lineupTeam2">
-                <div class="lineup-title">Состав Team 2</div>
-            </div>
-        </div>
-
-        <div class="win-prob-container">
-            <div class="win-prob-header">Win Probability</div>
-            <div class="win-prob-bars">
-                <div class="win-bar-left" id="probBarLeft" style="width: 50%;">50%</div>
-                <div class="win-bar-right" id="probBarRight" style="width: 50%;">50%</div>
-            </div>
-        </div>
-        
-        <button class="modal-btn" onclick="saveLineups()">Сохранить состав</button>
-    </div>
-</div>
-
 <script src="js/data.js"></script>
 <script>
-    // ==== ФИКС ТЕМЫ ====
+    // ФИКС ТЕМЫ
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
-    
     window.addEventListener('DOMContentLoaded', () => { 
         const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal'; 
-        document.body.className = savedTheme; // Ставим класс на body
+        document.body.className = savedTheme; 
         document.getElementById('app').style.display = 'block';
         renderBracket();
     });
 
-    // ==== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ====
+    // ВКЛАДКИ
     function switchTab(tabName) {
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-        
         if (tabName === 'overview') {
             document.getElementById('content-overview').classList.add('active');
             document.getElementById('tab-overview').classList.add('active');
@@ -267,33 +244,29 @@
         }
     }
 
-    // ==== СЕТКА ====
+    // СЕТКА
     const matchLineups = JSON.parse(localStorage.getItem('mpl_lineups')) || {};
 
     function renderBracket() {
         const container = document.getElementById('bracket-container');
         container.innerHTML = '';
 
-        // Колонка 1: Вайлдкард
         const col1 = document.createElement('div'); 
         col1.className = 'bracket-col';
         col1.innerHTML = '<div class="bracket-title">ВАЙЛДКАРД</div>';
         col1.innerHTML += createMatchHTML('wildcard', '2 Января • 14:00', 'TBD (Пара 5)', 'TBD (Пара 6)', 'match-spacing-wildcard');
 
-        // Колонка 2: Полуфиналы
         const col2 = document.createElement('div'); 
         col2.className = 'bracket-col';
         col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div>';
         col2.innerHTML += createMatchHTML('semi1', '2 Января • 18:00', 'TBD (Пара 1)', 'TBD (Пара 2)', 'match-spacing-semi1');
         col2.innerHTML += createMatchHTML('semi2', '2 Января • 19:00', 'TBD (Пара 3)', 'Победитель ВК', 'match-spacing-semi2');
 
-        // Колонка 3: Финал
         const col3 = document.createElement('div'); 
         col3.className = 'bracket-col';
         col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div>';
         col3.innerHTML += createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2', 'match-spacing-final');
 
-        // Колонка 4: Чемпион
         const col4 = document.createElement('div'); 
         col4.className = 'bracket-col';
         col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div>';
@@ -313,7 +286,7 @@
 
     function createMatchHTML(id, date, team1, team2, spacingClass) {
         return `
-            <div class="bracket-match-wrapper ${spacingClass}" onclick="openMatchModal('${id}', '${team1}', '${team2}')">
+            <div class="bracket-match-wrapper ${spacingClass}" onclick="openPanel('${id}', '${team1}', '${team2}', this)">
                 <div class="bracket-match-date">${date}</div>
                 <div class="bracket-match">
                     <div class="bracket-team"><span>${team1}</span><span class="bracket-score">-</span></div>
@@ -323,22 +296,26 @@
         `;
     }
 
-    // ==== МОДАЛЬНОЕ ОКНО ====
+    // ПАНЕЛЬ
     let currentMatchId = null;
 
-    function openMatchModal(matchId, team1Name, team2Name) {
+    function openPanel(matchId, team1Name, team2Name, element) {
+        // Снимаем выделение со всех матчей
+        document.querySelectorAll('.bracket-match').forEach(el => el.classList.remove('active-match'));
+        // Выделяем выбранный
+        element.querySelector('.bracket-match').classList.add('active-match');
+
         currentMatchId = matchId;
-        document.getElementById('modalTeam1Name').textContent = team1Name;
-        document.getElementById('modalTeam2Name').textContent = team2Name;
+        document.getElementById('panelTeam1Name').textContent = team1Name;
+        document.getElementById('panelTeam2Name').textContent = team2Name;
         
         const team1Container = document.getElementById('lineupTeam1');
         const team2Container = document.getElementById('lineupTeam2');
         
-        // Генерируем слоты для Team 1 и Team 2 (по 2 игрока)
-        team1Container.innerHTML = '<div class="lineup-title">Состав Team 1</div>' + generatePlayerSlots(matchId, 'team1');
-        team2Container.innerHTML = '<div class="lineup-title">Состав Team 2</div>' + generatePlayerSlots(matchId, 'team2');
+        team1Container.innerHTML = '<div class="lineup-side-title">Состав Team 1</div>' + generatePlayerSlots();
+        team2Container.innerHTML = '<div class="lineup-side-title">Состав Team 2</div>' + generatePlayerSlots();
 
-        // Если есть сохраненные данные — восстанавливаем
+        // Восстановление данных
         if (matchLineups[matchId]) {
             const saved = matchLineups[matchId];
             if (saved.team1) {
@@ -349,26 +326,29 @@
             }
         }
 
-        // Считаем вероятности
         updateWinProbabilities();
         
-        document.getElementById('matchModal').style.display = 'flex';
+        const panel = document.getElementById('matchDetailsPanel');
+        panel.classList.add('active');
+        // Прокручиваем страницу к панели, чтобы было видно
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function closeModal() {
-        document.getElementById('matchModal').style.display = 'none';
+    function closePanel() {
+        document.getElementById('matchDetailsPanel').classList.remove('active');
+        document.querySelectorAll('.bracket-match').forEach(el => el.classList.remove('active-match'));
     }
 
-    function generatePlayerSlots(matchId, teamSide) {
+    function generatePlayerSlots() {
         let html = '';
         for (let i = 0; i < 2; i++) {
             html += `
-                <div class="player-slot">
+                <div class="player-select-row">
                     <select onchange="updateWinProbabilities()">
                         <option value="">Выбрать игрока...</option>
-                        ${playersData.map(p => `<option value="${p.name}" data-rating="${p.rating}">${p.name} (${p.rating.toFixed(2)})</option>`).join('')}
+                        ${playersData.map(p => `<option value="${p.name}" data-rating="${p.rating}">${p.name}</option>`).join('')}
                     </select>
-                    <span class="player-rating">--</span>
+                    <span class="p-rating">--</span>
                 </div>
             `;
         }
@@ -376,27 +356,22 @@
     }
 
     function updateWinProbabilities() {
-        // Считаем сумму рейтингов игроков
         let team1Rating = 0;
         let team2Rating = 0;
         
-        // Team 1
-        const team1Selects = document.querySelectorAll('#lineupTeam1 select');
-        team1Selects.forEach(select => {
+        document.querySelectorAll('#lineupTeam1 select').forEach(select => {
             if (select.value) {
                 const player = playersData.find(p => p.name === select.value);
                 if (player) {
                     team1Rating += player.rating;
-                    select.nextElementSibling.textContent = player.rating.toFixed(2); // Обновляем текст рядом
+                    select.nextElementSibling.textContent = player.rating.toFixed(2);
                 }
             } else {
                 select.nextElementSibling.textContent = '--';
             }
         });
 
-        // Team 2
-        const team2Selects = document.querySelectorAll('#lineupTeam2 select');
-        team2Selects.forEach(select => {
+        document.querySelectorAll('#lineupTeam2 select').forEach(select => {
             if (select.value) {
                 const player = playersData.find(p => p.name === select.value);
                 if (player) {
@@ -408,17 +383,12 @@
             }
         });
 
-        // Если никто не выбран, ставим 50/50
-        if (team1Rating === 0 && team2Rating === 0) {
-            team1Rating = 1; team2Rating = 1;
-        }
+        if (team1Rating === 0 && team2Rating === 0) { team1Rating = 1; team2Rating = 1; }
 
-        // Формула шансов (простая пропорция)
         const total = team1Rating + team2Rating;
         const prob1 = Math.round((team1Rating / total) * 100);
         const prob2 = 100 - prob1;
 
-        // Обновляем бары
         document.getElementById('probBarLeft').style.width = prob1 + '%';
         document.getElementById('probBarLeft').textContent = prob1 + '%';
         document.getElementById('probBarRight').style.width = prob2 + '%';
@@ -427,26 +397,22 @@
 
     function saveLineups() {
         const data = { team1: [], team2: [] };
-
         document.querySelectorAll('#lineupTeam1 select').forEach(select => {
             if (select.value) {
                 const player = playersData.find(p => p.name === select.value);
                 if (player) data.team1.push({ name: player.name, rating: player.rating });
             }
         });
-
         document.querySelectorAll('#lineupTeam2 select').forEach(select => {
             if (select.value) {
                 const player = playersData.find(p => p.name === select.value);
                 if (player) data.team2.push({ name: player.name, rating: player.rating });
             }
         });
-
         matchLineups[currentMatchId] = data;
         localStorage.setItem('mpl_lineups', JSON.stringify(matchLineups));
-        
         alert('Состав сохранен!');
-        closeModal();
+        closePanel();
     }
 </script>
 
