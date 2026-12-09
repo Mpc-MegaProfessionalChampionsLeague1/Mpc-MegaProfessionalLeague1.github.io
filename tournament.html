@@ -17,93 +17,90 @@
     <link rel="stylesheet" href="css/style.css?v=55">
     
     <style>
-        /* ===== СЕТКА (Компактная) ===== */
+        /* ===== СЕТКА ===== */
         .bracket-container { 
-            display: flex; 
-            gap: 40px; 
-            min-width: 900px; 
-            margin-top: 20px; 
-            padding-bottom: 20px; 
-            overflow-x: auto; 
-            align-items: center;
+            display: flex; gap: 40px; min-width: 950px; margin-top: 20px; 
+            padding-bottom: 20px; overflow-x: auto; align-items: flex-start;
             position: relative;
         }
-        .bracket-col { display: flex; flex-direction: column; justify-content: space-around; gap: 20px; position: relative; }
-        .bracket-title { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; text-transform: uppercase; margin-bottom: 15px; font-weight: 800; letter-spacing: 1px; }
+        .bracket-col { display: flex; flex-direction: column; justify-content: flex-start; gap: 20px; position: relative; padding-top: 50px; }
+        .bracket-title { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; text-transform: uppercase; margin-bottom: 15px; font-weight: 800; position: absolute; top: 0; left: 0; right: 0; }
         
-        .bracket-match-wrapper { display: flex; flex-direction: column; width: 200px; position: relative; cursor: pointer; }
+        .bracket-match-wrapper { display: flex; flex-direction: column; width: 220px; position: relative; cursor: pointer; }
         .bracket-match-date { font-family: var(--mono); font-size: 10px; color: var(--accent); text-align: center; margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
 
         .bracket-match { 
             display: flex; flex-direction: column; background: var(--surface); 
             border: 1px solid var(--border); border-radius: 4px; 
-            transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 2;
         }
-        .bracket-match:hover { border-color: var(--accent); box-shadow: 0 0 10px rgba(200,255,0,0.1); }
+        .bracket-match:hover { border-color: var(--border-2); }
         .bracket-match.active-match { border-color: var(--accent); border-width: 2px; }
         
-        .bracket-team { padding: 8px 12px; font-family: var(--mono); font-size: 11px; color: var(--text); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .bracket-team { padding: 8px 12px; font-family: var(--mono); font-size: 12px; color: var(--text); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
         .bracket-team:last-child { border-bottom: none; }
-        .bracket-team.winner { color: var(--success); font-weight: 800; background: rgba(0,255,136,0.05); }
         .bracket-score { font-weight: 800; color: var(--muted); background: var(--bg); padding: 2px 6px; border-radius: 2px; border: 1px solid var(--border); font-size: 12px; }
 
+        /* Отступы для сетки (сдвигаем вниз, чтобы было красиво) */
         .match-spacing-wildcard { margin-top: 80px; }
-        .match-spacing-semi1 { margin-top: 40px; }
-        .match-spacing-semi2 { margin-top: 40px; }
+        .match-spacing-semi1 { margin-top: 20px; }
+        .match-spacing-semi2 { margin-top: 120px; }
         .match-spacing-final { margin-top: 60px; }
-        .match-spacing-champ { margin-top: 80px; }
+        .match-spacing-champ { margin-top: 100px; }
 
-        /* ===== КОМПАКТНАЯ ПАНЕЛЬ (HLTV) ===== */
-        .match-details-panel {
+        /* ===== ПАНЕЛЬ (ПОПОВЕР ПОД МАТЧЕМ) ===== */
+        .match-details-popover {
             display: none;
+            position: absolute;
+            top: 100%; /* Появляется сразу под родительским блоком */
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 10px;
+            width: 380px; /* Компактная ширина */
             background: var(--surface);
             border: 1px solid var(--border-2);
             border-radius: 6px;
-            padding: 16px;
-            width: 100%;
-            max-width: 600px;
-            margin: 20px auto; /* По центру по горизонтали */
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            position: relative;
+            padding: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+            z-index: 100;
         }
-        .match-details-panel.active { display: block; animation: fadeUp 0.25s ease; }
-
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
-        .panel-header {
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px;
+        .match-details-popover.active { display: block; animation: popIn 0.2s ease-out; }
+        .match-details-popover::before {
+            /* Маленькая стрелочка вверх */
+            content: '';
+            position: absolute;
+            top: -6px; left: 50%; transform: translateX(-50%);
+            width: 10px; height: 10px;
+            background: var(--surface);
+            border-left: 1px solid var(--border-2);
+            border-top: 1px solid var(--border-2);
+            transform: translateX(-50%) rotate(45deg);
         }
-        .panel-teams { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px; font-weight: 800; color: #fff; }
-        .panel-team-logo { width: 30px; height: 30px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--muted); }
-        .panel-vs { color: var(--dim); font-size: 16px; }
-        
-        .close-panel-btn { background: transparent; border: none; color: var(--muted); font-size: 20px; cursor: pointer; }
-        .close-panel-btn:hover { color: var(--danger); }
 
-        .lineups-container { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @keyframes popIn { from { opacity: 0; transform: translate(-50%, -5px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+        .panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
+        .panel-teams { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; font-weight: 800; color: #fff; }
+        .panel-team-logo { width: 24px; height: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); }
+        .panel-vs { color: var(--dim); font-size: 12px; }
+        .close-panel-btn { background: transparent; border: none; color: var(--muted); font-size: 16px; cursor: pointer; }
+
+        .lineups-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .lineup-side { display: flex; flex-direction: column; gap: 6px; }
-        .lineup-side-title { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+        .lineup-side-title { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
         
-        .player-select-row {
-            display: flex; align-items: center; justify-content: space-between;
-            background: var(--surface-2); border: 1px solid var(--border); padding: 6px 10px;
-            border-radius: 4px; font-family: var(--mono); font-size: 11px;
-        }
-        .player-select-row select {
-            background: transparent; border: none; color: var(--text); font-family: var(--mono);
-            font-size: 11px; outline: none; cursor: pointer; flex: 1;
-        }
+        .player-select-row { display: flex; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1px solid var(--border); padding: 6px 8px; border-radius: 4px; font-family: var(--mono); font-size: 11px; }
+        .player-select-row select { background: transparent; border: none; color: var(--text); font-family: var(--mono); font-size: 11px; outline: none; cursor: pointer; flex: 1; width: 100px; }
         .player-select-row select option { background: var(--bg); color: var(--text); }
-        .player-select-row .p-rating { font-weight: 800; color: var(--accent); margin-left: 8px; }
+        .player-select-row .p-rating { font-weight: 800; color: var(--accent); margin-left: 6px; }
 
-        .prob-section { margin-top: 12px; background: #1a1e26; padding: 10px; border-radius: 4px; border: 1px solid var(--border); }
-        .prob-title { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
-        .prob-bars { display: flex; gap: 2px; height: 20px; border-radius: 4px; overflow: hidden; }
-        .prob-bar-left { background: #66c0f4; display: flex; align-items: center; justify-content: flex-start; padding-left: 6px; font-family: var(--mono); font-weight: 800; font-size: 10px; color: #000; transition: width 0.3s ease; }
-        .prob-bar-right { background: var(--accent); display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-family: var(--mono); font-weight: 800; font-size: 10px; color: #000; transition: width 0.3s ease; }
+        .prob-section { margin-top: 10px; background: #1a1e26; padding: 8px; border-radius: 4px; border: 1px solid var(--border); }
+        .prob-title { font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+        .prob-bars { display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; }
+        .prob-bar-left { background: #66c0f4; display: flex; align-items: center; justify-content: flex-start; padding-left: 4px; font-family: var(--mono); font-weight: 800; font-size: 9px; color: #000; transition: width 0.3s ease; }
+        .prob-bar-right { background: var(--accent); display: flex; align-items: center; justify-content: flex-end; padding-right: 4px; font-family: var(--mono); font-weight: 800; font-size: 9px; color: #000; transition: width 0.3s ease; }
 
-        .save-btn { width: 100%; margin-top: 12px; padding: 8px; background: var(--accent); color: #000; font-family: var(--mono); font-size: 12px; font-weight: 800; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: 0.2s; }
+        .save-btn { width: 100%; margin-top: 10px; padding: 6px; background: var(--accent); color: #000; font-family: var(--mono); font-size: 11px; font-weight: 800; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: 0.2s; }
         .save-btn:hover { background: #fff; }
     </style>
 </head>
@@ -151,51 +148,15 @@
     </div>
 
     <div id="content-overview" class="tab-content active">
-        <h2 class="panel-title">Участники <span>Team list</span></h2>
-        <div class="teams-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;">
-            <div class="team-card" style="background: var(--surface); border: 1px solid var(--border); padding: 20px 10px; text-align: center;"><div style="font-size: 24px; color: var(--dim);">?</div><div style="font-family: var(--mono); font-size: 12px; margin-top: 5px; color: var(--muted);">TBD</div></div>
-        </div>
+        <!-- Обзор -->
     </div>
 
     <div id="content-matches" class="tab-content">
-        <div style="text-align:center; padding: 40px; color: var(--muted);">Матчей пока нет</div>
+        <!-- Матчи -->
     </div>
 
     <div id="content-bracket" class="tab-content" style="overflow-x: auto;">
         <div id="bracket-container" class="bracket-container"></div>
-        
-        <!-- ПАНЕЛЬ (Теперь по центру, компактная) -->
-        <div id="matchDetailsPanel" class="match-details-panel">
-            <div class="panel-header">
-                <div class="panel-teams">
-                    <div class="panel-team-logo" id="panelTeam1Logo">?</div>
-                    <span id="panelTeam1Name">TBD</span>
-                    <span class="panel-vs">vs</span>
-                    <span id="panelTeam2Name">TBD</span>
-                    <div class="panel-team-logo" id="panelTeam2Logo">?</div>
-                </div>
-                <button class="close-panel-btn" onclick="closePanel()">✕</button>
-            </div>
-
-            <div class="lineups-container">
-                <div class="lineup-side" id="lineupTeam1">
-                    <div class="lineup-side-title">Состав Team 1</div>
-                </div>
-                <div class="lineup-side" id="lineupTeam2">
-                    <div class="lineup-side-title">Состав Team 2</div>
-                </div>
-            </div>
-
-            <div class="prob-section">
-                <div class="prob-title">Win Probability</div>
-                <div class="prob-bars">
-                    <div class="prob-bar-left" id="probBarLeft" style="width: 50%;">50%</div>
-                    <div class="prob-bar-right" id="probBarRight" style="width: 50%;">50%</div>
-                </div>
-            </div>
-
-            <button class="save-btn" onclick="saveLineups()">Сохранить состав</button>
-        </div>
     </div>
 
     <div class="footer">MPL · Mega Professional League · <b>TOURNAMENT</b></div>
@@ -270,9 +231,9 @@
 
     function createMatchHTML(id, date, team1, team2, spacingClass) {
         return `
-            <div class="bracket-match-wrapper ${spacingClass}" onclick="openPanel('${id}', '${team1}', '${team2}', this)">
+            <div class="bracket-match-wrapper ${spacingClass}" onclick="openPopover(event, '${id}', '${team1}', '${team2}')">
                 <div class="bracket-match-date">${date}</div>
-                <div class="bracket-match">
+                <div class="bracket-match" id="match-${id}">
                     <div class="bracket-team"><span>${team1}</span><span class="bracket-score">-</span></div>
                     <div class="bracket-team"><span>${team2}</span><span class="bracket-score">-</span></div>
                 </div>
@@ -280,23 +241,65 @@
         `;
     }
 
-    // ПАНЕЛЬ
+    // ПАНЕЛЬ (ПОПОВЕР)
     let currentMatchId = null;
+    let activePopover = null;
 
-    function openPanel(matchId, team1Name, team2Name, element) {
+    function openPopover(event, matchId, team1Name, team2Name) {
+        // Если панель уже открыта для этого матча — закрываем
+        if (activePopover && activePopover.dataset.match === matchId) {
+            closePopover();
+            return;
+        }
+        closePopover(); // Закрываем старую, если была
+
+        // Подсветка матча
         document.querySelectorAll('.bracket-match').forEach(el => el.classList.remove('active-match'));
-        element.querySelector('.bracket-match').classList.add('active-match');
+        const matchEl = document.getElementById(`match-${matchId}`);
+        matchEl.classList.add('active-match');
 
         currentMatchId = matchId;
-        document.getElementById('panelTeam1Name').textContent = team1Name;
-        document.getElementById('panelTeam2Name').textContent = team2Name;
-        
-        const team1Container = document.getElementById('lineupTeam1');
-        const team2Container = document.getElementById('lineupTeam2');
-        
-        team1Container.innerHTML = '<div class="lineup-side-title">Состав Team 1</div>' + generatePlayerSlots();
-        team2Container.innerHTML = '<div class="lineup-side-title">Состав Team 2</div>' + generatePlayerSlots();
 
+        // Создаем поповер
+        const popover = document.createElement('div');
+        popover.className = 'match-details-popover active';
+        popover.dataset.match = matchId;
+        popover.innerHTML = `
+            <div class="panel-header">
+                <div class="panel-teams">
+                    <div class="panel-team-logo">?</div>
+                    <span>${team1Name}</span>
+                    <span class="panel-vs">vs</span>
+                    <span>${team2Name}</span>
+                    <div class="panel-team-logo">?</div>
+                </div>
+                <button class="close-panel-btn" onclick="closePopover()">✕</button>
+            </div>
+            <div class="lineups-container">
+                <div class="lineup-side" id="lineupTeam1">
+                    <div class="lineup-side-title">Состав Team 1</div>
+                    ${generatePlayerSlots()}
+                </div>
+                <div class="lineup-side" id="lineupTeam2">
+                    <div class="lineup-side-title">Состав Team 2</div>
+                    ${generatePlayerSlots()}
+                </div>
+            </div>
+            <div class="prob-section">
+                <div class="prob-title">Win Probability</div>
+                <div class="prob-bars">
+                    <div class="prob-bar-left" id="probBarLeft" style="width: 50%;">50%</div>
+                    <div class="prob-bar-right" id="probBarRight" style="width: 50%;">50%</div>
+                </div>
+            </div>
+            <button class="save-btn" onclick="saveLineups()">Сохранить состав</button>
+        `;
+
+        // Вставляем поповер внутрь wrapper'а матча (чтобы он позиционировался относительно него)
+        event.currentTarget.appendChild(popover);
+        activePopover = popover;
+
+        // Восстановление данных
         if (matchLineups[matchId]) {
             const saved = matchLineups[matchId];
             if (saved.team1) {
@@ -308,14 +311,13 @@
         }
 
         updateWinProbabilities();
-        
-        const panel = document.getElementById('matchDetailsPanel');
-        panel.classList.add('active');
-        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function closePanel() {
-        document.getElementById('matchDetailsPanel').classList.remove('active');
+    function closePopover() {
+        if (activePopover) {
+            activePopover.remove();
+            activePopover = null;
+        }
         document.querySelectorAll('.bracket-match').forEach(el => el.classList.remove('active-match'));
     }
 
@@ -325,7 +327,7 @@
             html += `
                 <div class="player-select-row">
                     <select onchange="updateWinProbabilities()">
-                        <option value="">Выбрать игрока...</option>
+                        <option value="">Выбрать...</option>
                         ${playersData.map(p => `<option value="${p.name}" data-rating="${p.rating}">${p.name}</option>`).join('')}
                     </select>
                     <span class="p-rating">--</span>
@@ -392,7 +394,7 @@
         matchLineups[currentMatchId] = data;
         localStorage.setItem('mpl_lineups', JSON.stringify(matchLineups));
         alert('Состав сохранен!');
-        closePanel();
+        closePopover();
     }
 </script>
 
