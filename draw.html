@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPL — Составы на турнир</title>
+
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=55">
+
+    <style>
+        .draw-hero {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .draw-hero h2 {
+            font-family: var(--mono);
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        .draw-hero p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 760px;
+        }
+        .draw-deadline {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 8px 14px;
+            background: var(--surface-2);
+            border: 1px solid var(--danger);
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--danger);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .draw-note {
+            margin-top: 10px;
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--warning);
+        }
+
+        .pairs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 800px) { .pairs-grid { grid-template-columns: 1fr; } }
+
+        .pair-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            transition: 0.2s;
+        }
+        .pair-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .pair-card .pair-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+        }
+        .pair-card .pair-name {
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .pair-card .pair-power {
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text);
+        }
+        .pair-card .pair-player {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            font-family: var(--mono);
+            font-size: 12px;
+        }
+        .pair-card .pair-player:last-child { border-bottom: none; }
+        .pair-card .pair-player .pp-name { color: var(--text); font-weight: 600; }
+        .pair-card .pair-player .pp-stats { color: var(--muted); }
+        .pair-card .pair-player .pp-stats b { color: var(--accent); }
+        .pair-card .pair-player .pp-missing { color: var(--warning); font-weight: 700; }
+
+        .summary-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 16px 20px;
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .summary-box b { color: var(--accent); }
+    </style>
+</head>
+<body class="theme-terminal">
+<div class="container">
+    <div class="header">
+        <div class="logo" onclick="location.href='index.html'" style="cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; justify-content:center;">
+            <div style="display:flex; align-items:flex-start; gap:2px;">
+                <svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="32" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="36" fill="#ffffff" letter-spacing="-2">MPL</text>
+                    <g transform="translate(67, 10)">
+                        <rect x="6" y="0" width="4" height="16" fill="var(--accent)" />
+                        <rect x="0" y="6" width="16" height="4" fill="var(--accent)" />
+                    </g>
+                </svg>
+            </div>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:9px; color:#00d2ff; letter-spacing: 3px; margin-top:-6px; margin-left: 2px;">FRIENDLY MATCHES</div>
+        </div>
+        <div class="header-right">
+            <span>📅 Май-Сентябрь 2026</span>
+            <span class="status">● LIVE</span>
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">◐</button>
+        </div>
+    </div>
+
+    <div id="nav-placeholder"></div>
+
+    <div class="draw-hero">
+        <h2>🧩 СОСТАВЫ НА ТУРНИР</h2>
+        <p>Предварительное распределение на 6 команд по 2 игрока. Пары подобраны по рейтингу из статистики — суммы старались держать ровными.</p>
+        <div class="draw-deadline">⏳ Окончательное составление команд — 1 января 2027</div>
+        <div class="draw-note">⚠ Составы могут меняться до дедлайна. Danya — временный ник, будет заменён.</div>
+    </div>
+
+    <div id="pairsContent"></div>
+
+    <div class="footer">MPL · Mega Professional League · <b>TEAM DRAW</b> · Май-Сентябрь 2026</div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+    function toggleTheme() {
+        document.body.classList.toggle('light');
+        document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐';
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
+        document.body.className = savedTheme;
+        renderPairs();
+    });
+
+    // Пары (Danya — временный ник вместо andrejlybisin3)
+    const pairs = [
+        ['bomba69', 'baksyhanovvand...'],
+        ['uxaxaxaxa', 'balchuqov_valera'],
+        ['Хомяк с авт', 'abdalbek'],
+        ['Gonduras228', 'Adjiare Gudju'],
+        ['wadsf', 'AFKE'],
+        ['Danya', 'RUS_ENZO']
+    ];
+
+    function getPlayer(name) {
+        if (typeof playersData === 'undefined') return null;
+        return playersData.find(p => p.name === name) || null;
+    }
+
+    function renderPairs() {
+        const container = document.getElementById('pairsContent');
+        let sums = [];
+
+        const cards = pairs.map((pair, idx) => {
+            const p1 = getPlayer(pair[0]);
+            const p2 = getPlayer(pair[1]);
+
+            const r1 = p1 ? p1.rating : null;
+            const r2 = p2 ? p2.rating : null;
+            const sum = (r1 !== null && r2 !== null) ? (r1 + r2) : null;
+            if (sum !== null) sums.push(sum);
+
+            const kd1 = p1 ? p1.kd.toFixed(2) : '—';
+            const kd2 = p2 ? p2.kd.toFixed(2) : '—';
+            const adr1 = p1 ? p1.adr : '—';
+            const adr2 = p2 ? p2.adr : '—';
+
+            const playerRow = (name, p, rating, kd, adr) => `
+                <div class="pair-player">
+                    <span class="pp-name">${name}</span>
+                    <span class="pp-stats">
+                        ${p
+                            ? `Rating <b>${rating.toFixed(2)}</b> · K/D ${kd} · ADR ${adr}`
+                            : `<span class="pp-missing">нет данных (TBD)</span>`}
+                    </span>
+                </div>
+            `;
+
+            return `
+                <div class="pair-card">
+                    <div class="pair-top">
+                        <span class="pair-name">Pair ${String.fromCharCode(65 + idx)}</span>
+                        <span class="pair-power">Σ ${sum !== null ? sum.toFixed(2) : '—'}</span>
+                    </div>
+                    ${playerRow(pair[0], p1, r1, kd1, adr1)}
+                    ${playerRow(pair[1], p2, r2, kd2, adr2)}
+                </div>
+            `;
+        }).join('');
+
+        const min = sums.length ? Math.min(...sums) : null;
+        const max = sums.length ? Math.max(...sums) : null;
+        const spread = (min !== null && max !== null) ? (max - min) : null;
+
+        container.innerHTML = `
+            <div class="pairs-grid">${cards}</div>
+            <div class="summary-box">
+                Суммы рейтинга по парам (где есть данные): <b>${min !== null ? min.toFixed(2) : '—'}</b> … <b>${max !== null ? max.toFixed(2) : '—'}</b>
+                ${spread !== null ? ` · разброс <b>${spread.toFixed(2)}</b>` : ''}.
+                Pair F пока без рейтинга Danya — после замены ника сумма пересчитается автоматически.
+            </div>
+        `;
+    }
+</script>
+
+<script src="js/nav.js"></script>
+</body>
+</html>
