@@ -254,7 +254,6 @@
         renderAwards();
     });
 
-    // Собираем все матчи в плоский массив с доп. полями
     function collectMatches() {
         const list = [];
         Object.keys(matchData).forEach(key => {
@@ -267,12 +266,11 @@
             const score = (m.score || '').split(':');
             const s1 = parseInt(score[0]) || 0;
             const s2 = parseInt(score[1]) || 0;
-            const totalFrags = [...(winSide.players || []), ...(lossSide.players || [])].reduce((sum, p) => sum + (p.k || 0), 0);
+            const allPlayers = [...(winSide.players || []), ...(lossSide.players || [])];
+            const totalFrags = allPlayers.reduce((sum, p) => sum + (p.k || 0), 0);
 
-            // MVP по рейтингу среди всех участников
-            const all = [...(winSide.players || []), ...(lossSide.players || [])];
             let mvp = null;
-            all.forEach(p => { if (!mvp || (p.adr || 0) > (mvp.adr || 0)) mvp = p; });
+            allPlayers.forEach(p => { if (!mvp || (p.adr || 0) > (mvp.adr || 0)) mvp = p; });
 
             list.push({
                 id: key,
@@ -315,22 +313,16 @@
         }
     }
 
-    // ===== ОБЩАЯ СВОДКА =====
     function renderGeneral(container, matches) {
         const totalMatches = matches.length;
         const totalKills = matches.reduce((s, m) => s + m.totalFrags, 0);
         const totalDeaths = (typeof playersData !== 'undefined') ? playersData.reduce((s, p) => s + (p.d || 0), 0) : 0;
 
-        // Лучший матч: самый длинный по счёту / с максимальным кол-вом фрагов
         const bestMatch = [...matches].sort((a, b) => b.totalFrags - a.totalFrags)[0] || null;
-        // Худший матч: с минимальным кол-вом фрагов
         const worstMatch = [...matches].sort((a, b) => a.totalFrags - b.totalFrags)[0] || null;
-        // Самый разгромный (макс разница)
         const mostOneSided = [...matches].sort((a, b) => Math.abs(b.s1 - b.s2) - Math.abs(a.s1 - a.s2))[0] || null;
-        // Самый близкий (мин разница)
         const closestMatch = [...matches].filter(m => m.s1 !== m.s2).sort((a, b) => Math.abs(a.s1 - a.s2) - Math.abs(b.s1 - b.s2))[0] || null;
 
-        // Топ игроков
         const players = (typeof playersData !== 'undefined') ? [...playersData] : [];
         const topRating = [...players].sort((a, b) => b.rating - a.rating)[0] || null;
         const topKD = [...players].sort((a, b) => b.kd - a.kd)[0] || null;
@@ -338,7 +330,6 @@
         const topKills = [...players].sort((a, b) => b.k - a.k)[0] || null;
         const worstRating = [...players].sort((a, b) => a.rating - b.rating)[0] || null;
 
-        // Игрок года: рейтинг + K/D + ADR
         let playerOfYear = null;
         if (players.length) {
             playerOfYear = [...players].sort((a, b) => {
@@ -347,15 +338,6 @@
                 return sb - sa;
             })[0];
         }
-
-        const teamStats = {};
-        matches.forEach(m => {
-            if (!teamStats[m.winner]) teamStats[m.winner] = { wins: 0, losses: 0 };
-            if (!teamStats[m.loser]) teamStats[m.loser] = { wins: 0, losses: 0 };
-            teamStats[m.winner].wins++;
-            teamStats[m.loser].losses++;
-        });
-        const teamOfYear = Object.entries(teamStats).sort((a, b) => b[1].wins - a[1].wins)[0];
 
         container.innerHTML = `
             <div class="awards-grid">
@@ -420,10 +402,10 @@
                     <div class="award-sub">${worstRating ? worstRating.rating.toFixed(2) : '—'}</div>
                 </div>
                 <div class="award-card">
-                    <div class="award-icon">🏢</div>
-                    <div class="award-value good">${teamOfYear ? teamOfYear[0] : '—'}</div>
+                    <div class="award-icon">🛡️</div>
+                    <div class="award-value good">TF2</div>
                     <div class="award-label">Команда года</div>
-                    <div class="award-sub">${teamOfYear ? teamOfYear[1].wins + ' побед' : '—'}</div>
+                    <div class="award-sub">Team Fortress 2 — главный состав</div>
                 </div>
                 <div class="award-card">
                     <div class="award-icon">💀</div>
@@ -492,7 +474,6 @@
         `;
     }
 
-    // ===== ПРОФИЛЬ ИГРОКА В ИТОГАХ =====
     function renderPlayer(container, matches, name) {
         const player = (typeof playersData !== 'undefined') ? playersData.find(p => p.name === name) : null;
         if (!player) { container.innerHTML = '<div class="glass-card" style="padding:20px;color:var(--muted);">Игрок не найден.</div>'; return; }
@@ -513,7 +494,6 @@
         const worstMatch = [...myMatches].sort((a, b) => (a.me.adr || 0) - (b.me.adr || 0))[0] || null;
         const maxKills = [...myMatches].sort((a, b) => (b.me.k || 0) - (a.me.k || 0))[0] || null;
 
-        // Серия побед
         const sorted = [...myMatches].sort((a, b) => new Date(b.date) - new Date(a.date));
         let streak = 0, maxStreak = 0;
         sorted.forEach(m => { if (m.inWin) { streak++; maxStreak = Math.max(maxStreak, streak); } else streak = 0; });
