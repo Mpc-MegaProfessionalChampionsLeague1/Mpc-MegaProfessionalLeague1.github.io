@@ -156,7 +156,7 @@
             el.innerHTML = '<div class="glass-card" style="padding:20px;color:var(--muted);">Турнир не найден. <a href="tournaments.html" style="color:var(--accent);">К списку турниров</a></div>';
             return;
         }
-        const teams = (tournament.teams && tournament.teams.length) ? tournament.teams : Array(8).fill('TBD');
+        const teams = (tournament.teams && tournament.teams.length) ? tournament.teams : Array(6).fill('TBD');
         el.innerHTML = `
             <div class="glass-card" style="padding:20px;margin-bottom:16px;">
                 <div class="panel-title">Описание</div>
