@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPL — Mega Professional League</title>
-    
+
     <meta name="description" content="Дружеская киберспортивная лига MPL. Турниры, статистика, матчи и рейтинги игроков.">
     <meta property="og:title" content="MPL — Mega Professional League">
     <meta property="og:description" content="Присоединяйся к дружеской лиге MPL! Матчи, статистика, турниры.">
     <meta property="og:type" content="website">
-    
+
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
 
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
         .transfer-arrow { color: var(--dim); margin: 0 8px; font-size: 12px; }
         .transfer-logo { width: 40px; height: 40px; padding: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
         .transfer-logo img { width: 100%; height: 100%; object-fit: contain; }
-        
+
         #heroBanner { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent); padding: 24px 30px; display: flex; align-items: center; gap: 24px; position: relative; overflow: hidden; margin-bottom: 16px; border-radius: 8px; transition: transform 0.1s ease; transform-style: preserve-3d; }
         #settingsPanel { display: none; position: absolute; top: 60px; right: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8); width: 250px; flex-direction: column; gap: 12px; }
     </style>
@@ -75,7 +75,7 @@
         </div>
     </div>
 
-<div id="nav-placeholder"></div>
+    <div id="nav-placeholder"></div>
 
     <div id="heroBanner" class="tilt"></div>
 
@@ -130,53 +130,53 @@
 <script src="js/data.js"></script>
 <script src="js/mvp.js"></script>
 <script>
-    function toggleTheme() { 
-        document.body.classList.toggle('light'); 
-        document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; 
+    function toggleTheme() {
+        document.body.classList.toggle('light');
+        document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐';
     }
     let lang = 'ru';
-    function toggleLang() { 
-        lang = lang === 'ru' ? 'en' : 'ru'; 
-        document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU'; 
+    function toggleLang() {
+        lang = lang === 'ru' ? 'en' : 'ru';
+        document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU';
     }
-    function toggleSettings() { 
-        const panel = document.getElementById('settingsPanel'); 
-        panel.style.display = panel.style.display === 'none' ? 'flex' : 'none'; 
+    function toggleSettings() {
+        const panel = document.getElementById('settingsPanel');
+        panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
     }
-    function changeTheme(themeName) { 
-        localStorage.setItem('mpl_theme', themeName); 
-        document.body.className = themeName; 
-        location.reload(); 
+    function changeTheme(themeName) {
+        localStorage.setItem('mpl_theme', themeName);
+        document.body.className = themeName;
+        location.reload();
     }
-    function resetBg() { 
-        document.body.style.backgroundImage = 'none'; 
-        document.body.style.backgroundColor = 'var(--bg)'; 
-        localStorage.removeItem('mpl_bg'); 
-        document.getElementById('bgUpload').value = ''; 
+    function resetBg() {
+        document.body.style.backgroundImage = 'none';
+        document.body.style.backgroundColor = 'var(--bg)';
+        localStorage.removeItem('mpl_bg');
+        document.getElementById('bgUpload').value = '';
     }
-    document.getElementById('bgUpload').addEventListener('change', function(e) { 
-        const file = e.target.files[0]; 
-        if (file) { 
-            const reader = new FileReader(); 
-            reader.onload = function(event) { 
-                document.body.style.backgroundImage = `url(${event.target.result})`; 
-                document.body.style.backgroundSize = 'cover'; 
-                document.body.style.backgroundPosition = 'center'; 
-                localStorage.setItem('mpl_bg', event.target.result); 
-            }; 
-            reader.readAsDataURL(file); 
-        } 
+    document.getElementById('bgUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.body.style.backgroundImage = `url(${event.target.result})`;
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundPosition = 'center';
+                localStorage.setItem('mpl_bg', event.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
     });
 
     window.addEventListener('DOMContentLoaded', () => {
         const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
-        document.body.className = savedTheme; 
+        document.body.className = savedTheme;
         const select = document.getElementById('themeSelect'); if (select) select.value = savedTheme;
-        const savedBg = localStorage.getItem('mpl_bg'); 
-        if (savedBg) { 
-            document.body.style.backgroundImage = `url(${savedBg})`; 
-            document.body.style.backgroundSize = 'cover'; 
-            document.body.style.backgroundPosition = 'center'; 
+        const savedBg = localStorage.getItem('mpl_bg');
+        if (savedBg) {
+            document.body.style.backgroundImage = `url(${savedBg})`;
+            document.body.style.backgroundSize = 'cover';
+            document.body.style.backgroundPosition = 'center';
         }
     });
 
@@ -186,18 +186,48 @@
     const flagSVG = `<svg viewBox="0 0 100 70" style="width:18px; height:12px; border-radius:2px; display:inline-block; vertical-align:middle;"><rect width="100" height="23.3" fill="#fff"/><rect y="23.3" width="100" height="23.3" fill="#0039a6"/><rect y="46.6" width="100" height="23.4" fill="#d52b1e"/></svg>`;
     const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23555'><path d='M12 2L2 22h20L12 2z'/></svg>`;
 
+    // ===== НОВОСТИ ИЗ data.js =====
     function renderNews() {
         const container = document.getElementById('newsList');
-        const newsData = [
-            { id: 1, title: '🏆 Старт сезона MPL!', text: 'Дружеский турнир MPL начался!', date: '2026-05-09T10:00:00.000Z' },
-            { id: 2, title: '🔥 Bomba69 делает 26-11!', text: 'В матче #5 Bomba69 показал невероятный результат — 26 убийств!', date: new Date().toISOString() }
+        if (!container) return;
+
+        // Фолбэк, если newsData ещё не добавлен в data.js
+        const fallbackNews = [
+            { id: 1, title: '🏆 Старт сезона MPL!', text: 'Дружеский турнир MPL начался!', date: '2026-05-09T10:00:00.000Z', author: 'MPL' },
+            { id: 2, title: '🔥 Bomba69 делает 26-11!', text: 'В матче #5 Bomba69 показал невероятный результат — 26 убийств!', date: new Date().toISOString(), author: 'MPL' }
         ];
-        container.innerHTML = newsData.sort((a, b) => new Date(b.date) - new Date(a.date)).map(n => `
-            <div class="news-item">
-                <div class="news-header"><span class="news-title">${n.title}</span><span class="news-meta">✏️ MPL</span></div>
-                <div class="news-text">${n.text}</div>
-            </div>
-        `).join('');
+        const data = (typeof newsData !== 'undefined' && Array.isArray(newsData) && newsData.length)
+            ? newsData
+            : fallbackNews;
+
+        const sorted = [...data].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        container.innerHTML = sorted.map(n => {
+            const clickable = n.link ? `onclick="location.href='${n.link}'" style="cursor:pointer;"` : '';
+            const tags = (n.tags && n.tags.length)
+                ? `<div class="news-tags">${n.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`
+                : '';
+            return `
+                <div class="news-item" ${clickable}>
+                    <div class="news-header">
+                        <span class="news-title">${n.title}</span>
+                        <span class="news-meta"><span class="author">${n.author || 'MPL'}</span> · ${formatNewsDate(n.date)}</span>
+                    </div>
+                    <div class="news-text">${n.text}</div>
+                    ${tags}
+                </div>
+            `;
+        }).join('');
+    }
+
+    function formatNewsDate(d) {
+        if (!d) return '';
+        const date = new Date(d);
+        if (isNaN(date)) return d;
+        const dd = String(date.getDate()).padStart(2, '0');
+        const mm = String(date.getMonth() + 1).padStart(2, '0');
+        const yyyy = date.getFullYear();
+        return `${dd}.${mm}.${yyyy}`;
     }
 
     function renderHeroBanner() {
@@ -239,10 +269,10 @@
         container.innerHTML = keys.map(id => {
             const m = matchData[id];
             const isLoss = m.loser.includes('Team 1');
-            
-            const mvpData = calculateMatchMVP(m);
+
+            const mvpData = (typeof calculateMatchMVP === 'function') ? calculateMatchMVP(m) : null;
             let mvpText = mvpData ? `${mvpData.name} (${mvpData.k}-${mvpData.d})` : '—';
-            
+
             return `
                 <div class="match-card ${isLoss ? 'loss' : ''}" onclick="location.href='match.html?id=${id}'">
                     <div class="match-top"><span class="title">${m.title}</span><span class="date">${m.date} · ${m.score}</span></div>
@@ -259,7 +289,7 @@
 
     function renderSchedule() {
         const container = document.getElementById('scheduleList');
-        
+
         const scheduleData = [
             { date: "2 Янв", time: "14:00", match: "Вайлдкард (TBD vs TBD)", format: "BO1", tour: "MPL KICKOFF 2027" },
             { date: "2 Янв", time: "18:00", match: "Полуфинал 1 (TBD vs TBD)", format: "BO3", tour: "MPL KICKOFF 2027" },
@@ -415,12 +445,12 @@
     renderHeroBanner();
     renderMatchesList();
     renderSchedule();
-    renderTransfers(); 
+    renderTransfers();
     renderMonthFilter();
     renderTopPlayers('rating');
 </script>
 
-    <script src="js/nav.js"></script>
-    
+<script src="js/nav.js"></script>
+
 </body>
 </html>
