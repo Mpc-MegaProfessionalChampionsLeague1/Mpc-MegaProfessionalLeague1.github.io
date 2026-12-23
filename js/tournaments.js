@@ -6,12 +6,12 @@ const tournamentsData = [
     year: 2027,
     month: 1,
     status: "upcoming",
-    dates: "TBD 2027",
+    dates: "2–3 января 2027",
     prizePool: "TBD",
-    teamsCount: "TBD",
+    teamsCount: "6",
     location: "Online",
-    description: "Первый турнир MPL в 2027 году. Подробности будут позже.",
-    teams: [],
+    description: "Первый турнир MPL в 2027 году. Даты проведения: 2–3 января. Подробности будут позже.",
+    teams: [], // пусто → в обзоре будет 6 заглушек TBD
     matches: [],
     prizeDistribution: [
       { place: "1st", reward: "TBD" },
