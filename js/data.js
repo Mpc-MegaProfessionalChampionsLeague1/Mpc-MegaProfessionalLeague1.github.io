@@ -191,3 +191,35 @@ function saveAvatar(playerName, dataUrl) {
     const player = playersData.find(p => p.name === playerName);
     if (player) player.avatar = dataUrl;
 }
+
+
+// ===== НОВОСТИ =====
+const newsData = [
+    {
+        id: "news-1",
+        title: "MPL KICKOFF 2027 — даты объявлены",
+        date: "2026-12-20",
+        author: "admin",
+        text: "Первый турнир 2027 года пройдёт 2–3 января. Формат — 6 команд по 2 игрока. Окончательное составление пар — 1 января.",
+        tags: ["турнир", "анонс"],
+        link: "tournament.html?id=mpl-kickoff-2027"
+    },
+    {
+        id: "news-2",
+        title: "Итоги года: кто тащил сезон",
+        date: "2026-12-18",
+        author: "admin",
+        text: "Собрали статистику сезона: лучший рейтинг, худший матч, серии побед. Смотри в разделе «Итоги года».",
+        tags: ["статистика", "итоги"],
+        link: "awards.html"
+    },
+    {
+        id: "news-3",
+        title: "Составы на турнир — предварительно",
+        date: "2026-12-15",
+        author: "admin",
+        text: "Разбили 12 игроков на 6 пар по рейтингу. Составы могут меняться до 1 января 2027.",
+        tags: ["составы", "draw"],
+        link: "draw.html"
+    }
+];
