@@ -14,7 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
         { href: 'tournaments.html', label: '04 / Турниры' },
         { href: 'stats.html', label: '05 / Статистика' },
         { href: 'rules.html', label: '06 / Правила' }, // <--- ДОБАВЬ ВОТ ЭТУ СТРОКУ
-        { href: 'about.html', label: '07 / О сайте' }
+        { href: 'about.html', label: '07 / О сайте' },
+        { href: 'awards.html', label: '08 / ИТОГИ ГОДА' }
     ];
 
     let navHTML = '<nav class="nav">';
