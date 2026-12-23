@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPL — Итоги года</title>
+
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=55">
+
+    <style>
+        .awards-hero {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 24px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .awards-hero h2 {
+            font-family: var(--mono);
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        .awards-hero p { color: var(--muted); font-size: 13px; max-width: 600px; line-height: 1.5; }
+        .awards-select {
+            background: var(--bg);
+            border: 1px solid var(--border-2);
+            color: var(--text);
+            padding: 10px 14px;
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            min-width: 220px;
+            border-radius: 0;
+        }
+        .awards-select:focus { border-color: var(--accent); }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 1000px) { .awards-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 550px) { .awards-grid { grid-template-columns: 1fr; } }
+
+        .award-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 18px;
+            text-align: center;
+            position: relative;
+            transition: 0.2s;
+        }
+        .award-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 30px; height: 2px;
+            background: var(--accent);
+        }
+        .award-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .award-card .award-icon { font-size: 22px; margin-bottom: 8px; }
+        .award-card .award-value {
+            font-family: var(--mono);
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+        .award-card .award-value.good { color: var(--success); }
+        .award-card .award-value.bad { color: var(--danger); }
+        .award-card .award-label {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            font-family: var(--mono);
+        }
+        .award-card .award-sub {
+            font-size: 11px;
+            color: var(--text);
+            margin-top: 4px;
+            font-family: var(--mono);
+        }
+
+        .award-section-title {
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 24px 0 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .award-list { display: flex; flex-direction: column; gap: 8px; }
+        .award-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            font-family: var(--mono);
+            font-size: 12px;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .award-row:hover { border-color: var(--accent); background: var(--surface-2); transform: translateX(3px); }
+        .award-row .ar-left { display: flex; align-items: center; gap: 10px; color: var(--text); }
+        .award-row .ar-rank { color: var(--muted); font-weight: 700; min-width: 24px; }
+        .award-row .ar-val { color: var(--accent); font-weight: 800; }
+        .award-row .ar-val.good { color: var(--success); }
+        .award-row .ar-val.bad { color: var(--danger); }
+
+        .moment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 800px) { .moment-grid { grid-template-columns: 1fr; } }
+
+        .moment-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 18px;
+            position: relative;
+        }
+        .moment-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 40px; height: 2px;
+            background: var(--accent);
+        }
+        .moment-card.bad::before { background: var(--danger); }
+        .moment-card .moment-tag {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 8px;
+            background: var(--accent);
+            color: #000;
+            margin-bottom: 10px;
+        }
+        .moment-card.bad .moment-tag { background: var(--danger); color: #fff; }
+        .moment-card .moment-title {
+            font-family: var(--mono);
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .moment-card .moment-meta {
+            font-size: 11px;
+            color: var(--muted);
+            font-family: var(--mono);
+            margin-bottom: 10px;
+        }
+        .moment-card .moment-body {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .moment-card .moment-body b { color: var(--text); }
+        .moment-card .moment-body .hl { color: var(--accent); font-weight: 700; }
+        .moment-card .moment-body .bd { color: var(--danger); font-weight: 700; }
+
+        .fun-fact {
+            background: var(--surface-2);
+            border: 1px dashed var(--border-2);
+            padding: 14px 16px;
+            margin-top: 10px;
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .fun-fact b { color: var(--accent); }
+    </style>
+</head>
+<body class="theme-terminal">
+<div class="container">
+    <div class="header">
+        <div class="logo" onclick="location.href='index.html'" style="cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; justify-content:center;">
+            <div style="display:flex; align-items:flex-start; gap:2px;">
+                <svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="32" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="36" fill="#ffffff" letter-spacing="-2">MPL</text>
+                    <g transform="translate(67, 10)">
+                        <rect x="6" y="0" width="4" height="16" fill="var(--accent)" />
+                        <rect x="0" y="6" width="16" height="4" fill="var(--accent)" />
+                    </g>
+                </svg>
+            </div>
+            <div style="font-family:'JetBrains Mono', monospace; font-size:9px; color:#00d2ff; letter-spacing: 3px; margin-top:-6px; margin-left: 2px;">FRIENDLY MATCHES</div>
+        </div>
+        <div class="header-right">
+            <span>📅 Май-Сентябрь 2026</span>
+            <span class="status">● LIVE</span>
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">◐</button>
+        </div>
+    </div>
+
+    <div id="nav-placeholder"></div>
+
+    <div class="awards-hero">
+        <div>
+            <h2>🏆 ИТОГИ ГОДА</h2>
+            <p>Сводка сезона: кто тащил, кто провалился, лучшие и худшие матчи, рекорды и курьёзы. Выбери игрока в списке справа — или смотри общую сводку.</p>
+        </div>
+        <div>
+            <select class="awards-select" id="playerSelect" onchange="renderAwards()">
+                <option value="ALL">🌐 Общая сводка</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="awardsContent"></div>
+
+    <div class="footer">MPL · Mega Professional League · <b>YEARLY AWARDS</b> · Май-Сентябрь 2026</div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+    function toggleTheme() {
+        document.body.classList.toggle('light');
+        document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐';
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
+        document.body.className = savedTheme;
+        fillPlayerSelect();
+        renderAwards();
+    });
+
+    // Собираем все матчи в плоский массив с доп. полями
+    function collectMatches() {
+        const list = [];
+        Object.keys(matchData).forEach(key => {
+            const m = matchData[key];
+            const teams = m.teams || (m.total && m.total.teams);
+            if (!teams) return;
+            const winSide = teams.win, lossSide = teams.loss;
+            if (!winSide || !lossSide) return;
+
+            const score = (m.score || '').split(':');
+            const s1 = parseInt(score[0]) || 0;
+            const s2 = parseInt(score[1]) || 0;
+            const totalFrags = [...(winSide.players || []), ...(lossSide.players || [])].reduce((sum, p) => sum + (p.k || 0), 0);
+
+            // MVP по рейтингу среди всех участников
+            const all = [...(winSide.players || []), ...(lossSide.players || [])];
+            let mvp = null;
+            all.forEach(p => { if (!mvp || (p.adr || 0) > (mvp.adr || 0)) mvp = p; });
+
+            list.push({
+                id: key,
+                date: m.date || '',
+                title: m.title || '',
+                winner: m.winner || winSide.name || 'Победитель',
+                loser: m.loser || lossSide.name || 'Проигравший',
+                score: m.score || `${s1}:${s2}`,
+                s1, s2,
+                totalFrags,
+                mvp,
+                winPlayers: winSide.players || [],
+                lossPlayers: lossSide.players || []
+            });
+        });
+        return list;
+    }
+
+    function fillPlayerSelect() {
+        const sel = document.getElementById('playerSelect');
+        if (typeof playersData === 'undefined') return;
+        const sorted = [...playersData].sort((a, b) => b.rating - a.rating);
+        sorted.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.name;
+            opt.textContent = `${p.name} — рейтинг ${p.rating.toFixed(2)}`;
+            sel.appendChild(opt);
+        });
+    }
+
+    function renderAwards() {
+        const container = document.getElementById('awardsContent');
+        const selected = document.getElementById('playerSelect').value;
+        const matches = collectMatches();
+
+        if (selected === 'ALL') {
+            renderGeneral(container, matches);
+        } else {
+            renderPlayer(container, matches, selected);
+        }
+    }
+
+    // ===== ОБЩАЯ СВОДКА =====
+    function renderGeneral(container, matches) {
+        const totalMatches = matches.length;
+        const totalKills = matches.reduce((s, m) => s + m.totalFrags, 0);
+        const totalDeaths = (typeof playersData !== 'undefined') ? playersData.reduce((s, p) => s + (p.d || 0), 0) : 0;
+
+        // Лучший матч: самый длинный по счёту / с максимальным кол-вом фрагов
+        const bestMatch = [...matches].sort((a, b) => b.totalFrags - a.totalFrags)[0] || null;
+        // Худший матч: с минимальным кол-вом фрагов
+        const worstMatch = [...matches].sort((a, b) => a.totalFrags - b.totalFrags)[0] || null;
+        // Самый разгромный (макс разница)
+        const mostOneSided = [...matches].sort((a, b) => Math.abs(b.s1 - b.s2) - Math.abs(a.s1 - a.s2))[0] || null;
+        // Самый близкий (мин разница)
+        const closestMatch = [...matches].filter(m => m.s1 !== m.s2).sort((a, b) => Math.abs(a.s1 - a.s2) - Math.abs(b.s1 - b.s2))[0] || null;
+
+        // Топ игроков
+        const players = (typeof playersData !== 'undefined') ? [...playersData] : [];
+        const topRating = [...players].sort((a, b) => b.rating - a.rating)[0] || null;
+        const topKD = [...players].sort((a, b) => b.kd - a.kd)[0] || null;
+        const topADR = [...players].sort((a, b) => b.adr - a.adr)[0] || null;
+        const topKills = [...players].sort((a, b) => b.k - a.k)[0] || null;
+        const worstRating = [...players].sort((a, b) => a.rating - b.rating)[0] || null;
+
+        // Игрок года: рейтинг + K/D + ADR
+        let playerOfYear = null;
+        if (players.length) {
+            playerOfYear = [...players].sort((a, b) => {
+                const sa = a.rating * 2 + a.kd + a.adr / 100;
+                const sb = b.rating * 2 + b.kd + b.adr / 100;
+                return sb - sa;
+            })[0];
+        }
+
+        const teamStats = {};
+        matches.forEach(m => {
+            if (!teamStats[m.winner]) teamStats[m.winner] = { wins: 0, losses: 0 };
+            if (!teamStats[m.loser]) teamStats[m.loser] = { wins: 0, losses: 0 };
+            teamStats[m.winner].wins++;
+            teamStats[m.loser].losses++;
+        });
+        const teamOfYear = Object.entries(teamStats).sort((a, b) => b[1].wins - a[1].wins)[0];
+
+        container.innerHTML = `
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-icon">🎮</div>
+                    <div class="award-value">${totalMatches}</div>
+                    <div class="award-label">Матчей сыграно</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">💥</div>
+                    <div class="award-value">${totalKills}</div>
+                    <div class="award-label">Всего фрагов</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">💀</div>
+                    <div class="award-value bad">${totalDeaths}</div>
+                    <div class="award-label">Всего смертей</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">👥</div>
+                    <div class="award-value">${players.length}</div>
+                    <div class="award-label">Игроков в лиге</div>
+                </div>
+            </div>
+
+            <div class="award-section-title">>_ ГЛАВНЫЕ НАГРАДЫ СЕЗОНА</div>
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-icon">👑</div>
+                    <div class="award-value good">${playerOfYear ? playerOfYear.name : '—'}</div>
+                    <div class="award-label">Игрок года</div>
+                    <div class="award-sub">Рейтинг ${playerOfYear ? playerOfYear.rating.toFixed(2) : '—'}</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">🎯</div>
+                    <div class="award-value good">${topRating ? topRating.name : '—'}</div>
+                    <div class="award-label">Лучший по Rating</div>
+                    <div class="award-sub">${topRating ? topRating.rating.toFixed(2) : '—'}</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">🔥</div>
+                    <div class="award-value good">${topKD ? topKD.name : '—'}</div>
+                    <div class="award-label">Лучший K/D</div>
+                    <div class="award-sub">${topKD ? topKD.kd.toFixed(2) : '—'}</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">💣</div>
+                    <div class="award-value good">${topADR ? topADR.name : '—'}</div>
+                    <div class="award-label">Лучший ADR</div>
+                    <div class="award-sub">${topADR ? topADR.adr : '—'}</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">☠️</div>
+                    <div class="award-value">${topKills ? topKills.name : '—'}</div>
+                    <div class="award-label">Больше всех фрагов</div>
+                    <div class="award-sub">${topKills ? topKills.k : '—'} убийств</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">📉</div>
+                    <div class="award-value bad">${worstRating ? worstRating.name : '—'}</div>
+                    <div class="award-label">Худший по Rating</div>
+                    <div class="award-sub">${worstRating ? worstRating.rating.toFixed(2) : '—'}</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">🏢</div>
+                    <div class="award-value good">${teamOfYear ? teamOfYear[0] : '—'}</div>
+                    <div class="award-label">Команда года</div>
+                    <div class="award-sub">${teamOfYear ? teamOfYear[1].wins + ' побед' : '—'}</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">💀</div>
+                    <div class="award-value bad">${topKills ? (topKills.d || 0) : '—'}</div>
+                    <div class="award-label">Смертей у лидера</div>
+                    <div class="award-sub">${topKills ? topKills.name : '—'}</div>
+                </div>
+            </div>
+
+            <div class="award-section-title">>_ ЛУЧШИЕ И ХУДШИЕ МАТЧИ</div>
+            <div class="moment-grid">
+                <div class="moment-card">
+                    <span class="moment-tag">Лучший матч</span>
+                    <div class="moment-title">${bestMatch ? `${bestMatch.winner} vs ${bestMatch.loser}` : '—'}</div>
+                    <div class="moment-meta">${bestMatch ? `${bestMatch.date} · счёт ${bestMatch.score}` : ''}</div>
+                    <div class="moment-body">
+                        ${bestMatch ? `Самый результативный матч сезона: <b>${bestMatch.totalFrags}</b> фрагов на двоих.` : 'Матчей пока нет.'}
+                    </div>
+                </div>
+                <div class="moment-card bad">
+                    <span class="moment-tag">Худший матч</span>
+                    <div class="moment-title">${worstMatch ? `${worstMatch.winner} vs ${worstMatch.loser}` : '—'}</div>
+                    <div class="moment-meta">${worstMatch ? `${worstMatch.date} · счёт ${worstMatch.score}` : ''}</div>
+                    <div class="moment-body">
+                        ${worstMatch ? `Самый «сухой» матч: всего <b>${worstMatch.totalFrags}</b> фрагов. Кто-то явно играл в тильте.` : 'Матчей пока нет.'}
+                    </div>
+                </div>
+                <div class="moment-card">
+                    <span class="moment-tag">Самый разгром</span>
+                    <div class="moment-title">${mostOneSided ? `${mostOneSided.winner} vs ${mostOneSided.loser}` : '—'}</div>
+                    <div class="moment-meta">${mostOneSided ? `${mostOneSided.date} · счёт ${mostOneSided.score}` : ''}</div>
+                    <div class="moment-body">
+                        ${mostOneSided ? `Разница в счёте — <b>${Math.abs(mostOneSided.s1 - mostOneSided.s2)}</b>. Это было больно.` : '—'}
+                    </div>
+                </div>
+                <div class="moment-card">
+                    <span class="moment-tag">Самый близкий матч</span>
+                    <div class="moment-title">${closestMatch ? `${closestMatch.winner} vs ${closestMatch.loser}` : '—'}</div>
+                    <div class="moment-meta">${closestMatch ? `${closestMatch.date} · счёт ${closestMatch.score}` : ''}</div>
+                    <div class="moment-body">
+                        ${closestMatch ? `Решалось на последних раундах: разница всего <b>${Math.abs(closestMatch.s1 - closestMatch.s2)}</b>.` : '—'}
+                    </div>
+                </div>
+            </div>
+
+            <div class="award-section-title">>_ СВОДКА ПО ИГРОКАМ</div>
+            <div class="award-list">
+                ${[...players].sort((a, b) => b.rating - a.rating).map((p, i) => `
+                    <div class="award-row" onclick="document.getElementById('playerSelect').value='${p.name.replace(/'/g, "\\'")}';renderAwards();">
+                        <div class="ar-left">
+                            <span class="ar-rank">#${i + 1}</span>
+                            <span>${p.name}</span>
+                        </div>
+                        <div>
+                            <span class="ar-val">${p.rating.toFixed(2)}</span>
+                            <span style="color:var(--muted);margin-left:12px;">K/D ${p.kd.toFixed(2)}</span>
+                            <span style="color:var(--muted);margin-left:12px;">ADR ${p.adr}</span>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+
+            <div class="fun-fact">
+                💡 <b>Фан-факт:</b> если сложить все фраги сезона — получится <b>${totalKills}</b>. Это больше, чем звёзд в Млечном Пути (шутка, но звучит солидно).
+            </div>
+        `;
+    }
+
+    // ===== ПРОФИЛЬ ИГРОКА В ИТОГАХ =====
+    function renderPlayer(container, matches, name) {
+        const player = (typeof playersData !== 'undefined') ? playersData.find(p => p.name === name) : null;
+        if (!player) { container.innerHTML = '<div class="glass-card" style="padding:20px;color:var(--muted);">Игрок не найден.</div>'; return; }
+
+        const myMatches = matches.filter(m =>
+            [...m.winPlayers, ...m.lossPlayers].some(p => p.name === name)
+        ).map(m => {
+            const inWin = m.winPlayers.some(p => p.name === name);
+            const me = [...m.winPlayers, ...m.lossPlayers].find(p => p.name === name) || {};
+            return { ...m, inWin, me };
+        });
+
+        const wins = myMatches.filter(m => m.inWin).length;
+        const losses = myMatches.length - wins;
+        const winrate = myMatches.length ? Math.round((wins / myMatches.length) * 100) : 0;
+
+        const bestMatch = [...myMatches].sort((a, b) => (b.me.adr || 0) - (a.me.adr || 0))[0] || null;
+        const worstMatch = [...myMatches].sort((a, b) => (a.me.adr || 0) - (b.me.adr || 0))[0] || null;
+        const maxKills = [...myMatches].sort((a, b) => (b.me.k || 0) - (a.me.k || 0))[0] || null;
+
+        // Серия побед
+        const sorted = [...myMatches].sort((a, b) => new Date(b.date) - new Date(a.date));
+        let streak = 0, maxStreak = 0;
+        sorted.forEach(m => { if (m.inWin) { streak++; maxStreak = Math.max(maxStreak, streak); } else streak = 0; });
+
+        const kdRatio = player.d ? (player.k / player.d).toFixed(2) : player.kd.toFixed(2);
+
+        container.innerHTML = `
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-icon">🎮</div>
+                    <div class="award-value">${myMatches.length}</div>
+                    <div class="award-label">Матчей</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">🏆</div>
+                    <div class="award-value good">${wins}</div>
+                    <div class="award-label">Побед</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">💀</div>
+                    <div class="award-value bad">${losses}</div>
+                    <div class="award-label">Поражений</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">📊</div>
+                    <div class="award-value">${winrate}%</div>
+                    <div class="award-label">Винрейт</div>
+                </div>
+            </div>
+
+            <div class="award-section-title">>_ ЛИЧНАЯ СТАТИСТИКА</div>
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-icon">⭐</div>
+                    <div class="award-value good">${player.rating.toFixed(2)}</div>
+                    <div class="award-label">Rating</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">🔥</div>
+                    <div class="award-value">${player.kd.toFixed(2)}</div>
+                    <div class="award-label">K/D</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">💣</div>
+                    <div class="award-value">${player.adr}</div>
+                    <div class="award-label">ADR</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">☠️</div>
+                    <div class="award-value">${player.k} / ${player.d}</div>
+                    <div class="award-label">Убийств / Смертей</div>
+                </div>
+            </div>
+
+            <div class="award-section-title">>_ ЛУЧШИЕ И ХУДШИЕ МАТЧИ ИГРОКА</div>
+            <div class="moment-grid">
+                <div class="moment-card">
+                    <span class="moment-tag">Лучший матч</span>
+                    <div class="moment-title">${bestMatch ? `${bestMatch.winner} vs ${bestMatch.loser}` : '—'}</div>
+                    <div class="moment-meta">${bestMatch ? `${bestMatch.date} · счёт ${bestMatch.score}` : ''}</div>
+                    <div class="moment-body">
+                        ${bestMatch ? `ADR <b>${bestMatch.me.adr}</b>, K/D <b>${bestMatch.me.k}/${bestMatch.me.d}</b>. Результат: <span class="hl">${bestMatch.inWin ? 'Победа' : 'Поражение'}</span>.` : 'Матчей нет.'}
+                    </div>
+                </div>
+                <div class="moment-card bad">
+                    <span class="moment-tag">Худший матч</span>
+                    <div class="moment-title">${worstMatch ? `${worstMatch.winner} vs ${worstMatch.loser}` : '—'}</div>
+                    <div class="moment-meta">${worstMatch ? `${worstMatch.date} · счёт ${worstMatch.score}` : ''}</div>
+                    <div class="moment-body">
+                        ${worstMatch ? `ADR <b>${worstMatch.me.adr}</b>, K/D <b>${worstMatch.me.k}/${worstMatch.me.d}</b>. Результат: <span class="bd">${worstMatch.inWin ? 'Победа' : 'Поражение'}</span>.` : 'Матчей нет.'}
+                    </div>
+                </div>
+                <div class="moment-card">
+                    <span class="moment-tag">Больше всего фрагов</span>
+                    <div class="moment-title">${maxKills ? `${maxKills.winner} vs ${maxKills.loser}` : '—'}</div>
+                    <div class="moment-meta">${maxKills ? `${maxKills.date} · счёт ${maxKills.score}` : ''}</div>
+                    <div class="moment-body">
+                        ${maxKills ? `В этом матче ${name} набил <b>${maxKills.me.k}</b> убийств — личный рекорд.` : '—'}
+                    </div>
+                </div>
+                <div class="moment-card">
+                    <span class="moment-tag">Серия побед</span>
+                    <div class="moment-title">${maxStreak} подряд</div>
+                    <div class="moment-meta">Лучшая серия за сезон</div>
+                    <div class="moment-body">
+                        ${maxStreak >= 3 ? `Это <b>${maxStreak}</b> побед подряд — отличная форма!` : `Пока максимум — <b>${maxStreak}</b> побед подряд. Есть куда расти.`}
+                    </div>
+                </div>
+            </div>
+
+            <div class="award-section-title">>_ ВСЕ МАТЧИ ИГРОКА</div>
+            <div class="award-list">
+                ${myMatches.length ? myMatches.sort((a, b) => new Date(b.date) - new Date(a.date)).map(m => `
+                    <div class="award-row" onclick="location.href='match.html?id=${m.id}'">
+                        <div class="ar-left">
+                            <span class="ar-rank">${m.inWin ? '✅' : '❌'}</span>
+                            <span>${m.winner} vs ${m.loser}</span>
+                        </div>
+                        <div>
+                            <span class="ar-val ${m.inWin ? 'good' : 'bad'}">${m.me.k}/${m.me.d}</span>
+                            <span style="color:var(--muted);margin-left:12px;">ADR ${m.me.adr}</span>
+                            <span style="color:var(--muted);margin-left:12px;">${m.date}</span>
+                        </div>
+                    </div>
+                `).join('') : '<div class="glass-card" style="padding:20px;color:var(--muted);">Нет сыгранных матчей.</div>'}
+            </div>
+
+            <div class="fun-fact">
+                💡 <b>Фан-факт:</b> ${name} сыграл <b>${myMatches.length}</b> матчей, набил <b>${player.k}</b> фрагов и умер <b>${player.d}</b> раз. Соотношение K/D — <b>${kdRatio}</b>.
+            </div>
+        `;
+    }
+</script>
+
+<script src="js/nav.js"></script>
+</body>
+</html>
