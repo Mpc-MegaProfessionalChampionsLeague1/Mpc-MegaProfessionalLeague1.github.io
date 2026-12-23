@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPL - Турнир</title>
-    
+
     <script>
         (function() {
             const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
@@ -15,70 +15,28 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=55">
-    
+
     <style>
-        /* ===== СЕТКА ===== */
-        .bracket-container { 
-            display: flex; gap: 40px; min-width: 950px; margin-top: 20px; 
-            padding-bottom: 20px; overflow-x: auto; align-items: flex-start;
-            position: relative;
-        }
+        .bracket-container { display: flex; gap: 40px; min-width: 950px; margin-top: 20px; padding-bottom: 20px; overflow-x: auto; align-items: flex-start; position: relative; }
         .bracket-col { display: flex; flex-direction: column; justify-content: flex-start; gap: 20px; position: relative; padding-top: 50px; }
         .bracket-title { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; text-transform: uppercase; margin-bottom: 15px; font-weight: 800; position: absolute; top: 0; left: 0; right: 0; }
-        
         .bracket-match-wrapper { display: flex; flex-direction: column; width: 220px; position: relative; cursor: pointer; }
         .bracket-match-date { font-family: var(--mono); font-size: 10px; color: var(--accent); text-align: center; margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
-
-        .bracket-match { 
-            display: flex; flex-direction: column; background: var(--surface); 
-            border: 1px solid var(--border); border-radius: 4px; 
-            transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 2;
-        }
+        .bracket-match { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 2; }
         .bracket-match:hover { border-color: var(--border-2); }
         .bracket-match.active-match { border-color: var(--accent); border-width: 2px; }
-        
         .bracket-team { padding: 8px 12px; font-family: var(--mono); font-size: 12px; color: var(--text); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
         .bracket-team:last-child { border-bottom: none; }
         .bracket-score { font-weight: 800; color: var(--muted); background: var(--bg); padding: 2px 6px; border-radius: 2px; border: 1px solid var(--border); font-size: 12px; }
-
-        /* Отступы для сетки */
         .match-spacing-wildcard { margin-top: 80px; }
         .match-spacing-semi1 { margin-top: 20px; }
         .match-spacing-semi2 { margin-top: 120px; }
         .match-spacing-final { margin-top: 60px; }
         .match-spacing-champ { margin-top: 100px; }
 
-        /* ===== ПАНЕЛЬ (ПОПОВЕР) ===== */
-        .match-details-popover {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            margin-top: 10px;
-            width: 360px;
-            background: var(--surface);
-            border: 1px solid var(--border-2);
-            border-radius: 6px;
-            padding: 14px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
-            z-index: 9999 !important;
-            max-height: 400px;
-            overflow-y: auto;
-        }
+        .match-details-popover { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 10px; width: 360px; background: var(--surface); border: 1px solid var(--border-2); border-radius: 6px; padding: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.9); z-index: 9999 !important; max-height: 400px; overflow-y: auto; }
         .match-details-popover.active { display: block; animation: popIn 0.2s ease-out; }
-        
-        .match-details-popover::before {
-            content: '';
-            position: absolute;
-            top: -6px; left: 50%; transform: translateX(-50%);
-            width: 10px; height: 10px;
-            background: var(--surface);
-            border-left: 1px solid var(--border-2);
-            border-top: 1px solid var(--border-2);
-            transform: translateX(-50%) rotate(45deg);
-        }
-
+        .match-details-popover::before { content: ''; position: absolute; top: -6px; left: 50%; width: 10px; height: 10px; background: var(--surface); border-left: 1px solid var(--border-2); border-top: 1px solid var(--border-2); transform: translateX(-50%) rotate(45deg); }
         @keyframes popIn { from { opacity: 0; transform: translate(-50%, -5px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
         .panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
@@ -87,24 +45,21 @@
         .panel-vs { color: var(--dim); font-size: 12px; }
         .close-panel-btn { background: transparent; border: none; color: var(--muted); font-size: 16px; cursor: pointer; }
         .close-panel-btn:hover { color: var(--danger); }
-
         .lineups-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .lineup-side { display: flex; flex-direction: column; gap: 6px; }
         .lineup-side-title { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
-        
         .player-select-row { display: flex; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1px solid var(--border); padding: 6px 8px; border-radius: 4px; font-family: var(--mono); font-size: 11px; }
         .player-select-row select { background: transparent; border: none; color: var(--text); font-family: var(--mono); font-size: 11px; outline: none; cursor: pointer; flex: 1; width: 100px; }
         .player-select-row select option { background: var(--bg); color: var(--text); }
-        .player-select-row .p-rating { font-weight: 800; color: var(--accent); margin-left: 6px; }
-
         .prob-section { margin-top: 10px; background: #1a1e26; padding: 8px; border-radius: 4px; border: 1px solid var(--border); }
         .prob-title { font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
         .prob-bars { display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; }
         .prob-bar-left { background: #66c0f4; display: flex; align-items: center; justify-content: flex-start; padding-left: 4px; font-family: var(--mono); font-weight: 800; font-size: 9px; color: #000; transition: width 0.3s ease; }
         .prob-bar-right { background: var(--accent); display: flex; align-items: center; justify-content: flex-end; padding-right: 4px; font-family: var(--mono); font-weight: 800; font-size: 9px; color: #000; transition: width 0.3s ease; }
-
         .save-btn { width: 100%; margin-top: 10px; padding: 6px; background: var(--accent); color: #000; font-family: var(--mono); font-size: 11px; font-weight: 800; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: 0.2s; }
         .save-btn:hover { background: #fff; }
+        .hltv-info-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .hltv-info-table td { padding: 6px 0; border-bottom: 1px solid var(--border); }
     </style>
 </head>
 <body>
@@ -142,7 +97,6 @@
             </div>
             <h1 style="font-family: var(--mono); font-size: 42px; font-weight: 800; color: var(--text); letter-spacing: -2px; margin: 0;" id="t-name">MPL KICKOFF 2027</h1>
         </div>
-        
         <div class="tabs-container" style="margin: 0; border: none; border-bottom: 1px solid var(--border);">
             <button class="tab-btn active" onclick="switchTab('overview')" id="tab-overview" style="flex: 1; padding: 15px;">Обзор</button>
             <button class="tab-btn" onclick="switchTab('matches')" id="tab-matches" style="flex: 1; padding: 15px;">Матчи</button>
@@ -150,14 +104,8 @@
         </div>
     </div>
 
-    <div id="content-overview" class="tab-content active">
-        <!-- Обзор -->
-    </div>
-
-    <div id="content-matches" class="tab-content">
-        <!-- Матчи -->
-    </div>
-
+    <div id="content-overview" class="tab-content active"></div>
+    <div id="content-matches" class="tab-content"></div>
     <div id="content-bracket" class="tab-content" style="overflow-x: auto;">
         <div id="bracket-container" class="bracket-container"></div>
     </div>
@@ -166,65 +114,128 @@
 </div>
 
 <script src="js/data.js"></script>
+<script src="js/tournaments.js"></script>
 <script>
-    // ФИКС ТЕМЫ
-    function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
-    window.addEventListener('DOMContentLoaded', () => { 
-        const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal'; 
-        document.body.className = savedTheme; 
+    function toggleTheme() {
+        document.body.classList.toggle('light');
+        document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐';
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const tournamentId = urlParams.get('id');
+    const tournament = (typeof tournamentsData !== 'undefined')
+        ? tournamentsData.find(t => t.id === tournamentId)
+        : null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
+        document.body.className = savedTheme;
         document.getElementById('app').style.display = 'block';
+
+        if (tournament) {
+            document.getElementById('t-name').textContent = tournament.name || 'Турнир';
+            document.getElementById('t-status').textContent = (tournament.status || 'upcoming').toUpperCase();
+        }
+
+        renderOverview();
+        renderMatches();
         renderBracket();
     });
 
-    // ВКЛАДКИ
     function switchTab(tabName) {
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-        if (tabName === 'overview') {
-            document.getElementById('content-overview').classList.add('active');
-            document.getElementById('tab-overview').classList.add('active');
-        } else if (tabName === 'matches') {
-            document.getElementById('content-matches').classList.add('active');
-            document.getElementById('tab-matches').classList.add('active');
-        } else if (tabName === 'bracket') {
-            document.getElementById('content-bracket').classList.add('active');
-            document.getElementById('tab-bracket').classList.add('active');
-        }
+        document.getElementById('content-' + tabName).classList.add('active');
+        document.getElementById('tab-' + tabName).classList.add('active');
     }
 
-    // СЕТКА
+    // ===== ОБЗОР =====
+    function renderOverview() {
+        const el = document.getElementById('content-overview');
+        if (!tournament) {
+            el.innerHTML = '<div class="glass-card" style="padding:20px;color:var(--muted);">Турнир не найден. <a href="tournaments.html" style="color:var(--accent);">К списку турниров</a></div>';
+            return;
+        }
+        const teams = (tournament.teams && tournament.teams.length) ? tournament.teams : Array(8).fill('TBD');
+        el.innerHTML = `
+            <div class="glass-card" style="padding:20px;margin-bottom:16px;">
+                <div class="panel-title">Описание</div>
+                <p style="color:var(--muted);font-size:13px;line-height:1.6;">${tournament.description || 'Описание турнира будет добавлено позже.'}</p>
+            </div>
+            <div class="glass-card" style="padding:20px;margin-bottom:16px;">
+                <div class="panel-title">Информация</div>
+                <table class="hltv-info-table">
+                    <tr><td style="color:var(--muted);">Даты</td><td style="text-align:right;font-weight:600;">${tournament.dates || 'TBD'}</td></tr>
+                    <tr><td style="color:var(--muted);">Призовой фонд</td><td style="text-align:right;font-weight:600;">${tournament.prizePool || 'TBD'}</td></tr>
+                    <tr><td style="color:var(--muted);">Команд</td><td style="text-align:right;font-weight:600;">${tournament.teamsCount || 'TBD'}</td></tr>
+                    <tr><td style="color:var(--muted);">Локация</td><td style="text-align:right;font-weight:600;">${tournament.location || 'TBD'}</td></tr>
+                </table>
+            </div>
+            <div class="glass-card" style="padding:20px;">
+                <div class="panel-title">Участники <span>Team list</span></div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px;">
+                    ${teams.map(t => `<div style="background:var(--surface-2);border:1px solid var(--border);padding:16px 10px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);">${t}</div>`).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    // ===== МАТЧИ =====
+    function renderMatches() {
+        const el = document.getElementById('content-matches');
+        if (!tournament) { el.innerHTML = ''; return; }
+        const ids = tournament.matches || [];
+        const ms = (typeof matchData !== 'undefined')
+            ? ids.map(k => matchData[k]).filter(Boolean)
+            : [];
+        if (!ms.length) {
+            el.innerHTML = '<div class="glass-card" style="padding:20px;color:var(--muted);">Матчи турнира ещё не назначены (TBD).</div>';
+            return;
+        }
+        el.innerHTML = ms.map(m => `
+            <div class="match-card" style="margin-bottom:10px;" onclick="location.href='match.html?id=${m.id || ''}'">
+                <div class="match-top"><span class="title">${m.title || 'Матч'}</span><span class="date">${m.date || ''}</span></div>
+                <div class="match-teams">
+                    <div class="team win"><span class="name">${m.winner || 'TBD'}</span><span class="score">${(m.score || '').split(':')[0] || '-'}</span></div>
+                    <span class="vs">vs</span>
+                    <div class="team loss"><span class="score">${(m.score || '').split(':')[1] || '-'}</span><span class="name">${m.loser || 'TBD'}</span></div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ===== СЕТКА =====
     const matchLineups = JSON.parse(localStorage.getItem('mpl_lineups')) || {};
+    let activePopover = null;
 
     function renderBracket() {
         const container = document.getElementById('bracket-container');
         container.innerHTML = '';
 
-        const col1 = document.createElement('div'); 
+        const col1 = document.createElement('div');
         col1.className = 'bracket-col';
-        col1.innerHTML = '<div class="bracket-title">ВАЙЛДКАРД</div>';
-        col1.innerHTML += createMatchHTML('wildcard', '2 Января • 14:00', 'TBD (Пара 5)', 'TBD (Пара 6)', 'match-spacing-wildcard');
+        col1.innerHTML = '<div class="bracket-title">ВАЙЛДКАРД</div>' +
+            createMatchHTML('wildcard', '2 Января • 14:00', 'TBD (Пара 5)', 'TBD (Пара 6)', 'match-spacing-wildcard');
 
-        const col2 = document.createElement('div'); 
+        const col2 = document.createElement('div');
         col2.className = 'bracket-col';
-        col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div>';
-        col2.innerHTML += createMatchHTML('semi1', '2 Января • 18:00', 'TBD (Пара 1)', 'TBD (Пара 2)', 'match-spacing-semi1');
-        col2.innerHTML += createMatchHTML('semi2', '2 Января • 19:00', 'TBD (Пара 3)', 'Победитель ВК', 'match-spacing-semi2');
+        col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div>' +
+            createMatchHTML('semi1', '2 Января • 18:00', 'TBD (Пара 1)', 'TBD (Пара 2)', 'match-spacing-semi1') +
+            createMatchHTML('semi2', '2 Января • 19:00', 'TBD (Пара 3)', 'Победитель ВК', 'match-spacing-semi2');
 
-        const col3 = document.createElement('div'); 
+        const col3 = document.createElement('div');
         col3.className = 'bracket-col';
-        col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div>';
-        col3.innerHTML += createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2', 'match-spacing-final');
+        col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div>' +
+            createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2', 'match-spacing-final');
 
-        const col4 = document.createElement('div'); 
+        const col4 = document.createElement('div');
         col4.className = 'bracket-col';
-        col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div>';
-        col4.innerHTML += `
-            <div class="bracket-match-wrapper match-spacing-champ" style="width: 180px;">
+        col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div>' +
+            `<div class="bracket-match-wrapper match-spacing-champ" style="width: 180px;">
                 <div class="bracket-match" style="border: 1px solid var(--accent); background: rgba(200,255,0,0.05);">
                     <div class="bracket-team" style="justify-content: center; color: var(--accent); font-weight: 800; font-size: 14px; padding: 20px 10px;">TBD</div>
                 </div>
-            </div>
-        `;
+            </div>`;
 
         container.appendChild(col1);
         container.appendChild(col2);
@@ -244,168 +255,117 @@
         `;
     }
 
-    // ПАНЕЛЬ
-    let currentMatchId = null;
-    let activePopover = null;
+    // ===== ПОПОВЕР =====
+    function openPopover(event, matchId, team1, team2) {
+        event.stopPropagation();
+        if (activePopover) { activePopover.remove(); activePopover = null; }
 
-    function openPopover(event, matchId, team1Name, team2Name) {
-        // Если панель уже открыта для этого матча — закрываем
-        if (activePopover && activePopover.dataset.match === matchId) {
-            closePopover();
-            return;
-        }
-        closePopover(); // Закрываем старую, если была
+        const players = (typeof playersData !== 'undefined')
+            ? playersData.map(p => `<option value="${p.name}">${p.name} (${p.rating.toFixed(2)})</option>`).join('')
+            : '<option value="">Нет игроков</option>';
 
-        // Подсветка матча
-        document.querySelectorAll('.bracket-match').forEach(el => el.classList.remove('active-match'));
-        const matchEl = document.getElementById(`match-${matchId}`);
-        matchEl.classList.add('active-match');
+        const saved = matchLineups[matchId] || { left: [], right: [] };
 
-        currentMatchId = matchId;
-
-        // Создаем поповер
-        const popover = document.createElement('div');
-        popover.className = 'match-details-popover active';
-        popover.dataset.match = matchId;
-        
-        // ФИКС: Останавливаем всплытие клика на самом поповере, чтобы он не закрывался
-        popover.onclick = (e) => e.stopPropagation();
-        
-        popover.innerHTML = `
+        const pop = document.createElement('div');
+        pop.className = 'match-details-popover active';
+        pop.onclick = e => e.stopPropagation();
+        pop.innerHTML = `
             <div class="panel-header">
                 <div class="panel-teams">
-                    <div class="panel-team-logo">?</div>
-                    <span>${team1Name}</span>
+                    <div class="panel-team-logo">${team1[0] || '?'}</div>
+                    <span>${team1}</span>
                     <span class="panel-vs">vs</span>
-                    <span>${team2Name}</span>
-                    <div class="panel-team-logo">?</div>
+                    <span>${team2}</span>
+                    <div class="panel-team-logo">${team2[0] || '?'}</div>
                 </div>
                 <button class="close-panel-btn" onclick="closePopover()">✕</button>
             </div>
             <div class="lineups-container">
-                <div class="lineup-side" id="lineupTeam1">
-                    <div class="lineup-side-title">Состав Team 1</div>
-                    ${generatePlayerSlots()}
+                <div class="lineup-side">
+                    <div class="lineup-side-title">${team1}</div>
+                    ${[0,1,2,3,4].map(i => `
+                        <div class="player-select-row">
+                            <select data-side="left" data-idx="${i}">
+                                <option value="">—</option>
+                                ${players}
+                            </select>
+                        </div>
+                    `).join('')}
                 </div>
-                <div class="lineup-side" id="lineupTeam2">
-                    <div class="lineup-side-title">Состав Team 2</div>
-                    ${generatePlayerSlots()}
+                <div class="lineup-side">
+                    <div class="lineup-side-title">${team2}</div>
+                    ${[0,1,2,3,4].map(i => `
+                        <div class="player-select-row">
+                            <select data-side="right" data-idx="${i}">
+                                <option value="">—</option>
+                                ${players}
+                            </select>
+                        </div>
+                    `).join('')}
                 </div>
             </div>
             <div class="prob-section">
-                <div class="prob-title">Win Probability</div>
+                <div class="prob-title">Вероятность победы</div>
                 <div class="prob-bars">
-                    <div class="prob-bar-left" id="probBarLeft" style="width: 50%;">50%</div>
-                    <div class="prob-bar-right" id="probBarRight" style="width: 50%;">50%</div>
+                    <div class="prob-bar-left" id="prob-left" style="width:50%">50%</div>
+                    <div class="prob-bar-right" id="prob-right" style="width:50%">50%</div>
                 </div>
             </div>
-            <button class="save-btn" onclick="saveLineups()">Сохранить состав</button>
+            <button class="save-btn" onclick="saveLineup('${matchId}')">Сохранить состав</button>
         `;
+        document.body.appendChild(pop);
 
-        // Вставляем поповер внутрь wrapper'а матча
-        event.currentTarget.appendChild(popover);
-        activePopover = popover;
+        const rect = event.currentTarget.getBoundingClientRect();
+        pop.style.left = (rect.left + rect.width / 2 + window.scrollX) + 'px';
+        pop.style.top = (rect.bottom + window.scrollY) + 'px';
 
-        // Восстановление данных
-        if (matchLineups[matchId]) {
-            const saved = matchLineups[matchId];
-            if (saved.team1) {
-                document.querySelectorAll('#lineupTeam1 select').forEach((sel, i) => { if (saved.team1[i]) sel.value = saved.team1[i].name; });
-            }
-            if (saved.team2) {
-                document.querySelectorAll('#lineupTeam2 select').forEach((sel, i) => { if (saved.team2[i]) sel.value = saved.team2[i].name; });
-            }
-        }
+        pop.querySelectorAll('select').forEach(sel => {
+            const side = sel.dataset.side;
+            const idx = parseInt(sel.dataset.idx);
+            const val = saved[side] && saved[side][idx];
+            if (val) sel.value = val;
+            sel.onchange = () => calculateProb(pop);
+        });
 
-        updateWinProbabilities();
-        
-        // Прокручиваем страницу
-        setTimeout(() => {
-            popover.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 100);
+        calculateProb(pop);
+        activePopover = pop;
+
+        document.addEventListener('click', closePopover, { once: true });
     }
 
     function closePopover() {
-        if (activePopover) {
-            activePopover.remove();
-            activePopover = null;
-        }
-        document.querySelectorAll('.bracket-match').forEach(el => el.classList.remove('active-match'));
+        if (activePopover) { activePopover.remove(); activePopover = null; }
     }
 
-    function generatePlayerSlots() {
-        let html = '';
-        for (let i = 0; i < 2; i++) {
-            html += `
-                <div class="player-select-row">
-                    <select onchange="updateWinProbabilities()">
-                        <option value="">Выбрать...</option>
-                        ${playersData.map(p => `<option value="${p.name}" data-rating="${p.rating}">${p.name}</option>`).join('')}
-                    </select>
-                    <span class="p-rating">--</span>
-                </div>
-            `;
-        }
-        return html;
+    function calculateProb(pop) {
+        const left = [], right = [];
+        pop.querySelectorAll('select[data-side="left"]').forEach(s => { if (s.value) left.push(s.value); });
+        pop.querySelectorAll('select[data-side="right"]').forEach(s => { if (s.value) right.push(s.value); });
+
+        const avg = (arr) => {
+            if (!arr.length || typeof playersData === 'undefined') return 1;
+            const vals = arr.map(n => { const p = playersData.find(x => x.name === n); return p ? p.rating : 1; });
+            return vals.reduce((a, b) => a + b, 0) / vals.length;
+        };
+
+        const l = avg(left), r = avg(right);
+        const total = l + r || 1;
+        const lp = Math.round((l / total) * 100);
+        const rp = 100 - lp;
+
+        const pl = pop.querySelector('#prob-left');
+        const pr = pop.querySelector('#prob-right');
+        if (pl) { pl.style.width = lp + '%'; pl.textContent = lp + '%'; }
+        if (pr) { pr.style.width = rp + '%'; pr.textContent = rp + '%'; }
     }
 
-    function updateWinProbabilities() {
-        let team1Rating = 0;
-        let team2Rating = 0;
-        
-        document.querySelectorAll('#lineupTeam1 select').forEach(select => {
-            if (select.value) {
-                const player = playersData.find(p => p.name === select.value);
-                if (player) {
-                    team1Rating += player.rating;
-                    select.nextElementSibling.textContent = player.rating.toFixed(2);
-                }
-            } else {
-                select.nextElementSibling.textContent = '--';
-            }
-        });
-
-        document.querySelectorAll('#lineupTeam2 select').forEach(select => {
-            if (select.value) {
-                const player = playersData.find(p => p.name === select.value);
-                if (player) {
-                    team2Rating += player.rating;
-                    select.nextElementSibling.textContent = player.rating.toFixed(2);
-                }
-            } else {
-                select.nextElementSibling.textContent = '--';
-            }
-        });
-
-        if (team1Rating === 0 && team2Rating === 0) { team1Rating = 1; team2Rating = 1; }
-
-        const total = team1Rating + team2Rating;
-        const prob1 = Math.round((team1Rating / total) * 100);
-        const prob2 = 100 - prob1;
-
-        document.getElementById('probBarLeft').style.width = prob1 + '%';
-        document.getElementById('probBarLeft').textContent = prob1 + '%';
-        document.getElementById('probBarRight').style.width = prob2 + '%';
-        document.getElementById('probBarRight').textContent = prob2 + '%';
-    }
-
-    function saveLineups() {
-        const data = { team1: [], team2: [] };
-        document.querySelectorAll('#lineupTeam1 select').forEach(select => {
-            if (select.value) {
-                const player = playersData.find(p => p.name === select.value);
-                if (player) data.team1.push({ name: player.name, rating: player.rating });
-            }
-        });
-        document.querySelectorAll('#lineupTeam2 select').forEach(select => {
-            if (select.value) {
-                const player = playersData.find(p => p.name === select.value);
-                if (player) data.team2.push({ name: player.name, rating: player.rating });
-            }
-        });
-        matchLineups[currentMatchId] = data;
+    function saveLineup(matchId) {
+        if (!activePopover) return;
+        const left = [], right = [];
+        activePopover.querySelectorAll('select[data-side="left"]').forEach(s => left.push(s.value));
+        activePopover.querySelectorAll('select[data-side="right"]').forEach(s => right.push(s.value));
+        matchLineups[matchId] = { left, right };
         localStorage.setItem('mpl_lineups', JSON.stringify(matchLineups));
-        alert('Состав сохранен!');
         closePopover();
     }
 </script>
