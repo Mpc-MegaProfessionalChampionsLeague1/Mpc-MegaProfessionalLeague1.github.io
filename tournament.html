@@ -17,163 +17,35 @@
     <link rel="stylesheet" href="css/style.css?v=55">
 
     <style>
-        /* ===== СЕТКА ===== */
-        #bracket-wrapper {
-            position: relative;
-            overflow-x: auto;
-            padding: 20px 0 40px;
-        }
-        .bracket-container {
-            display: flex;
-            gap: 80px;
-            min-width: 1100px;
-            position: relative;
-            align-items: flex-start;
-            padding: 0 20px;
-        }
-        .bracket-col {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            width: 220px;
-            flex-shrink: 0;
-        }
-        .bracket-title {
-            font-family: var(--mono);
-            font-size: 12px;
-            color: var(--muted);
-            text-align: center;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-        .bracket-matches {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-around;
-            flex: 1;
-            gap: 20px;
-            height: 100%;
-        }
+        #bracket-wrapper { position: relative; overflow-x: auto; padding: 20px 0 40px; }
+        .bracket-container { display: flex; gap: 80px; min-width: 1000px; position: relative; align-items: flex-start; padding: 0 20px; }
+        .bracket-col { display: flex; flex-direction: column; position: relative; width: 220px; flex-shrink: 0; }
+        .bracket-title { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; text-transform: uppercase; margin-bottom: 20px; font-weight: 800; letter-spacing: 1px; }
+        .bracket-matches { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 20px; height: 360px; }
 
-        .bracket-match-wrapper {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            position: relative;
-            cursor: pointer;
-            z-index: 2;
-        }
-        .bracket-match-date {
-            font-family: var(--mono);
-            font-size: 10px;
-            color: var(--accent);
-            text-align: center;
-            margin-bottom: 4px;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-        .bracket-match {
-            display: flex;
-            flex-direction: column;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            transition: 0.2s;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
+        .bracket-match-wrapper { display: flex; flex-direction: column; width: 100%; position: relative; cursor: pointer; z-index: 2; }
+        .bracket-match-date { font-family: var(--mono); font-size: 10px; color: var(--accent); text-align: center; margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
+        .bracket-match { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
         .bracket-match:hover { border-color: var(--border-2); }
-        .bracket-match.active-match { border-color: var(--accent); border-width: 2px; }
-        .bracket-team {
-            padding: 10px 12px;
-            font-family: var(--mono);
-            font-size: 12px;
-            color: var(--text);
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+        .bracket-team { padding: 10px 12px; font-family: var(--mono); font-size: 12px; color: var(--text); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
         .bracket-team:last-child { border-bottom: none; }
-        .bracket-score {
-            font-weight: 800;
-            color: var(--muted);
-            background: var(--bg);
-            padding: 2px 6px;
-            border-radius: 2px;
-            border: 1px solid var(--border);
-            font-size: 12px;
-        }
-        .bracket-match.champ {
-            border: 1px solid var(--accent);
-            background: rgba(200,255,0,0.05);
-            text-align: center;
-        }
-        .bracket-match.champ .bracket-team {
-            justify-content: center;
-            color: var(--accent);
-            font-weight: 800;
-            font-size: 14px;
-            padding: 20px 10px;
-        }
+        .bracket-score { font-weight: 800; color: var(--muted); background: var(--bg); padding: 2px 6px; border-radius: 2px; border: 1px solid var(--border); font-size: 12px; }
+        .bracket-match.champ { border: 1px solid var(--accent); background: rgba(200,255,0,0.05); text-align: center; }
+        .bracket-match.champ .bracket-team { justify-content: center; color: var(--accent); font-weight: 800; font-size: 14px; padding: 20px 10px; }
 
-        /* ===== СТРЕЛКИ (SVG) ===== */
-        #bracket-arrows {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .bracket-arrow-path {
-            fill: none;
-            stroke: var(--danger);
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            opacity: 0.85;
-        }
-        .bracket-arrow-head {
-            fill: var(--danger);
-            opacity: 0.85;
-        }
+        #bracket-arrows { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .bracket-arrow-path { fill: none; stroke: var(--danger); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+        .bracket-arrow-head { fill: var(--danger); opacity: 0.85; }
 
-        /* ===== ПОПОВЕР ===== */
-        .match-details-popover {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            margin-top: 10px;
-            width: 360px;
-            background: var(--surface);
-            border: 1px solid var(--border-2);
-            border-radius: 6px;
-            padding: 14px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
-            z-index: 9999 !important;
-            max-height: 400px;
-            overflow-y: auto;
-        }
+        .match-details-popover { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 10px; width: 360px; background: var(--surface); border: 1px solid var(--border-2); border-radius: 6px; padding: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.9); z-index: 9999 !important; max-height: 400px; overflow-y: auto; }
         .match-details-popover.active { display: block; animation: popIn 0.2s ease-out; }
-        .match-details-popover::before {
-            content: ''; position: absolute; top: -6px; left: 50%;
-            width: 10px; height: 10px; background: var(--surface);
-            border-left: 1px solid var(--border-2); border-top: 1px solid var(--border-2);
-            transform: translateX(-50%) rotate(45deg);
-        }
+        .match-details-popover::before { content: ''; position: absolute; top: -6px; left: 50%; width: 10px; height: 10px; background: var(--surface); border-left: 1px solid var(--border-2); border-top: 1px solid var(--border-2); transform: translateX(-50%) rotate(45deg); }
         @keyframes popIn { from { opacity: 0; transform: translate(-50%, -5px); } to { opacity: 1; transform: translate(-50%, 0); } }
-
         .panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
         .panel-teams { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; font-weight: 800; color: #fff; }
         .panel-team-logo { width: 24px; height: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); }
         .panel-vs { color: var(--dim); font-size: 12px; }
         .close-panel-btn { background: transparent; border: none; color: var(--muted); font-size: 16px; cursor: pointer; }
-        .close-panel-btn:hover { color: var(--danger); }
         .lineups-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .lineup-side { display: flex; flex-direction: column; gap: 6px; }
         .lineup-side-title { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
@@ -284,7 +156,6 @@
         if (tabName === 'bracket') setTimeout(drawArrows, 50);
     }
 
-    // ===== ОБЗОР =====
     function renderOverview() {
         const el = document.getElementById('content-overview');
         if (!tournament) {
@@ -316,7 +187,6 @@
         `;
     }
 
-    // ===== МАТЧИ =====
     function renderMatches() {
         const el = document.getElementById('content-matches');
         if (!tournament) { el.innerHTML = ''; return; }
@@ -340,7 +210,7 @@
         `).join('');
     }
 
-    // ===== СЕТКА (без команд, слоты TBD) =====
+    // ===== ПРОСТАЯ СЕТКА (Single Elim с bye, без LL) =====
     const matchLineups = JSON.parse(localStorage.getItem('mpl_lineups')) || {};
     let activePopover = null;
 
@@ -348,34 +218,33 @@
         const container = document.getElementById('bracket-container');
         container.innerHTML = '';
 
-        // Четвертьфиналы (3 матча)
+        // Колонка 1: Предварительный раунд (2 матча)
         const col1 = document.createElement('div');
         col1.className = 'bracket-col';
-        col1.innerHTML = '<div class="bracket-title">ЧЕТВЕРТЬФИНАЛЫ</div><div class="bracket-matches">' +
+        col1.innerHTML = '<div class="bracket-title">ПРЕДВАРИТЕЛЬНЫЙ РАУНД</div><div class="bracket-matches" style="justify-content:space-between; height:360px;">' +
             createMatchHTML('qf1', '2 Января • 14:00', 'TBD (Пара 1)', 'TBD (Пара 2)') +
             createMatchHTML('qf2', '2 Января • 15:30', 'TBD (Пара 3)', 'TBD (Пара 4)') +
-            createMatchHTML('qf3', '2 Января • 17:00', 'TBD (Пара 5)', 'TBD (Пара 6)') +
             '</div>';
 
-        // Полуфиналы (2 матча)
+        // Колонка 2: Полуфиналы (2 матча)
         const col2 = document.createElement('div');
         col2.className = 'bracket-col';
-        col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div><div class="bracket-matches" style="justify-content:center; gap:60px;">' +
-            createMatchHTML('sf1', '2 Января • 18:30', 'Победитель ЧФ1', 'Победитель ЧФ2') +
-            createMatchHTML('sf2', '2 Января • 20:00', 'Победитель ЧФ3', 'Лучший проигравший (LL)') +
+        col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:360px;">' +
+            createMatchHTML('sf1', '2 Января • 18:30', 'TBD (bye 1)', 'Победитель ЧФ1') +
+            createMatchHTML('sf2', '2 Января • 20:00', 'TBD (bye 2)', 'Победитель ЧФ2') +
             '</div>';
 
-        // Финал
+        // Колонка 3: Гранд-финал (1 матч по центру)
         const col3 = document.createElement('div');
         col3.className = 'bracket-col';
-        col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div><div class="bracket-matches" style="justify-content:center;">' +
+        col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div><div class="bracket-matches" style="justify-content:center; height:360px;">' +
             createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2') +
             '</div>';
 
-        // Чемпион
+        // Колонка 4: Чемпион
         const col4 = document.createElement('div');
         col4.className = 'bracket-col';
-        col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div><div class="bracket-matches" style="justify-content:center;">' +
+        col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div><div class="bracket-matches" style="justify-content:center; height:360px;">' +
             `<div class="bracket-match-wrapper">
                 <div class="bracket-match champ" id="match-champ">
                     <div class="bracket-team">TBD</div>
@@ -400,7 +269,6 @@
         `;
     }
 
-    // ===== СТРЕЛКИ =====
     function drawArrows() {
         const svg = document.getElementById('bracket-arrows');
         const container = document.getElementById('bracket-container');
@@ -441,15 +309,13 @@
 
         const qf1 = getBox('qf1');
         const qf2 = getBox('qf2');
-        const qf3 = getBox('qf3');
         const sf1 = getBox('sf1');
         const sf2 = getBox('sf2');
         const final = getBox('final');
         const champ = getBox('champ');
 
         if (qf1 && sf1) drawArrow(qf1.right, qf1.cy, sf1.left, sf1.cy);
-        if (qf2 && sf1) drawArrow(qf2.right, qf2.cy, sf1.left, sf1.cy);
-        if (qf3 && sf2) drawArrow(qf3.right, qf3.cy, sf2.left, sf2.cy);
+        if (qf2 && sf2) drawArrow(qf2.right, qf2.cy, sf2.left, sf2.cy);
         if (sf1 && final) drawArrow(sf1.right, sf1.cy, final.left, final.cy);
         if (sf2 && final) drawArrow(sf2.right, sf2.cy, final.left, final.cy);
         if (final && champ) drawArrow(final.right, final.cy, champ.left, champ.cy);
