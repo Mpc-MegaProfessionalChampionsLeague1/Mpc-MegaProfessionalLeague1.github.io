@@ -1,3 +1,4 @@
+
 // ===== КОМАНДЫ (НОВЫЕ, ПО 2 ИГРОКА) =====
 const teamsData = [
     {
@@ -6,7 +7,7 @@ const teamsData = [
         shortName: "T1",
         logo: "",
         players: ["bomba69", "baksyhanovvand..."],
-        rating: 1.88,
+        points: 1000,
         description: "Новый состав на MPL KICKOFF 2027. Опытный лидер + молодой напарник."
     },
     {
@@ -15,7 +16,7 @@ const teamsData = [
         shortName: "T2",
         logo: "",
         players: ["uxaxaxaxa", "balchuqov_valera"],
-        rating: 1.86,
+        points: 1000,
         description: "Стабильный второй номер + игрок с потенциалом."
     },
     {
@@ -24,7 +25,7 @@ const teamsData = [
         shortName: "T3",
         logo: "",
         players: ["Хомяк с авт", "abdalbek"],
-        rating: 2.07,
+        points: 1000,
         description: "Крепкий средний состав с высоким суммарным рейтингом."
     },
     {
@@ -33,7 +34,7 @@ const teamsData = [
         shortName: "T4",
         logo: "",
         players: ["Gonduras228", "Adjiare Gudju"],
-        rating: 2.01,
+        points: 1000,
         description: "Два стабильных игрока без явных звёзд, но с хорошей синергией."
     },
     {
@@ -42,7 +43,7 @@ const teamsData = [
         shortName: "T5",
         logo: "",
         players: ["wadsf", "AFKE"],
-        rating: 1.73,
+        points: 1000,
         description: "Тёмная лошадка турнира."
     },
     {
@@ -51,7 +52,7 @@ const teamsData = [
         shortName: "T6",
         logo: "",
         players: ["Danya", "RUS_ENZO"],
-        rating: null,
+        points: 1000,
         description: "Danya — тёмная лошадка (статы TBD), RUS_ENZO — второй номер."
     }
 ];
