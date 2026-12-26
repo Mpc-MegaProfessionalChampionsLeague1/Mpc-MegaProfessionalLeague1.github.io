@@ -42,7 +42,7 @@
         .hltv-table-header { display: flex; align-items: center; gap: 10px; background: #1a1e26; padding: 12px 16px; border-bottom: 1px solid var(--border); }
         .hltv-table-header img { width: 28px; height: 28px; }
         .hltv-table-header span { font-size: 16px; font-weight: 700; color: #fff; }
-        
+
         .hltv-stats-table { width: 100%; border-collapse: collapse; background: var(--surface); }
         .hltv-stats-table th { text-align: left; padding: 10px 14px; font-family: var(--mono); font-size: 11px; color: #8b9bb0; border-bottom: 1px solid var(--border); text-transform: uppercase; background: #1a1e26; }
         .hltv-stats-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text); font-family: var(--mono); }
@@ -67,11 +67,10 @@
 
         .hltv-lineup-cards { display: flex; gap: 2px; background: var(--border); border: 1px solid var(--border); }
         .hltv-player-card { flex: 1; background: #2a2e37; position: relative; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
-        
+
         .hltv-card-photo { width: 100%; height: 140px; background: #222; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; position: relative; }
         .hltv-card-photo img { width: 100%; height: 100%; object-fit: cover; }
-        
-        /* Иконки на фото */
+
         .hltv-card-icons { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; z-index: 2; }
         .hltv-icon { width: 18px; height: 18px; background: rgba(0,0,0,0.5); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 10px; }
         .hltv-icon.green { background: #1e8b4c; color: #fff; }
@@ -204,7 +203,6 @@
 
         const team1 = findTeamByName(t1Param);
         const team2 = findTeamByName(t2Param);
-
         const roster1 = team1 ? team1.players : [];
         const roster2 = team2 ? team2.players : [];
 
@@ -275,6 +273,13 @@
                 </div>
             </div>`;
 
+        // Карты: BO1 — 1, BO3 — 3, BO5 — 5
+        const mapCount = format === 'BO5' ? 5 : (format === 'BO3' ? 3 : 1);
+        let mapsRows = '';
+        for (let i = 1; i <= mapCount; i++) {
+            mapsRows += `<div class="hltv-map-row"><span class="hltv-map-name">Карта ${i}</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>`;
+        }
+
         container.innerHTML = `
             <a href="matches.html" class="back-btn">← Назад ко всем матчам</a>
 
@@ -294,14 +299,11 @@
                 </div>
             </div>
 
-            <div class="hltv-maps-list">
-    <div class="hltv-box-title">Карты</div>
-    <div class="hltv-map-row"><span class="hltv-map-name">Карта 1</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>
-    ${(format === 'BO3' || format === 'BO5') ? `<div class="hltv-map-row"><span class="hltv-map-name">Карта 2</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>` : ''}
-    ${(format === 'BO3' || format === 'BO5') ? `<div class="hltv-map-row"><span class="hltv-map-name">Карта 3</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>` : ''}
-    ${format === 'BO5' ? `<div class="hltv-map-row"><span class="hltv-map-name">Карта 4</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>` : ''}
-    ${format === 'BO5' ? `<div class="hltv-map-row"><span class="hltv-map-name">Карта 5</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>` : ''}
-</div>
+            <div class="hltv-maps-grid">
+                <div class="hltv-maps-list">
+                    <div class="hltv-box-title">Карты</div>
+                    ${mapsRows}
+                </div>
                 <div class="hltv-info-box">
                     <div class="hltv-box-title">Информация</div>
                     <div style="font-size:12px; color:#8b9bb0; line-height:1.6;">
