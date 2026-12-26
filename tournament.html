@@ -17,26 +17,140 @@
     <link rel="stylesheet" href="css/style.css?v=55">
 
     <style>
-        .bracket-container { display: flex; gap: 40px; min-width: 950px; margin-top: 20px; padding-bottom: 20px; overflow-x: auto; align-items: flex-start; position: relative; }
-        .bracket-col { display: flex; flex-direction: column; justify-content: flex-start; gap: 20px; position: relative; padding-top: 50px; }
-        .bracket-title { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; text-transform: uppercase; margin-bottom: 15px; font-weight: 800; position: absolute; top: 0; left: 0; right: 0; }
-        .bracket-match-wrapper { display: flex; flex-direction: column; width: 220px; position: relative; cursor: pointer; }
-        .bracket-match-date { font-family: var(--mono); font-size: 10px; color: var(--accent); text-align: center; margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
-        .bracket-match { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 2; }
+        /* ===== СЕТКА ===== */
+        #bracket-wrapper {
+            position: relative;
+            overflow-x: auto;
+            padding: 20px 0 40px;
+        }
+        .bracket-container {
+            display: flex;
+            gap: 80px;
+            min-width: 1100px;
+            position: relative;
+            align-items: flex-start;
+            padding: 0 20px;
+        }
+        .bracket-col {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            width: 220px;
+            flex-shrink: 0;
+        }
+        .bracket-title {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .bracket-matches {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            flex: 1;
+            gap: 20px;
+            height: 100%;
+        }
+
+        /* Фиксированные высоты для выравнивания */
+        .bracket-match-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            position: relative;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .bracket-match-date {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .bracket-match {
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
         .bracket-match:hover { border-color: var(--border-2); }
         .bracket-match.active-match { border-color: var(--accent); border-width: 2px; }
-        .bracket-team { padding: 8px 12px; font-family: var(--mono); font-size: 12px; color: var(--text); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .bracket-team {
+            padding: 10px 12px;
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
         .bracket-team:last-child { border-bottom: none; }
-        .bracket-score { font-weight: 800; color: var(--muted); background: var(--bg); padding: 2px 6px; border-radius: 2px; border: 1px solid var(--border); font-size: 12px; }
-        .match-spacing-wildcard { margin-top: 80px; }
-        .match-spacing-semi1 { margin-top: 20px; }
-        .match-spacing-semi2 { margin-top: 120px; }
-        .match-spacing-final { margin-top: 60px; }
-        .match-spacing-champ { margin-top: 100px; }
+        .bracket-score {
+            font-weight: 800;
+            color: var(--muted);
+            background: var(--bg);
+            padding: 2px 6px;
+            border-radius: 2px;
+            border: 1px solid var(--border);
+            font-size: 12px;
+        }
 
-        .match-details-popover { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 10px; width: 360px; background: var(--surface); border: 1px solid var(--border-2); border-radius: 6px; padding: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.9); z-index: 9999 !important; max-height: 400px; overflow-y: auto; }
+        /* ===== СТРЕЛКИ (SVG) ===== */
+        #bracket-arrows {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .bracket-arrow-path {
+            fill: none;
+            stroke: var(--danger);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0.85;
+        }
+
+        /* ===== ПОПОВЕР ===== */
+        .match-details-popover {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 10px;
+            width: 360px;
+            background: var(--surface);
+            border: 1px solid var(--border-2);
+            border-radius: 6px;
+            padding: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+            z-index: 9999 !important;
+            max-height: 400px;
+            overflow-y: auto;
+        }
         .match-details-popover.active { display: block; animation: popIn 0.2s ease-out; }
-        .match-details-popover::before { content: ''; position: absolute; top: -6px; left: 50%; width: 10px; height: 10px; background: var(--surface); border-left: 1px solid var(--border-2); border-top: 1px solid var(--border-2); transform: translateX(-50%) rotate(45deg); }
+        .match-details-popover::before {
+            content: ''; position: absolute; top: -6px; left: 50%;
+            width: 10px; height: 10px; background: var(--surface);
+            border-left: 1px solid var(--border-2); border-top: 1px solid var(--border-2);
+            transform: translateX(-50%) rotate(45deg);
+        }
         @keyframes popIn { from { opacity: 0; transform: translate(-50%, -5px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
         .panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
@@ -106,8 +220,11 @@
 
     <div id="content-overview" class="tab-content active"></div>
     <div id="content-matches" class="tab-content"></div>
-    <div id="content-bracket" class="tab-content" style="overflow-x: auto;">
-        <div id="bracket-container" class="bracket-container"></div>
+    <div id="content-bracket" class="tab-content">
+        <div id="bracket-wrapper">
+            <div id="bracket-container" class="bracket-container"></div>
+            <svg id="bracket-arrows"></svg>
+        </div>
     </div>
 
     <div class="footer">MPL · Mega Professional League · <b>TOURNAMENT</b></div>
@@ -140,6 +257,8 @@
         renderOverview();
         renderMatches();
         renderBracket();
+        setTimeout(drawArrows, 50);
+        window.addEventListener('resize', drawArrows);
     });
 
     function switchTab(tabName) {
@@ -147,6 +266,7 @@
         document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
         document.getElementById('content-' + tabName).classList.add('active');
         document.getElementById('tab-' + tabName).classList.add('active');
+        if (tabName === 'bracket') setTimeout(drawArrows, 50);
     }
 
     // ===== ОБЗОР =====
@@ -205,7 +325,7 @@
         `).join('');
     }
 
-    // ===== СЕТКА =====
+    // ===== СЕТКА (выровненная) =====
     const matchLineups = JSON.parse(localStorage.getItem('mpl_lineups')) || {};
     let activePopover = null;
 
@@ -213,30 +333,34 @@
         const container = document.getElementById('bracket-container');
         container.innerHTML = '';
 
+        // Колонка 1: Вайлдкард (1 матч по центру)
         const col1 = document.createElement('div');
         col1.className = 'bracket-col';
-        col1.innerHTML = '<div class="bracket-title">ВАЙЛДКАРД</div>' +
-            createMatchHTML('wildcard', '2 Января • 14:00', 'TBD (Пара 5)', 'TBD (Пара 6)', 'match-spacing-wildcard');
+        col1.innerHTML = '<div class="bracket-title">ВАЙЛДКАРД</div><div class="bracket-matches" style="justify-content:center; height:400px;">' +
+            createMatchHTML('wildcard', '2 Января • 14:00', 'TBD (Пара 5)', 'TBD (Пара 6)') + '</div>';
 
+        // Колонка 2: Полуфиналы (2 матча равномерно)
         const col2 = document.createElement('div');
         col2.className = 'bracket-col';
-        col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div>' +
-            createMatchHTML('semi1', '2 Января • 18:00', 'TBD (Пара 1)', 'TBD (Пара 2)', 'match-spacing-semi1') +
-            createMatchHTML('semi2', '2 Января • 19:00', 'TBD (Пара 3)', 'Победитель ВК', 'match-spacing-semi2');
+        col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:400px;">' +
+            createMatchHTML('semi1', '2 Января • 18:00', 'TBD (Пара 1)', 'TBD (Пара 2)') +
+            createMatchHTML('semi2', '2 Января • 19:00', 'TBD (Пара 3)', 'Победитель ВК') + '</div>';
 
+        // Колонка 3: Гранд-Финал (1 матч по центру)
         const col3 = document.createElement('div');
         col3.className = 'bracket-col';
-        col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div>' +
-            createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2', 'match-spacing-final');
+        col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div><div class="bracket-matches" style="justify-content:center; height:400px;">' +
+            createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2') + '</div>';
 
+        // Колонка 4: Чемпион
         const col4 = document.createElement('div');
         col4.className = 'bracket-col';
-        col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div>' +
-            `<div class="bracket-match-wrapper match-spacing-champ" style="width: 180px;">
-                <div class="bracket-match" style="border: 1px solid var(--accent); background: rgba(200,255,0,0.05);">
+        col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div><div class="bracket-matches" style="justify-content:center; height:400px;">' +
+            `<div class="bracket-match-wrapper">
+                <div class="bracket-match" id="match-champ" style="border: 1px solid var(--accent); background: rgba(200,255,0,0.05);">
                     <div class="bracket-team" style="justify-content: center; color: var(--accent); font-weight: 800; font-size: 14px; padding: 20px 10px;">TBD</div>
                 </div>
-            </div>`;
+            </div>` + '</div>';
 
         container.appendChild(col1);
         container.appendChild(col2);
@@ -244,9 +368,9 @@
         container.appendChild(col4);
     }
 
-    function createMatchHTML(id, date, team1, team2, spacingClass) {
+    function createMatchHTML(id, date, team1, team2) {
         return `
-            <div class="bracket-match-wrapper ${spacingClass}" onclick="openPopover(event, '${id}', '${team1}', '${team2}')">
+            <div class="bracket-match-wrapper" onclick="openPopover(event, '${id}', '${team1}', '${team2}')">
                 <div class="bracket-match-date">${date}</div>
                 <div class="bracket-match" id="match-${id}">
                     <div class="bracket-team"><span>${team1}</span><span class="bracket-score">-</span></div>
@@ -256,7 +380,55 @@
         `;
     }
 
-    // ===== ПОПОВЕР (по 2 игрока на команду) =====
+    // ===== СТРЕЛКИ =====
+    function drawArrows() {
+        const svg = document.getElementById('bracket-arrows');
+        const container = document.getElementById('bracket-container');
+        if (!svg || !container) return;
+
+        const rect = container.getBoundingClientRect();
+        svg.setAttribute('width', rect.width);
+        svg.setAttribute('height', rect.height);
+        svg.innerHTML = '';
+
+        const getBox = (id) => document.getElementById('match-' + id)?.getBoundingClientRect();
+        const offsetX = rect.left;
+        const offsetY = rect.top;
+
+        // Вспомогательная функция рисования стрелки: от (x1,y1) к (x2,y2) с изгибом
+        function arrow(x1, y1, x2, y2) {
+            const midX = (x1 + x2) / 2;
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
+            path.setAttribute('class', 'bracket-arrow-path');
+            svg.appendChild(path);
+        }
+
+        const wildcard = getBox('wildcard');
+        const semi1 = getBox('semi1');
+        const semi2 = getBox('semi2');
+        const final = getBox('final');
+        const champ = getBox('champ');
+
+        if (wildcard && semi2) {
+            arrow(wildcard.right - offsetX, wildcard.top + wildcard.height/2 - offsetY,
+                  semi2.left - offsetX, semi2.bottom - semi2.height/4 - offsetY);
+        }
+        if (semi1 && final) {
+            arrow(semi1.right - offsetX, semi1.top + semi1.height/2 - offsetY,
+                  final.left - offsetX, final.top + final.height/2 - offsetY);
+        }
+        if (semi2 && final) {
+            arrow(semi2.right - offsetX, semi2.top + semi2.height/2 - offsetY,
+                  final.left - offsetX, final.top + final.height/2 - offsetY);
+        }
+        if (final && champ) {
+            arrow(final.right - offsetX, final.top + final.height/2 - offsetY,
+                  champ.left - offsetX, champ.top + champ.height/2 - offsetY);
+        }
+    }
+
+    // ===== ПОПОВЕР =====
     function openPopover(event, matchId, team1, team2) {
         event.stopPropagation();
         if (activePopover) { activePopover.remove(); activePopover = null; }
