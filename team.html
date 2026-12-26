@@ -79,6 +79,10 @@
         document.getElementById('content-' + tabId).classList.add('active');
     }
 
+    function calcTeamPoints(team) {
+        return team.points || 1000;
+    }
+
     function renderTeam(id) {
         const container = document.getElementById('teamContent');
         const team = (typeof teamsData !== 'undefined') ? teamsData.find(t => t.id === id) : null;
@@ -112,7 +116,7 @@
                 </div>
                 <div class="hltv-team-rank">
                     <div class="hltv-rank-item"><span>MPL ranking</span><span class="hltv-rank-badge">#${teamsData.indexOf(team) + 1}</span></div>
-                    <div class="hltv-rank-item"><span>Σ Rating</span><span class="hltv-rank-badge">${team.rating !== null ? team.rating.toFixed(2) : 'TBD'}</span></div>
+                    <div class="hltv-rank-item"><span>Поинты</span><span class="hltv-rank-badge">${calcTeamPoints(team)}</span></div>
                 </div>
             </div>`;
 
@@ -173,7 +177,6 @@
 
     renderTeam(teamId);
 
-    // Тема и фон (как на остальных страницах)
     window.addEventListener('DOMContentLoaded', () => {
         const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
         document.body.className = savedTheme;
