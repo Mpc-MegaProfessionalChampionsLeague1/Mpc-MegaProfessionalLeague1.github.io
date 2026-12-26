@@ -57,7 +57,6 @@
             height: 100%;
         }
 
-        /* Фиксированные высоты для выравнивания */
         .bracket-match-wrapper {
             display: flex;
             flex-direction: column;
@@ -106,6 +105,18 @@
             border: 1px solid var(--border);
             font-size: 12px;
         }
+        .bracket-match.champ {
+            border: 1px solid var(--accent);
+            background: rgba(200,255,0,0.05);
+            text-align: center;
+        }
+        .bracket-match.champ .bracket-team {
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 14px;
+            padding: 20px 10px;
+        }
 
         /* ===== СТРЕЛКИ (SVG) ===== */
         #bracket-arrows {
@@ -123,6 +134,10 @@
             stroke-width: 2;
             stroke-linecap: round;
             stroke-linejoin: round;
+            opacity: 0.85;
+        }
+        .bracket-arrow-head {
+            fill: var(--danger);
             opacity: 0.85;
         }
 
@@ -325,7 +340,7 @@
         `).join('');
     }
 
-    // ===== СЕТКА (выровненная) =====
+    // ===== СЕТКА (без команд, слоты TBD) =====
     const matchLineups = JSON.parse(localStorage.getItem('mpl_lineups')) || {};
     let activePopover = null;
 
@@ -333,32 +348,37 @@
         const container = document.getElementById('bracket-container');
         container.innerHTML = '';
 
-        // Колонка 1: Вайлдкард (1 матч по центру)
+        // Четвертьфиналы (3 матча)
         const col1 = document.createElement('div');
         col1.className = 'bracket-col';
-        col1.innerHTML = '<div class="bracket-title">ВАЙЛДКАРД</div><div class="bracket-matches" style="justify-content:center; height:400px;">' +
-            createMatchHTML('wildcard', '2 Января • 14:00', 'TBD (Пара 5)', 'TBD (Пара 6)') + '</div>';
+        col1.innerHTML = '<div class="bracket-title">ЧЕТВЕРТЬФИНАЛЫ</div><div class="bracket-matches">' +
+            createMatchHTML('qf1', '2 Января • 14:00', 'TBD (Пара 1)', 'TBD (Пара 2)') +
+            createMatchHTML('qf2', '2 Января • 15:30', 'TBD (Пара 3)', 'TBD (Пара 4)') +
+            createMatchHTML('qf3', '2 Января • 17:00', 'TBD (Пара 5)', 'TBD (Пара 6)') +
+            '</div>';
 
-        // Колонка 2: Полуфиналы (2 матча равномерно)
+        // Полуфиналы (2 матча)
         const col2 = document.createElement('div');
         col2.className = 'bracket-col';
-        col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:400px;">' +
-            createMatchHTML('semi1', '2 Января • 18:00', 'TBD (Пара 1)', 'TBD (Пара 2)') +
-            createMatchHTML('semi2', '2 Января • 19:00', 'TBD (Пара 3)', 'Победитель ВК') + '</div>';
+        col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div><div class="bracket-matches" style="justify-content:center; gap:60px;">' +
+            createMatchHTML('sf1', '2 Января • 18:30', 'Победитель ЧФ1', 'Победитель ЧФ2') +
+            createMatchHTML('sf2', '2 Января • 20:00', 'Победитель ЧФ3', 'Лучший проигравший (LL)') +
+            '</div>';
 
-        // Колонка 3: Гранд-Финал (1 матч по центру)
+        // Финал
         const col3 = document.createElement('div');
         col3.className = 'bracket-col';
-        col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div><div class="bracket-matches" style="justify-content:center; height:400px;">' +
-            createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2') + '</div>';
+        col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div><div class="bracket-matches" style="justify-content:center;">' +
+            createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2') +
+            '</div>';
 
-        // Колонка 4: Чемпион
+        // Чемпион
         const col4 = document.createElement('div');
         col4.className = 'bracket-col';
-        col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div><div class="bracket-matches" style="justify-content:center; height:400px;">' +
+        col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div><div class="bracket-matches" style="justify-content:center;">' +
             `<div class="bracket-match-wrapper">
-                <div class="bracket-match" id="match-champ" style="border: 1px solid var(--accent); background: rgba(200,255,0,0.05);">
-                    <div class="bracket-team" style="justify-content: center; color: var(--accent); font-weight: 800; font-size: 14px; padding: 20px 10px;">TBD</div>
+                <div class="bracket-match champ" id="match-champ">
+                    <div class="bracket-team">TBD</div>
                 </div>
             </div>` + '</div>';
 
@@ -389,43 +409,50 @@
         const rect = container.getBoundingClientRect();
         svg.setAttribute('width', rect.width);
         svg.setAttribute('height', rect.height);
+        svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
         svg.innerHTML = '';
 
-        const getBox = (id) => document.getElementById('match-' + id)?.getBoundingClientRect();
-        const offsetX = rect.left;
-        const offsetY = rect.top;
+        const getBox = (id) => {
+            const el = document.getElementById('match-' + id);
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            return {
+                left: r.left - rect.left,
+                right: r.right - rect.left,
+                top: r.top - rect.top,
+                bottom: r.bottom - rect.top,
+                cy: r.top - rect.top + r.height / 2
+            };
+        };
 
-        // Вспомогательная функция рисования стрелки: от (x1,y1) к (x2,y2) с изгибом
-        function arrow(x1, y1, x2, y2) {
+        function drawArrow(x1, y1, x2, y2) {
             const midX = (x1 + x2) / 2;
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.setAttribute('d', `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
             path.setAttribute('class', 'bracket-arrow-path');
             svg.appendChild(path);
+
+            const head = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            const size = 6;
+            head.setAttribute('points', `${x2},${y2} ${x2 - size},${y2 - size/2} ${x2 - size},${y2 + size/2}`);
+            head.setAttribute('class', 'bracket-arrow-head');
+            svg.appendChild(head);
         }
 
-        const wildcard = getBox('wildcard');
-        const semi1 = getBox('semi1');
-        const semi2 = getBox('semi2');
+        const qf1 = getBox('qf1');
+        const qf2 = getBox('qf2');
+        const qf3 = getBox('qf3');
+        const sf1 = getBox('sf1');
+        const sf2 = getBox('sf2');
         const final = getBox('final');
         const champ = getBox('champ');
 
-        if (wildcard && semi2) {
-            arrow(wildcard.right - offsetX, wildcard.top + wildcard.height/2 - offsetY,
-                  semi2.left - offsetX, semi2.bottom - semi2.height/4 - offsetY);
-        }
-        if (semi1 && final) {
-            arrow(semi1.right - offsetX, semi1.top + semi1.height/2 - offsetY,
-                  final.left - offsetX, final.top + final.height/2 - offsetY);
-        }
-        if (semi2 && final) {
-            arrow(semi2.right - offsetX, semi2.top + semi2.height/2 - offsetY,
-                  final.left - offsetX, final.top + final.height/2 - offsetY);
-        }
-        if (final && champ) {
-            arrow(final.right - offsetX, final.top + final.height/2 - offsetY,
-                  champ.left - offsetX, champ.top + champ.height/2 - offsetY);
-        }
+        if (qf1 && sf1) drawArrow(qf1.right, qf1.cy, sf1.left, sf1.cy);
+        if (qf2 && sf1) drawArrow(qf2.right, qf2.cy, sf1.left, sf1.cy);
+        if (qf3 && sf2) drawArrow(qf3.right, qf3.cy, sf2.left, sf2.cy);
+        if (sf1 && final) drawArrow(sf1.right, sf1.cy, final.left, final.cy);
+        if (sf2 && final) drawArrow(sf2.right, sf2.cy, final.left, final.cy);
+        if (final && champ) drawArrow(final.right, final.cy, champ.left, champ.cy);
     }
 
     // ===== ПОПОВЕР =====
