@@ -117,7 +117,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TOURNAMENT</b></div>
 </div>
 
-<script src="js/data.js"></script>
+<script src="js/data.js?v=2"></script>
 <script src="js/tournaments.js"></script>
 <script>
     function toggleTheme() {
@@ -162,7 +162,7 @@
             el.innerHTML = '<div class="glass-card" style="padding:20px;color:var(--muted);">Турнир не найден. <a href="tournaments.html" style="color:var(--accent);">К списку турниров</a></div>';
             return;
         }
-        const teams = (tournament.teams && tournament.teams.length) ? tournament.teams : Array(6).fill('TBD');
+        const teams = (typeof teamsData !== 'undefined') ? teamsData.map(t => t.name) : Array(6).fill('TBD');
         el.innerHTML = `
             <div class="glass-card" style="padding:20px;margin-bottom:16px;">
                 <div class="panel-title">Описание</div>
@@ -210,7 +210,7 @@
         `).join('');
     }
 
-    // ===== ПРОСТАЯ СЕТКА (Single Elim с bye, без LL) =====
+    // ===== СЕТКА С КОМАНДАМИ =====
     const matchLineups = JSON.parse(localStorage.getItem('mpl_lineups')) || {};
     let activePopover = null;
 
@@ -218,30 +218,30 @@
         const container = document.getElementById('bracket-container');
         container.innerHTML = '';
 
-        // Колонка 1: Предварительный раунд (2 матча)
+        // ЧФ (2 матча)
         const col1 = document.createElement('div');
         col1.className = 'bracket-col';
         col1.innerHTML = '<div class="bracket-title">ЧЕТВЕРТЬФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:360px;">' +
-            createMatchHTML('qf1', '2 Января • 14:00', 'TBD (Пара 1)', 'TBD (Пара 2)') +
-            createMatchHTML('qf2', '2 Января • 15:30', 'TBD (Пара 3)', 'TBD (Пара 4)') +
+            createMatchHTML('qf1', '2 Января • 14:00', 'Team 4', 'Team 6') +
+            createMatchHTML('qf2', '2 Января • 15:30', 'Team 2', 'Team 5') +
             '</div>';
 
-        // Колонка 2: Полуфиналы (2 матча)
+        // ПФ (2 матча)
         const col2 = document.createElement('div');
         col2.className = 'bracket-col';
         col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:360px;">' +
-            createMatchHTML('sf1', '2 Января • 18:30', 'TBD (bye 1)', 'Победитель ЧФ1') +
-            createMatchHTML('sf2', '2 Января • 20:00', 'TBD (bye 2)', 'Победитель ЧФ2') +
+            createMatchHTML('sf1', '2 Января • 18:30', 'Team 1 (bye)', 'Победитель ЧФ1') +
+            createMatchHTML('sf2', '2 Января • 20:00', 'Team 3 (bye)', 'Победитель ЧФ2') +
             '</div>';
 
-        // Колонка 3: Гранд-финал (1 матч по центру)
+        // Финал
         const col3 = document.createElement('div');
         col3.className = 'bracket-col';
         col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div><div class="bracket-matches" style="justify-content:center; height:360px;">' +
             createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2') +
             '</div>';
 
-        // Колонка 4: Чемпион
+        // Чемпион
         const col4 = document.createElement('div');
         col4.className = 'bracket-col';
         col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div><div class="bracket-matches" style="justify-content:center; height:360px;">' +
