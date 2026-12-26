@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPL — Mega Professional League</title>
+
     <meta name="description" content="Дружеская киберспортивная лига MPL. Турниры, статистика, матчи и рейтинги игроков.">
     <meta property="og:title" content="MPL — Mega Professional League">
     <meta property="og:description" content="Присоединяйся к дружеской лиге MPL! Матчи, статистика, турниры.">
     <meta property="og:type" content="website">
+
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
+
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=51">
+    <link rel="stylesheet" href="css/style.css?v=52">
     <style>
         .team-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 12px 16px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 12px; border-radius: 6px; }
         .team-card:hover { transform: translateX(4px); background: var(--surface-2); border-left-color: var(--accent); }
@@ -57,6 +60,7 @@
             </div>
             <div style="font-family:'JetBrains Mono', monospace; font-size:9px; color:#00d2ff; letter-spacing: 3px; margin-top:-6px; margin-left: 2px;">FRIENDLY MATCHES</div>
         </div>
+
         <div class="header-right">
             <span>📅 Май-Сентябрь 2026</span>
             <span class="status">● LIVE</span>
@@ -147,7 +151,7 @@
     </div>
 </div>
 
-<script src="js/data.js"></script>
+<script src="js/data.js?v=2"></script>
 <script src="js/mvp.js"></script>
 <script>
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
@@ -247,20 +251,20 @@
     function renderSchedule() {
         const container = document.getElementById('scheduleList');
         const scheduleData = [
-            { date: "2 Янв", time: "14:00", match: "ЧФ1 (TBD vs TBD)", format: "BO1", tour: "MPL KICKOFF 2027" },
-            { date: "2 Янв", time: "15:30", match: "ЧФ2 (TBD vs TBD)", format: "BO1", tour: "MPL KICKOFF 2027" },
-            { date: "2 Янв", time: "18:30", match: "Полуфинал 1 (TBD vs TBD)", format: "BO3", tour: "MPL KICKOFF 2027" },
-            { date: "2 Янв", time: "20:00", match: "Полуфинал 2 (TBD vs TBD)", format: "BO3", tour: "MPL KICKOFF 2027" },
-            { date: "3 Янв", time: "12:00", match: "Гранд-Финал (TBD vs TBD)", format: "BO5", tour: "MPL KICKOFF 2027" }
+            { id: 'qf1', date: "2 Янв", time: "14:00", t1: "Team 4", t2: "Team 6", format: "BO1" },
+            { id: 'qf2', date: "2 Янв", time: "15:30", t1: "Team 2", t2: "Team 5", format: "BO1" },
+            { id: 'sf1', date: "2 Янв", time: "18:30", t1: "Team 1", t2: "Победитель ЧФ1", format: "BO3" },
+            { id: 'sf2', date: "2 Янв", time: "20:00", t1: "Team 3", t2: "Победитель ЧФ2", format: "BO3" },
+            { id: 'final', date: "3 Янв", time: "12:00", t1: "Победитель ПФ1", t2: "Победитель ПФ2", format: "BO5" }
         ];
         container.innerHTML = scheduleData.map(item => {
-            const link = `match.html?upcoming=true&format=${encodeURIComponent(item.format)}&tour=${encodeURIComponent(item.tour)}&date=${encodeURIComponent(item.date + " " + item.time)}`;
+            const link = `match.html?upcoming=true&id=${item.id}&format=${encodeURIComponent(item.format)}&t1=${encodeURIComponent(item.t1)}&t2=${encodeURIComponent(item.t2)}&date=${encodeURIComponent(item.date + " " + item.time)}`;
             return `
             <a href="${link}" style="text-decoration:none;">
                 <div style="background:var(--surface); border:1px solid var(--border); padding:10px 12px; border-radius:6px; display:flex; align-items:center; gap:12px; border-left:3px solid var(--accent); transition:0.2s;" onmouseover="this.style.transform='translateX(4px)'; this.style.borderLeftColor='#fff';" onmouseout="this.style.transform='none'; this.style.borderLeftColor='var(--accent)';">
                     <div style="font-family:var(--mono); font-size:12px; color:var(--accent); min-width:50px; font-weight:700;">${item.date}</div>
                     <div style="font-family:var(--mono); font-size:13px; color:#fff; min-width:45px;">${item.time}</div>
-                    <div style="font-size:13px; color:var(--muted); flex:1;">${item.match}</div>
+                    <div style="font-size:13px; color:var(--muted); flex:1;">${item.t1} vs ${item.t2}</div>
                 </div>
             </a>`;
         }).join('');
@@ -281,13 +285,26 @@
 
     function renderTeamsList() {
         const container = document.getElementById('teamListContainer');
-        if (typeof teamsData === 'undefined') { container.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:12px;">Команды не найдены</div>'; return; }
-        container.innerHTML = teamsData.map((t, i) => `
+        let teams = (typeof teamsData !== 'undefined') ? teamsData : null;
+        if (!teams) {
+            const map = {};
+            playersData.forEach(p => {
+                if (!p.teamId) return;
+                if (!map[p.teamId]) map[p.teamId] = { id: p.teamId, name: p.teamId.replace('team', 'Team '), shortName: p.teamId.toUpperCase(), players: [], points: 1000 };
+                map[p.teamId].players.push(p.name);
+            });
+            teams = Object.values(map);
+        }
+        if (!teams.length) {
+            container.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:12px;">Команды не найдены</div>';
+            return;
+        }
+        container.innerHTML = teams.map((t, i) => `
             <div class="team-card" onclick="location.href='team.html?id=${t.id}'">
-                <div class="tc-logo">${i+1}</div>
+                <div class="tc-logo">${t.shortName || (i+1)}</div>
                 <div class="tc-info">
                     <div class="tc-name">${t.name}</div>
-                    <div class="tc-players">${t.players.join(' + ')}</div>
+                    <div class="tc-players">${(t.players || []).join(' + ')}</div>
                 </div>
                 <div class="tc-points">${t.points || 1000} pts</div>
                 <div style="color:var(--dim); font-family:var(--mono); font-size:14px;">→</div>
@@ -394,6 +411,7 @@
     renderMonthFilter();
     renderTopPlayers('rating');
 </script>
+
 <script src="js/nav.js"></script>
 </body>
 </html>
