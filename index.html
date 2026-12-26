@@ -18,7 +18,7 @@
         .team-card .tc-info { flex: 1; min-width: 0; }
         .team-card .tc-name { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--text); }
         .team-card .tc-players { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .team-card .tc-rating { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--accent); }
+        .team-card .tc-points { font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--accent); }
 
         #heroBanner { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent); padding: 24px 30px; display: flex; align-items: center; gap: 24px; position: relative; overflow: hidden; margin-bottom: 16px; border-radius: 8px; transition: transform 0.1s ease; transform-style: preserve-3d; }
         #settingsPanel { display: none; position: absolute; top: 60px; right: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8); width: 250px; flex-direction: column; gap: 12px; }
@@ -161,7 +161,6 @@
 
     const defaultImg = 'img/default.png';
     const flagSVG = `<svg viewBox="0 0 100 70" style="width:18px; height:12px; border-radius:2px; display:inline-block; vertical-align:middle;"><rect width="100" height="23.3" fill="#fff"/><rect y="23.3" width="100" height="23.3" fill="#0039a6"/><rect y="46.6" width="100" height="23.4" fill="#d52b1e"/></svg>`;
-    const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23555'><path d='M12 2L2 22h20L12 2z'/></svg>`;
 
     function formatNewsDate(d) { if (!d) return ''; const date = new Date(d); if (isNaN(date)) return d; const dd = String(date.getDate()).padStart(2, '0'); const mm = String(date.getMonth() + 1).padStart(2, '0'); return `${dd}.${mm}.${date.getFullYear()}`; }
 
@@ -267,7 +266,6 @@
         }).join('');
     }
 
-    // Трансферы — пусто (как просили)
     function renderTransfers() {
         const container = document.getElementById('transferList');
         container.innerHTML = `<div style="padding:16px; text-align:center; color:var(--dim); font-family:var(--mono); font-size:11px;">Пока пусто</div>`;
@@ -281,7 +279,6 @@
         if (tab === 'teams') renderTeamsList();
     }
 
-    // 6 новых команд
     function renderTeamsList() {
         const container = document.getElementById('teamListContainer');
         if (typeof teamsData === 'undefined') { container.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:12px;">Команды не найдены</div>'; return; }
@@ -290,9 +287,9 @@
                 <div class="tc-logo">${i+1}</div>
                 <div class="tc-info">
                     <div class="tc-name">${t.name}</div>
-                    <div class="tc-players">${t.players.map(p => p).join(' + ')}</div>
+                    <div class="tc-players">${t.players.join(' + ')}</div>
                 </div>
-                <div class="tc-rating">${t.rating !== null ? t.rating.toFixed(2) : 'TBD'}</div>
+                <div class="tc-points">${t.points || 1000} pts</div>
                 <div style="color:var(--dim); font-family:var(--mono); font-size:14px;">→</div>
             </div>
         `).join('');
