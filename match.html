@@ -141,73 +141,42 @@
         </div>
     </div>
 
-<div id="nav-placeholder"></div>
+    <div id="nav-placeholder"></div>
 
     <div id="matchContent"></div>
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<script src="js/data.js"></script>
+<script src="js/data.js?v=2"></script>
 <script>
-    // ==========================================
-    // СИНХРОНИЗАЦИЯ ТЕМ (КАК НА ГЛАВНОЙ)
-    // ==========================================
-    function toggleTheme() { 
-        document.body.classList.toggle('light'); 
-        document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; 
-    }
+    function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
     let lang = 'ru';
-    function toggleLang() { 
-        lang = lang === 'ru' ? 'en' : 'ru'; 
-        document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU'; 
-    }
-    function toggleSettings() { 
-        const panel = document.getElementById('settingsPanel'); 
-        panel.style.display = panel.style.display === 'none' ? 'flex' : 'none'; 
-    }
-    function changeTheme(themeName) { 
-        localStorage.setItem('mpl_theme', themeName); 
-        document.body.className = themeName; 
-        location.reload(); 
-    }
-    function resetBg() { 
-        document.body.style.backgroundImage = 'none'; 
-        document.body.style.backgroundColor = 'var(--bg)'; 
-        localStorage.removeItem('mpl_bg'); 
-        document.getElementById('bgUpload').value = ''; 
-    }
-    document.getElementById('bgUpload').addEventListener('change', function(e) { 
-        const file = e.target.files[0]; 
-        if (file) { 
-            const reader = new FileReader(); 
-            reader.onload = function(event) { 
-                document.body.style.backgroundImage = `url(${event.target.result})`; 
-                document.body.style.backgroundSize = 'cover'; 
-                document.body.style.backgroundPosition = 'center'; 
-                localStorage.setItem('mpl_bg', event.target.result); 
-            }; 
-            reader.readAsDataURL(file); 
-        } 
-    });
+    function toggleLang() { lang = lang === 'ru' ? 'en' : 'ru'; document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU'; }
+    function toggleSettings() { const panel = document.getElementById('settingsPanel'); panel.style.display = panel.style.display === 'none' ? 'flex' : 'none'; }
+    function changeTheme(themeName) { localStorage.setItem('mpl_theme', themeName); document.body.className = themeName; location.reload(); }
+    function resetBg() { document.body.style.backgroundImage = 'none'; document.body.style.backgroundColor = 'var(--bg)'; localStorage.removeItem('mpl_bg'); document.getElementById('bgUpload').value = ''; }
+    document.getElementById('bgUpload').addEventListener('change', function(e) { const file = e.target.files[0]; if (file) { const reader = new FileReader(); reader.onload = function(event) { document.body.style.backgroundImage = `url(${event.target.result})`; document.body.style.backgroundSize = 'cover'; document.body.style.backgroundPosition = 'center'; localStorage.setItem('mpl_bg', event.target.result); }; reader.readAsDataURL(file); } });
 
     window.addEventListener('DOMContentLoaded', () => {
         const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
-        document.body.className = savedTheme; 
+        document.body.className = savedTheme;
         const select = document.getElementById('themeSelect'); if (select) select.value = savedTheme;
-        const savedBg = localStorage.getItem('mpl_bg'); 
-        if (savedBg) { 
-            document.body.style.backgroundImage = `url(${savedBg})`; 
-            document.body.style.backgroundSize = 'cover'; 
-            document.body.style.backgroundPosition = 'center'; 
+        const savedBg = localStorage.getItem('mpl_bg');
+        if (savedBg) {
+            document.body.style.backgroundImage = `url(${savedBg})`;
+            document.body.style.backgroundSize = 'cover';
+            document.body.style.backgroundPosition = 'center';
         }
     });
 
-    // ==========================================
-    // ЛОГИКА МАТЧЕЙ
-    // ==========================================
     const urlParams = new URLSearchParams(window.location.search);
     const upcoming = urlParams.get('upcoming');
     const matchId = urlParams.get('id');
+    const t1Param = urlParams.get('t1');
+    const t2Param = urlParams.get('t2');
+    const formatParam = urlParams.get('format');
+    const dateParam = urlParams.get('date');
+    const tourParam = urlParams.get('tour');
 
     const tf2Logo = 'img/tf2.png';
     const magicLogo = 'img/magic.png';
@@ -217,28 +186,111 @@
 
     let currentMatchData = null;
 
+    function findTeamByName(name) {
+        if (!name || typeof teamsData === 'undefined') return null;
+        return teamsData.find(t => t.name === name) || null;
+    }
+
+    function findPlayer(name) {
+        if (typeof playersData === 'undefined') return null;
+        return playersData.find(p => p.name === name) || null;
+    }
+
     function renderUpcomingMatch() {
         const container = document.getElementById('matchContent');
-        const format = urlParams.get('format') || 'TBD';
-        const tour = urlParams.get('tour') || 'TBD';
-        const date = urlParams.get('date') || 'TBD';
+        const format = formatParam || 'TBD';
+        const tour = tourParam || 'MPL KICKOFF 2027';
+        const date = dateParam || 'TBD';
+
+        const team1 = findTeamByName(t1Param);
+        const team2 = findTeamByName(t2Param);
+
+        const roster1 = team1 ? team1.players : [];
+        const roster2 = team2 ? team2.players : [];
+
+        const name1 = t1Param || (team1 ? team1.name : 'TBD');
+        const name2 = t2Param || (team2 ? team2.name : 'TBD');
+        const logo1 = fallbackSVG;
+        const logo2 = fallbackSVG;
+
+        const generateStatsTable = (teamName, roster, logo) => {
+            const rows = roster.length ? roster.map(name => {
+                const p = findPlayer(name) || { name, k: 0, d: 0, diff: 0, adr: 0, a: 0, rating: null };
+                const kd = p.kd !== undefined ? p.kd : (p.k / (p.d || 1));
+                return `
+                    <tr onclick="location.href='player.html?name=${encodeURIComponent(name)}'">
+                        <td>
+                            <div class="hltv-stats-player">
+                                <img src="${defaultImg}">
+                                <span>${name}</span>
+                            </div>
+                        </td>
+                        <td>${p.k}-${p.d}</td>
+                        <td class="${p.diff > 0 ? 'stat-good' : 'stat-bad'}">${p.diff > 0 ? '+' : ''}${p.diff}</td>
+                        <td>${p.adr || '—'}</td>
+                        <td>${p.a || '—'}</td>
+                        <td class="${kd >= 1 ? 'stat-good' : 'stat-bad'}">${kd.toFixed(2)}</td>
+                    </tr>`;
+            }).join('') : `<tr><td><div class="hltv-stats-player">TBD</div></td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>`;
+
+            return `
+                <div class="hltv-table-wrapper">
+                    <div class="hltv-table-header">
+                        <img src="${logo}" onerror="this.src='${fallbackSVG}';">
+                        <span>${teamName}</span>
+                    </div>
+                    <table class="hltv-stats-table">
+                        <thead>
+                            <tr><th>Игрок</th><th>K-D</th><th>Разница</th><th>ADR</th><th>Ассисты</th><th>Rating</th></tr>
+                        </thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>`;
+        };
+
+        const lineupCard = (teamName, roster, logo) => `
+            <div class="hltv-lineup-team">
+                <div class="hltv-lineup-header">
+                    <div class="team-info">
+                        <img src="${logo}" onerror="this.src='${fallbackSVG}';">
+                        <span>${teamName}</span>
+                    </div>
+                </div>
+                <div class="hltv-lineup-cards">
+                    ${roster.length ? roster.map((name, i) => `
+                        <div class="hltv-player-card" onclick="location.href='player.html?name=${encodeURIComponent(name)}'" style="cursor:pointer;">
+                            <div class="hltv-card-photo">
+                                <img src="${defaultImg}">
+                                <div class="hltv-card-icons">
+                                    ${i === 0 ? '<div class="hltv-icon green">★</div>' : ''}
+                                </div>
+                            </div>
+                            <div class="hltv-card-footer">
+                                ${flagSVG}
+                                <span class="player-nick">${name}</span>
+                            </div>
+                        </div>`).join('') : `
+                        <div class="hltv-player-card"><div class="hltv-card-photo"><img src="${defaultImg}"></div><div class="hltv-card-footer"><span class="player-nick">TBD</span></div></div>
+                        <div class="hltv-player-card"><div class="hltv-card-photo"><img src="${defaultImg}"></div><div class="hltv-card-footer"><span class="player-nick">TBD</span></div></div>`}
+                </div>
+            </div>`;
 
         container.innerHTML = `
             <a href="matches.html" class="back-btn">← Назад ко всем матчам</a>
 
             <div class="hltv-match-header">
-                <div class="hltv-team-side">
-                    <div style="width:60px; height:60px; background:var(--surface-2); border:1px dashed var(--border-2); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:24px; color:var(--dim);">?</div>
-                    <div><div class="hltv-team-name tbd-text">TBD</div></div>
+                <div class="hltv-team-side" onclick="location.href='team.html?id=${team1 ? team1.id : ''}'" style="cursor:pointer;">
+                    <img src="${logo1}" class="hltv-logo" onerror="this.src='${fallbackSVG}';">
+                    <div><div class="hltv-team-name">${name1}</div></div>
                 </div>
                 <div class="hltv-match-center">
-                    <div class="hltv-match-time tbd-text">TBD</div>
+                    <div class="hltv-match-time">${format}</div>
                     <div class="hltv-match-date">${date}</div>
                     <div class="hltv-match-status" style="color:var(--accent);">MATCH UPCOMING</div>
                 </div>
-                <div class="hltv-team-side">
-                    <div><div class="hltv-team-name tbd-text">TBD</div></div>
-                    <div style="width:60px; height:60px; background:var(--surface-2); border:1px dashed var(--border-2); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:24px; color:var(--dim);">?</div>
+                <div class="hltv-team-side" onclick="location.href='team.html?id=${team2 ? team2.id : ''}'" style="cursor:pointer;">
+                    <div><div class="hltv-team-name">${name2}</div></div>
+                    <img src="${logo2}" class="hltv-logo" onerror="this.src='${fallbackSVG}';">
                 </div>
             </div>
 
@@ -261,98 +313,16 @@
             </div>
 
             <div class="hltv-box-title" style="background:none; border:none; padding:0; margin-bottom:12px;">📊 Match stats</div>
-            
             <div class="map-tabs">
                 <button class="map-tab active" style="background:var(--surface-2); color:var(--muted); cursor:default;">TBD</button>
             </div>
 
-            <div class="hltv-table-wrapper">
-                <div class="hltv-table-header">
-                    <div class="triangle"></div>
-                    <span>TBD</span>
-                </div>
-                <table class="hltv-stats-table">
-                    <thead>
-                        <tr><th>Игрок</th><th>K-D</th><th>Разница</th><th>ADR</th><th>Ассисты</th><th>Rating</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><div class="hltv-stats-player">TBD</div></td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
-                        <tr><td><div class="hltv-stats-player">TBD</div></td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="hltv-table-wrapper">
-                <div class="hltv-table-header">
-                    <div class="triangle"></div>
-                    <span>TBD</span>
-                </div>
-                <table class="hltv-stats-table">
-                    <thead>
-                        <tr><th>Игрок</th><th>K-D</th><th>Разница</th><th>ADR</th><th>Ассисты</th><th>Rating</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><div class="hltv-stats-player">TBD</div></td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
-                        <tr><td><div class="hltv-stats-player">TBD</div></td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            ${generateStatsTable(name1, roster1, logo1)}
+            ${generateStatsTable(name2, roster2, logo2)}
 
             <div class="hltv-lineups-title">Составы команд</div>
-            
-            <div class="hltv-lineup-team">
-                <div class="hltv-lineup-header">
-                    <div class="team-info">
-                        <div class="triangle"></div>
-                        <span>TBD</span>
-                    </div>
-                </div>
-                <div class="hltv-lineup-cards">
-                    <div class="hltv-player-card">
-                        <div class="hltv-card-photo">
-                            <img src="${defaultImg}">
-                        </div>
-                        <div class="hltv-card-footer">
-                            <span class="player-nick">TBD</span>
-                        </div>
-                    </div>
-                    <div class="hltv-player-card">
-                        <div class="hltv-card-photo">
-                            <img src="${defaultImg}">
-                        </div>
-                        <div class="hltv-card-footer">
-                            <span class="player-nick">TBD</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="hltv-lineup-team">
-                <div class="hltv-lineup-header">
-                    <div class="team-info">
-                        <div class="triangle"></div>
-                        <span>TBD</span>
-                    </div>
-                </div>
-                <div class="hltv-lineup-cards">
-                    <div class="hltv-player-card">
-                        <div class="hltv-card-photo">
-                            <img src="${defaultImg}">
-                        </div>
-                        <div class="hltv-card-footer">
-                            <span class="player-nick">TBD</span>
-                        </div>
-                    </div>
-                    <div class="hltv-player-card">
-                        <div class="hltv-card-photo">
-                            <img src="${defaultImg}">
-                        </div>
-                        <div class="hltv-card-footer">
-                            <span class="player-nick">TBD</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            ${lineupCard(name1, roster1, logo1)}
+            ${lineupCard(name2, roster2, logo2)}
         `;
     }
 
@@ -367,7 +337,7 @@
         const data = currentMatchData;
         const isBo3 = id === 'match0';
         const isWinTeam1 = data.winner.includes('Team 1') || data.winner.includes('Team Fortress 2');
-        
+
         const team1Name = isBo3 ? 'Team Fortress 2' : (isWinTeam1 ? 'Team 1' : 'Team 2');
         const team2Name = isBo3 ? 'Team Magic' : (isWinTeam1 ? 'Team 2' : 'Team 1');
         const team1Logo = isBo3 ? tf2Logo : fallbackSVG;
@@ -391,8 +361,7 @@
                         <p>Турнир: MPL Season 1</p>
                         <p>Дата: ${data.date}</p>
                     </div>
-                </div>
-            `;
+                </div>`;
         } else {
             mapsHTML = `
                 <div class="hltv-maps-list">
@@ -406,8 +375,7 @@
                         <p>Турнир: MPL Season 1</p>
                         <p>Дата: ${data.date}</p>
                     </div>
-                </div>
-            `;
+                </div>`;
         }
 
         let tabsHTML = '';
@@ -417,14 +385,12 @@
                     <button class="map-tab active" onclick="switchMapStats('all')" id="tab-all">All maps</button>
                     <button class="map-tab" onclick="switchMapStats('map1')" id="tab-map1">${data.map1.name}</button>
                     <button class="map-tab" onclick="switchMapStats('map2')" id="tab-map2">${data.map2.name}</button>
-                </div>
-            `;
+                </div>`;
         } else {
             tabsHTML = `
                 <div class="map-tabs">
                     <button class="map-tab active" onclick="switchMapStats('all')">${data.map}</button>
-                </div>
-            `;
+                </div>`;
         }
 
         container.innerHTML = `
@@ -453,7 +419,7 @@
             <div class="hltv-box-title" style="background:none; border:none; padding:0; margin-bottom:12px;">📊 Match stats</div>
             ${tabsHTML}
             <div id="statsTableContainer"></div>
-            
+
             <div id="lineupsContainer"></div>
             <div id="mvpContainer"></div>
         `;
@@ -486,12 +452,12 @@
         const team1Logo = isBo3 ? tf2Logo : fallbackSVG;
         const team2Logo = isBo3 ? magicLogo : fallbackSVG;
         const isWinTeam1 = data.winner.includes('Team 1') || data.winner.includes('Team Fortress 2');
-        
+
         const winTeamName = isBo3 ? 'Team Fortress 2' : (isWinTeam1 ? 'Team 1' : 'Team 2');
         const lossTeamName = isBo3 ? 'Team Magic' : (isWinTeam1 ? 'Team 2' : 'Team 1');
 
         const generateTable = (players, teamName, logo) => {
-            const sorted = [...players].sort((a,b) => (b.rating || (b.k/b.d)) - (a.rating || (a.k/a.d)));
+            const sorted = [...players].sort((a, b) => (b.rating || (b.k / b.d)) - (a.rating || (a.k / a.d)));
             return `
                 <div class="hltv-table-wrapper">
                     <div class="hltv-table-header">
@@ -500,41 +466,28 @@
                     </div>
                     <table class="hltv-stats-table">
                         <thead>
-                            <tr>
-                                <th>Игрок</th>
-                                <th>K-D</th>
-                                <th>Разница</th>
-                                <th>ADR</th>
-                                <th>Ассисты</th>
-                                <th>Rating</th>
-                            </tr>
+                            <tr><th>Игрок</th><th>K-D</th><th>Разница</th><th>ADR</th><th>Ассисты</th><th>Rating</th></tr>
                         </thead>
                         <tbody>
                             ${sorted.map(p => {
                                 const rating = p.rating || (p.k / (p.d || 1));
                                 return `
                                 <tr onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'">
-                                    <td>
-                                        <div class="hltv-stats-player">
-                                            <img src="${defaultImg}">
-                                            <span>${p.name}</span>
-                                        </div>
-                                    </td>
+                                    <td><div class="hltv-stats-player"><img src="${defaultImg}"><span>${p.name}</span></div></td>
                                     <td>${p.k}-${p.d}</td>
                                     <td class="${p.diff > 0 ? 'stat-good' : 'stat-bad'}">${p.diff > 0 ? '+' : ''}${p.diff}</td>
                                     <td>${p.adr || '—'}</td>
                                     <td>${p.a || '—'}</td>
                                     <td class="${rating >= 1 ? 'stat-good' : 'stat-bad'}">${rating.toFixed(2)}</td>
-                                </tr>
-                            `}).join('')}
+                                </tr>`;
+                            }).join('')}
                         </tbody>
                     </table>
-                </div>
-            `;
+                </div>`;
         };
 
-        document.getElementById('statsTableContainer').innerHTML = 
-            generateTable(winPlayers, winTeamName, team1Logo) + 
+        document.getElementById('statsTableContainer').innerHTML =
+            generateTable(winPlayers, winTeamName, team1Logo) +
             generateTable(lossPlayers, lossTeamName, team2Logo);
 
         let lineupsHTML = '';
@@ -568,9 +521,8 @@
                             </div>
                         `).join('')}
                     </div>
-                </div>
-            `;
-            
+                </div>`;
+
             lineupsHTML = `
                 <div class="hltv-lineups-title">Составы команд</div>
                 ${createLineup(winPlayers, winTeamName, team1Logo, true)}
@@ -580,8 +532,8 @@
         document.getElementById('lineupsContainer').innerHTML = lineupsHTML;
 
         const allMapPlayers = [...winPlayers, ...lossPlayers];
-        const mvpPlayer = allMapPlayers.sort((a,b) => (b.rating || (b.k/b.d)) - (a.rating || (a.k/a.d)))[0];
-        
+        const mvpPlayer = allMapPlayers.sort((a, b) => (b.rating || (b.k / b.d)) - (a.rating || (a.k / a.d)))[0];
+
         if (mvpPlayer) {
             const mvpRating = mvpPlayer.rating || (mvpPlayer.k / (mvpPlayer.d || 1));
             document.getElementById('mvpContainer').innerHTML = `
@@ -590,14 +542,12 @@
                     <div class="hltv-mvp-info">
                         <div style="font-size:12px; font-family:var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:1px;">MVP ${mapType === 'all' ? 'Матча' : 'Карты'}</div>
                         <div class="hltv-mvp-name">${mvpPlayer.name}</div>
-                        <div class="hltv-mvp-stats">Рейтинг ${mvpRating.toFixed(2)} · K/D ${(mvpPlayer.k/mvpPlayer.d).toFixed(2)}</div>
+                        <div class="hltv-mvp-stats">Рейтинг ${mvpRating.toFixed(2)} · K/D ${(mvpPlayer.k / mvpPlayer.d).toFixed(2)}</div>
                     </div>
-                </div>
-            `;
+                </div>`;
         }
     }
 
-    // ЗАПУСК
     if (upcoming === 'true') {
         renderUpcomingMatch();
     } else {
@@ -605,7 +555,6 @@
     }
 </script>
 
-    <script src="js/nav.js"></script>
-    
+<script src="js/nav.js"></script>
 </body>
 </html>
