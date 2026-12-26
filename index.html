@@ -4,84 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPL — Mega Professional League</title>
-
     <meta name="description" content="Дружеская киберспортивная лига MPL. Турниры, статистика, матчи и рейтинги игроков.">
     <meta property="og:title" content="MPL — Mega Professional League">
     <meta property="og:description" content="Присоединяйся к дружеской лиге MPL! Матчи, статистика, турниры.">
     <meta property="og:type" content="website">
-
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
-
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=51">
     <style>
         .team-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 12px 16px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 12px; border-radius: 6px; }
         .team-card:hover { transform: translateX(4px); background: var(--surface-2); border-left-color: var(--accent); }
-        .transfer-row { display: flex; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--border); transition: 0.15s; }
-        .transfer-row:hover { background: var(--surface-2); }
-        .transfer-row:last-child { border-bottom: none; }
-        .transfer-photo { width: 40px; height: 40px; border-radius: 4px; background: var(--bg); border: 1px solid #777; overflow: hidden; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; }
-        .transfer-photo .team-bg { position: absolute; width: 80%; height: 80%; opacity: 0.3; z-index: 1; object-fit: contain; }
-        .transfer-photo .player-img { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
-        .transfer-name { flex: 1; margin-left: 10px; font-weight: 600; font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .transfer-arrow { color: var(--dim); margin: 0 8px; font-size: 12px; }
-        .transfer-logo { width: 40px; height: 40px; padding: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-        .transfer-logo img { width: 100%; height: 100%; object-fit: contain; }
+        .team-card .tc-logo { width: 44px; height: 44px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 800; color: var(--accent); flex-shrink: 0; }
+        .team-card .tc-info { flex: 1; min-width: 0; }
+        .team-card .tc-name { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--text); }
+        .team-card .tc-players { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .team-card .tc-rating { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--accent); }
 
         #heroBanner { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent); padding: 24px 30px; display: flex; align-items: center; gap: 24px; position: relative; overflow: hidden; margin-bottom: 16px; border-radius: 8px; transition: transform 0.1s ease; transform-style: preserve-3d; }
         #settingsPanel { display: none; position: absolute; top: 60px; right: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8); width: 250px; flex-direction: column; gap: 12px; }
 
-        /* ===== МОДАЛКА НОВОСТИ ===== */
-        .news-modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.8);
-            z-index: 99999;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+        .news-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99999; justify-content: center; align-items: center; padding: 20px; }
         .news-modal-overlay.active { display: flex; }
-        .news-modal {
-            background: var(--surface);
-            border: 1px solid var(--accent);
-            max-width: 720px;
-            width: 100%;
-            max-height: 85vh;
-            overflow-y: auto;
-            padding: 24px 28px;
-            position: relative;
-            animation: fadeUp 0.25s ease;
-        }
-        .news-modal-close {
-            position: absolute;
-            top: 12px;
-            right: 16px;
-            background: transparent;
-            border: none;
-            color: var(--muted);
-            font-size: 24px;
-            cursor: pointer;
-            font-family: var(--mono);
-        }
+        .news-modal { background: var(--surface); border: 1px solid var(--accent); max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px 28px; position: relative; animation: fadeUp 0.25s ease; }
+        .news-modal-close { position: absolute; top: 12px; right: 16px; background: transparent; border: none; color: var(--muted); font-size: 24px; cursor: pointer; font-family: var(--mono); }
         .news-modal-close:hover { color: var(--danger); }
-        .news-modal-title {
-            font-family: var(--mono);
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--text);
-            margin-bottom: 8px;
-            padding-right: 30px;
-        }
-        .news-modal-meta {
-            font-family: var(--mono);
-            font-size: 11px;
-            color: var(--muted);
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-        }
+        .news-modal-title { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 8px; padding-right: 30px; }
+        .news-modal-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
         .news-modal-meta .author { color: var(--accent); }
         .news-modal-body { font-size: 14px; color: var(--text); line-height: 1.7; }
         .news-modal-body p { margin-bottom: 12px; }
@@ -89,23 +37,8 @@
         .news-modal-body ul { margin-left: 20px; margin-bottom: 12px; }
         .news-modal-body li { margin-bottom: 6px; }
         .news-modal-tags { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
-        .news-modal-tags .tag {
-            background: transparent; border: 1px solid var(--accent); color: var(--accent);
-            padding: 2px 10px; font-size: 9px; font-family: var(--mono);
-            text-transform: uppercase; letter-spacing: 0.5px;
-        }
-        .news-modal-link {
-            display: inline-block;
-            margin-top: 18px;
-            padding: 10px 18px;
-            background: var(--accent);
-            color: #000;
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            text-decoration: none;
-        }
+        .news-modal-tags .tag { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 2px 10px; font-size: 9px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; }
+        .news-modal-link { display: inline-block; margin-top: 18px; padding: 10px 18px; background: var(--accent); color: #000; font-family: var(--mono); font-size: 11px; font-weight: 800; text-transform: uppercase; text-decoration: none; }
         .news-modal-link:hover { background: #fff; }
     </style>
 </head>
@@ -124,7 +57,6 @@
             </div>
             <div style="font-family:'JetBrains Mono', monospace; font-size:9px; color:#00d2ff; letter-spacing: 3px; margin-top:-6px; margin-left: 2px;">FRIENDLY MATCHES</div>
         </div>
-
         <div class="header-right">
             <span>📅 Май-Сентябрь 2026</span>
             <span class="status">● LIVE</span>
@@ -197,14 +129,13 @@
 
             <div>
                 <div class="panel-title" style="padding:0 4px 8px 4px;border-bottom:1px solid var(--border);">🔄 <span>Трансферы</span></div>
-                <div id="transferList" style="background: var(--surface); border: 1px solid var(--border); border-radius:6px;"></div>
+                <div id="transferList" style="background: var(--surface); border: 1px solid var(--border); border-radius:6px; min-height: 60px;"></div>
             </div>
         </div>
     </div>
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<!-- МОДАЛКА НОВОСТИ -->
 <div class="news-modal-overlay" id="newsModalOverlay" onclick="if(event.target===this) closeNewsModal()">
     <div class="news-modal">
         <button class="news-modal-close" onclick="closeNewsModal()">✕</button>
@@ -219,76 +150,23 @@
 <script src="js/data.js"></script>
 <script src="js/mvp.js"></script>
 <script>
-    function toggleTheme() {
-        document.body.classList.toggle('light');
-        document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐';
-    }
+    function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
     let lang = 'ru';
-    function toggleLang() {
-        lang = lang === 'ru' ? 'en' : 'ru';
-        document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU';
-    }
-    function toggleSettings() {
-        const panel = document.getElementById('settingsPanel');
-        panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
-    }
-    function changeTheme(themeName) {
-        localStorage.setItem('mpl_theme', themeName);
-        document.body.className = themeName;
-        location.reload();
-    }
-    function resetBg() {
-        document.body.style.backgroundImage = 'none';
-        document.body.style.backgroundColor = 'var(--bg)';
-        localStorage.removeItem('mpl_bg');
-        document.getElementById('bgUpload').value = '';
-    }
-    document.getElementById('bgUpload').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                document.body.style.backgroundImage = `url(${event.target.result})`;
-                document.body.style.backgroundSize = 'cover';
-                document.body.style.backgroundPosition = 'center';
-                localStorage.setItem('mpl_bg', event.target.result);
-            };
-            reader.readAsDataURL(file);
-        }
-    });
+    function toggleLang() { lang = lang === 'ru' ? 'en' : 'ru'; document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU'; }
+    function toggleSettings() { const panel = document.getElementById('settingsPanel'); panel.style.display = panel.style.display === 'none' ? 'flex' : 'none'; }
+    function changeTheme(themeName) { localStorage.setItem('mpl_theme', themeName); document.body.className = themeName; location.reload(); }
+    function resetBg() { document.body.style.backgroundImage = 'none'; document.body.style.backgroundColor = 'var(--bg)'; localStorage.removeItem('mpl_bg'); document.getElementById('bgUpload').value = ''; }
+    document.getElementById('bgUpload').addEventListener('change', function(e) { const file = e.target.files[0]; if (file) { const reader = new FileReader(); reader.onload = function(event) { document.body.style.backgroundImage = `url(${event.target.result})`; document.body.style.backgroundSize = 'cover'; document.body.style.backgroundPosition = 'center'; localStorage.setItem('mpl_bg', event.target.result); }; reader.readAsDataURL(file); } });
+    window.addEventListener('DOMContentLoaded', () => { const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal'; document.body.className = savedTheme; const select = document.getElementById('themeSelect'); if (select) select.value = savedTheme; const savedBg = localStorage.getItem('mpl_bg'); if (savedBg) { document.body.style.backgroundImage = `url(${savedBg})`; document.body.style.backgroundSize = 'cover'; document.body.style.backgroundPosition = 'center'; } });
 
-    window.addEventListener('DOMContentLoaded', () => {
-        const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
-        document.body.className = savedTheme;
-        const select = document.getElementById('themeSelect'); if (select) select.value = savedTheme;
-        const savedBg = localStorage.getItem('mpl_bg');
-        if (savedBg) {
-            document.body.style.backgroundImage = `url(${savedBg})`;
-            document.body.style.backgroundSize = 'cover';
-            document.body.style.backgroundPosition = 'center';
-        }
-    });
-
-    const tf2Roster = ['bomba69', 'Хомяк с авт', 'uxaxaxaxa', 'AFKE'];
-    const magicRoster = ['abdalbek', 'Gonduras228', 'Adjiare Gudju', 'baksyhanovvand...'];
     const defaultImg = 'img/default.png';
     const flagSVG = `<svg viewBox="0 0 100 70" style="width:18px; height:12px; border-radius:2px; display:inline-block; vertical-align:middle;"><rect width="100" height="23.3" fill="#fff"/><rect y="23.3" width="100" height="23.3" fill="#0039a6"/><rect y="46.6" width="100" height="23.4" fill="#d52b1e"/></svg>`;
     const fallbackSVG = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23555'><path d='M12 2L2 22h20L12 2z'/></svg>`;
 
-    function formatNewsDate(d) {
-        if (!d) return '';
-        const date = new Date(d);
-        if (isNaN(date)) return d;
-        const dd = String(date.getDate()).padStart(2, '0');
-        const mm = String(date.getMonth() + 1).padStart(2, '0');
-        return `${dd}.${mm}.${date.getFullYear()}`;
-    }
+    function formatNewsDate(d) { if (!d) return ''; const date = new Date(d); if (isNaN(date)) return d; const dd = String(date.getDate()).padStart(2, '0'); const mm = String(date.getMonth() + 1).padStart(2, '0'); return `${dd}.${mm}.${date.getFullYear()}`; }
 
     function getNewsArray() {
-        const fallback = [
-            { id: 1, title: '🏆 Старт сезона MPL!', excerpt: 'Дружеский турнир MPL начался!', date: '2026-05-09T10:00:00.000Z', author: 'MPL' },
-            { id: 2, title: '🔥 Bomba69 делает 26-11!', excerpt: 'В матче #5 Bomba69 показал невероятный результат — 26 убийств!', date: new Date().toISOString(), author: 'MPL' }
-        ];
+        const fallback = [ { id: 1, title: '🏆 Старт сезона MPL!', excerpt: 'Дружеский турнир MPL начался!', date: '2026-05-09T10:00:00.000Z', author: 'MPL' } ];
         return (typeof newsData !== 'undefined' && Array.isArray(newsData) && newsData.length) ? newsData : fallback;
     }
 
@@ -297,22 +175,15 @@
         if (!container) return;
         const data = getNewsArray();
         const sorted = [...data].sort((a, b) => new Date(b.date) - new Date(a.date));
-
         container.innerHTML = sorted.map(n => {
             const excerpt = n.excerpt || n.text || '';
-            const tags = (n.tags && n.tags.length)
-                ? `<div class="news-tags">${n.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`
-                : '';
+            const tags = (n.tags && n.tags.length) ? `<div class="news-tags">${n.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>` : '';
             return `
                 <div class="news-item" onclick="openNewsModal('${n.id}')" style="cursor:pointer;">
-                    <div class="news-header">
-                        <span class="news-title">${n.title}</span>
-                        <span class="news-meta"><span class="author">${n.author || 'MPL'}</span> · ${formatNewsDate(n.date)}</span>
-                    </div>
+                    <div class="news-header"><span class="news-title">${n.title}</span><span class="news-meta"><span class="author">${n.author || 'MPL'}</span> · ${formatNewsDate(n.date)}</span></div>
                     <div class="news-text">${excerpt}</div>
                     ${tags}
-                </div>
-            `;
+                </div>`;
         }).join('');
     }
 
@@ -320,41 +191,26 @@
         const data = getNewsArray();
         const n = data.find(x => String(x.id) === String(id));
         if (!n) return;
-
         document.getElementById('newsModalTitle').textContent = n.title || '';
         document.getElementById('newsModalMeta').innerHTML = `<span class="author">${n.author || 'MPL'}</span> · ${formatNewsDate(n.date)}`;
         document.getElementById('newsModalBody').innerHTML = n.fullText || n.text || n.excerpt || '';
         document.getElementById('newsModalTags').innerHTML = (n.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
-        document.getElementById('newsModalLinkWrap').innerHTML = n.link
-            ? `<a href="${n.link}" class="news-modal-link">Перейти →</a>`
-            : '';
-
+        document.getElementById('newsModalLinkWrap').innerHTML = n.link ? `<a href="${n.link}" class="news-modal-link">Перейти →</a>` : '';
         document.getElementById('newsModalOverlay').classList.add('active');
         document.body.style.overflow = 'hidden';
     }
-
-    function closeNewsModal() {
-        document.getElementById('newsModalOverlay').classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeNewsModal();
-    });
+    function closeNewsModal() { document.getElementById('newsModalOverlay').classList.remove('active'); document.body.style.overflow = ''; }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNewsModal(); });
 
     function renderHeroBanner() {
         const container = document.getElementById('heroBanner');
         if (!container) return;
         const topPlayer = [...playersData].sort((a, b) => b.rating - a.rating)[0];
         if (!topPlayer) return;
-        let teamLogo = fallbackSVG;
-        let teamName = 'Без команды';
-        if (tf2Roster.includes(topPlayer.name)) { teamLogo = 'img/tf2.png'; teamName = 'Team Fortress 2'; }
-        else if (magicRoster.includes(topPlayer.name)) { teamLogo = 'img/magic.png'; teamName = 'Team Magic'; }
+        const team = (typeof teamsData !== 'undefined') ? teamsData.find(t => t.id === topPlayer.teamId) : null;
+        const teamName = team ? team.name : 'Без команды';
         container.innerHTML = `
-            <img src="${teamLogo}" style="position: absolute; right: -20px; bottom: -20px; width: 200px; height: 200px; opacity: 0.05; object-fit: contain; pointer-events: none;">
             <div style="position: relative; z-index: 2; width: 100px; height: 100px; border-radius: 8px; border: 2px solid #777; background: #111; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-                <img src="${teamLogo}" style="position: absolute; width: 80%; height: 80%; opacity: 0.3; object-fit: contain;">
                 <img src="${defaultImg}" style="position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover;">
             </div>
             <div style="position: relative; z-index: 2; flex: 1;">
@@ -363,16 +219,9 @@
                 <div style="font-size: 13px; color: var(--muted); font-family: var(--mono);">${flagSVG} Russia · ${teamName} · ${topPlayer.matches} матчей</div>
             </div>
             <div style="position: relative; z-index: 2; display: flex; gap: 20px; text-align: right;">
-                <div>
-                    <div style="font-family: var(--mono); font-size: 24px; font-weight: 800; color: var(--accent);">${topPlayer.rating.toFixed(2)}</div>
-                    <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px;">Рейтинг</div>
-                </div>
-                <div>
-                    <div style="font-family: var(--mono); font-size: 24px; font-weight: 800; color: #fff;">${topPlayer.kd.toFixed(2)}</div>
-                    <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px;">K/D</div>
-                </div>
-            </div>
-        `;
+                <div><div style="font-family: var(--mono); font-size: 24px; font-weight: 800; color: var(--accent);">${topPlayer.rating.toFixed(2)}</div><div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px;">Рейтинг</div></div>
+                <div><div style="font-family: var(--mono); font-size: 24px; font-weight: 800; color: #fff;">${topPlayer.kd.toFixed(2)}</div><div style="font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px;">K/D</div></div>
+            </div>`;
     }
 
     function renderMatchesList() {
@@ -381,10 +230,8 @@
         container.innerHTML = keys.map(id => {
             const m = matchData[id];
             const isLoss = m.loser.includes('Team 1');
-
             const mvpData = (typeof calculateMatchMVP === 'function') ? calculateMatchMVP(m) : null;
-            let mvpText = mvpData ? `${mvpData.name} (${mvpData.k}-${mvpData.d})` : '—';
-
+            const mvpText = mvpData ? `${mvpData.name} (${mvpData.k}-${mvpData.d})` : '—';
             return `
                 <div class="match-card ${isLoss ? 'loss' : ''}" onclick="location.href='match.html?id=${id}'">
                     <div class="match-top"><span class="title">${m.title}</span><span class="date">${m.date} · ${m.score}</span></div>
@@ -394,21 +241,19 @@
                         <div class="team loss"><span class="score">${m.score.split(':')[1]}</span><span class="name">${m.loser}</span></div>
                     </div>
                     <div class="match-stats-row"><span>🏆 <b class="mvp">${mvpText}</b></span></div>
-                </div>
-            `;
+                </div>`;
         }).join('');
     }
 
     function renderSchedule() {
         const container = document.getElementById('scheduleList');
-
         const scheduleData = [
-            { date: "2 Янв", time: "14:00", match: "Вайлдкард (TBD vs TBD)", format: "BO1", tour: "MPL KICKOFF 2027" },
-            { date: "2 Янв", time: "18:00", match: "Полуфинал 1 (TBD vs TBD)", format: "BO3", tour: "MPL KICKOFF 2027" },
-            { date: "2 Янв", time: "19:00", match: "Полуфинал 2 (TBD vs TBD)", format: "BO3", tour: "MPL KICKOFF 2027" },
+            { date: "2 Янв", time: "14:00", match: "ЧФ1 (TBD vs TBD)", format: "BO1", tour: "MPL KICKOFF 2027" },
+            { date: "2 Янв", time: "15:30", match: "ЧФ2 (TBD vs TBD)", format: "BO1", tour: "MPL KICKOFF 2027" },
+            { date: "2 Янв", time: "18:30", match: "Полуфинал 1 (TBD vs TBD)", format: "BO3", tour: "MPL KICKOFF 2027" },
+            { date: "2 Янв", time: "20:00", match: "Полуфинал 2 (TBD vs TBD)", format: "BO3", tour: "MPL KICKOFF 2027" },
             { date: "3 Янв", time: "12:00", match: "Гранд-Финал (TBD vs TBD)", format: "BO5", tour: "MPL KICKOFF 2027" }
         ];
-
         container.innerHTML = scheduleData.map(item => {
             const link = `match.html?upcoming=true&format=${encodeURIComponent(item.format)}&tour=${encodeURIComponent(item.tour)}&date=${encodeURIComponent(item.date + " " + item.time)}`;
             return `
@@ -418,24 +263,14 @@
                     <div style="font-family:var(--mono); font-size:13px; color:#fff; min-width:45px;">${item.time}</div>
                     <div style="font-size:13px; color:var(--muted); flex:1;">${item.match}</div>
                 </div>
-            </a>
-            `;
+            </a>`;
         }).join('');
     }
 
+    // Трансферы — пусто (как просили)
     function renderTransfers() {
         const container = document.getElementById('transferList');
-        const activePlayers = playersData.filter(p => tf2Roster.includes(p.name) || magicRoster.includes(p.name));
-        container.innerHTML = activePlayers.map(p => {
-            const isTf2 = tf2Roster.includes(p.name);
-            const logo = isTf2 ? 'img/tf2.png' : 'img/magic.png';
-            return `
-            <div class="transfer-row" onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'" style="cursor:pointer;">
-                <div class="transfer-photo"><img src="${logo}" class="team-bg" onerror="this.src='${fallbackSVG}';"><img src="${defaultImg}" class="player-img"></div>
-                <div class="transfer-name">${p.name}</div><div class="transfer-arrow">→</div>
-                <div class="transfer-logo"><img src="${logo}" alt="team" onerror="this.src='${fallbackSVG}';"></div>
-            </div>
-        `}).join('') + `<div style="text-align:center; padding:12px; font-family:var(--mono); font-size:10px; color:var(--muted); background: rgba(255,255,255,0.02); text-transform:uppercase; cursor:pointer;" onclick="location.href='players.html'">Все переходы</div>`;
+        container.innerHTML = `<div style="padding:16px; text-align:center; color:var(--dim); font-family:var(--mono); font-size:11px;">Пока пусто</div>`;
     }
 
     function switchLeftTab(tab) {
@@ -446,14 +281,18 @@
         if (tab === 'teams') renderTeamsList();
     }
 
+    // 6 новых команд
     function renderTeamsList() {
         const container = document.getElementById('teamListContainer');
-        const teams = [{ id: 'tf2', name: 'Team Fortress 2', img: 'img/tf2.png' }, { id: 'magic', name: 'Team Magic', img: 'img/magic.png' }];
-        container.innerHTML = teams.map((t, i) => `
+        if (typeof teamsData === 'undefined') { container.innerHTML = '<div style="color:var(--muted);font-size:12px;padding:12px;">Команды не найдены</div>'; return; }
+        container.innerHTML = teamsData.map((t, i) => `
             <div class="team-card" onclick="location.href='team.html?id=${t.id}'">
-                <div style="font-family:var(--mono); font-size:18px; font-weight:800; color:var(--muted);">#${i+1}</div>
-                <div style="width:50px; height:50px; display:flex; align-items:center; justify-content:center; padding:4px; background:var(--surface-2); border:1px solid var(--border); border-radius:6px;"><img src="${t.img}" alt="${t.name}" style="width:100%; height:100%; object-fit:contain;" onerror="this.src='${fallbackSVG}';"></div>
-                <div style="flex:1; font-weight:700; font-size:14px; color:var(--text);">${t.name}</div>
+                <div class="tc-logo">${i+1}</div>
+                <div class="tc-info">
+                    <div class="tc-name">${t.name}</div>
+                    <div class="tc-players">${t.players.map(p => p).join(' + ')}</div>
+                </div>
+                <div class="tc-rating">${t.rating !== null ? t.rating.toFixed(2) : 'TBD'}</div>
                 <div style="color:var(--dim); font-family:var(--mono); font-size:14px;">→</div>
             </div>
         `).join('');
@@ -467,9 +306,7 @@
         Object.keys(matchData).forEach(key => {
             const match = matchData[key]; if (!match || !match.date) return;
             const dateParts = match.date.split('.');
-            if (dateParts.length === 3) {
-                const month = parseInt(dateParts[1]); if (!months[month]) months[month] = { count: 0, name: monthNames[month] || month }; months[month].count++;
-            }
+            if (dateParts.length === 3) { const month = parseInt(dateParts[1]); if (!months[month]) months[month] = { count: 0, name: monthNames[month] || month }; months[month].count++; }
         }); return months;
     }
 
@@ -516,38 +353,37 @@
         const sorted = type === 'kd' ? [...data].sort((a, b) => b.kd - a.kd) : [...data].sort((a, b) => b.rating - a.rating);
         if (sorted.length === 0) return;
         const podiumContainer = document.getElementById('podiumContainer');
-        const first = sorted[0]; const second = sorted[1]; const third = sorted[2];
+        const first = sorted[0], second = sorted[1], third = sorted[2];
 
         const createPodiumCard = (player, placeClass, placeNumber) => {
             if (!player) return '';
             const displayVal = type === 'kd' ? player.kd.toFixed(2) : player.rating.toFixed(2);
-            let teamLogo = fallbackSVG; if (tf2Roster.includes(player.name)) teamLogo = 'img/tf2.png'; else if (magicRoster.includes(player.name)) teamLogo = 'img/magic.png';
             return `
                 <div class="podium-item ${placeClass}" onclick="location.href='player.html?name=${encodeURIComponent(player.name)}'">
                     <div class="podium-avatar" style="position:relative; border: 2px solid #777; width:50px; height:50px; overflow:hidden; border-radius:6px; background:#111; display:flex; align-items:center; justify-content:center;">
-                        <img src="${teamLogo}" style="position:absolute; width:80%; height:80%; opacity:0.3; z-index:1; object-fit:contain;"><img src="${defaultImg}" style="position:relative; z-index:2; width:100%; height:100%; object-fit:cover;">
+                        <img src="${defaultImg}" style="position:relative; z-index:2; width:100%; height:100%; object-fit:cover;">
                     </div>
                     <div class="podium-name">${player.name.split(' ')[0]}</div><div class="podium-stat">${displayVal}</div><div class="podium-bar">${placeNumber}</div>
-                </div>
-            `;
+                </div>`;
         };
-        let podiumHTML = ''; if (second) podiumHTML += createPodiumCard(second, 'second', '2'); if (first)  podiumHTML += createPodiumCard(first, 'first', '1'); if (third)  podiumHTML += createPodiumCard(third, 'third', '3'); podiumContainer.innerHTML = podiumHTML;
+        let podiumHTML = ''; if (second) podiumHTML += createPodiumCard(second, 'second', '2'); if (first) podiumHTML += createPodiumCard(first, 'first', '1'); if (third) podiumHTML += createPodiumCard(third, 'third', '3');
+        podiumContainer.innerHTML = podiumHTML;
 
         const container = document.getElementById('playerList');
         const rest = sorted.slice(3);
-        if (rest.length === 0) { container.innerHTML = '<div style="text-align:center;color:var(--dim);padding:10px;font-size:10px;">Больше игроков нет</div>'; } else {
+        if (rest.length === 0) { container.innerHTML = '<div style="text-align:center;color:var(--dim);padding:10px;font-size:10px;">Больше игроков нет</div>'; }
+        else {
             container.innerHTML = rest.map((p, i) => {
                 const displayVal = type === 'kd' ? p.kd : p.rating;
-                let teamLogo = fallbackSVG; if (tf2Roster.includes(p.name)) teamLogo = 'img/tf2.png'; else if (magicRoster.includes(p.name)) teamLogo = 'img/magic.png';
                 return `
                 <div class="player-row" onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'" style="border-bottom:none; padding:6px 8px;">
                     <span class="rank">#${i+4}</span>
                     <div class="player-avatar-mini" style="width:30px; height:30px; border:1px solid #777; background:#1a1a1a; position:relative; overflow:hidden; border-radius:4px; display:flex; align-items:center; justify-content:center;">
-                        <img src="${teamLogo}" style="position:absolute; width:80%; height:80%; opacity:0.3; z-index:1; object-fit:contain;"><img src="${defaultImg}" style="position:relative; z-index:2; width:100%; height:100%; object-fit:cover;">
+                        <img src="${defaultImg}" style="position:relative; z-index:2; width:100%; height:100%; object-fit:cover;">
                     </div>
                     <span class="pname ${p.you ? 'you' : ''}">${p.name}</span><span class="badge-kd">${displayVal.toFixed(2)}</span>
-                </div>
-            `}).join('');
+                </div>`;
+            }).join('');
         }
         document.getElementById('topFooterName').textContent = first?.name || '—';
         document.getElementById('topFooterText').textContent = type === 'kd' ? 'лидер по K/D' : 'лидер по рейтингу';
@@ -561,8 +397,6 @@
     renderMonthFilter();
     renderTopPlayers('rating');
 </script>
-
 <script src="js/nav.js"></script>
-
 </body>
 </html>
