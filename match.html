@@ -294,14 +294,14 @@
                 </div>
             </div>
 
-            <div class="hltv-maps-grid">
-                <div class="hltv-maps-list">
-                    <div class="hltv-box-title">Карты</div>
-                    <div class="hltv-map-row"><span class="hltv-map-name">Карта 1</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>
-                    <div class="hltv-map-row"><span class="hltv-map-name">Карта 2</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>
-                    ${format === 'BO3' ? `<div class="hltv-map-row"><span class="hltv-map-name">Карта 3</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>` : ''}
-                    ${format === 'BO5' ? `<div class="hltv-map-row"><span class="hltv-map-name">Карта 3</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div><div class="hltv-map-row"><span class="hltv-map-name">Карта 4</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div><div class="hltv-map-row"><span class="hltv-map-name">Карта 5</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>` : ''}
-                </div>
+            <div class="hltv-maps-list">
+    <div class="hltv-box-title">Карты</div>
+    <div class="hltv-map-row"><span class="hltv-map-name">Карта 1</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>
+    ${(format === 'BO3' || format === 'BO5') ? `<div class="hltv-map-row"><span class="hltv-map-name">Карта 2</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>` : ''}
+    ${(format === 'BO3' || format === 'BO5') ? `<div class="hltv-map-row"><span class="hltv-map-name">Карта 3</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>` : ''}
+    ${format === 'BO5' ? `<div class="hltv-map-row"><span class="hltv-map-name">Карта 4</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>` : ''}
+    ${format === 'BO5' ? `<div class="hltv-map-row"><span class="hltv-map-name">Карта 5</span><span class="hltv-map-score" style="color:var(--muted);">TBD</span></div>` : ''}
+</div>
                 <div class="hltv-info-box">
                     <div class="hltv-box-title">Информация</div>
                     <div style="font-size:12px; color:#8b9bb0; line-height:1.6;">
