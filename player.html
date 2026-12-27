@@ -13,7 +13,6 @@
     </script>
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=55">
 
@@ -77,6 +76,104 @@
         .btn-stats { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 4px; font-size: 11px; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: 0.2s; float: right; padding: 4px 12px; }
         .btn-stats:hover { background: var(--accent); color: #000; border-color: var(--accent); }
 
+        /* ===== ТАБЛИЦА КОМАНД (как на HLTV) ===== */
+        .teams-breakdown-title {
+            font-family: var(--sans);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+        .teams-breakdown {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+        .teams-breakdown thead th {
+            text-align: left;
+            padding: 10px 14px;
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-2);
+        }
+        .teams-breakdown tbody td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            vertical-align: middle;
+        }
+        .teams-breakdown tbody tr:last-child td { border-bottom: none; }
+        .teams-breakdown tbody tr:hover td { background: var(--surface-2); }
+        .teams-breakdown .tb-period {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        .teams-breakdown .tb-team {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .teams-breakdown .tb-team-logo {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .teams-breakdown .tb-team-badge {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+        .teams-breakdown .tb-current {
+            color: var(--success);
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-left: 6px;
+        }
+        .teams-breakdown .tb-trophies {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 12px;
+        }
+        .teams-breakdown .tb-stats-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 4px 12px;
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .teams-breakdown .tb-stats-btn:hover {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
         @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
@@ -123,20 +220,29 @@
     const playerName = urlParams.get('name');
 
     const defaultImg = 'img/default.png';
+    const tf2Logo = 'img/tf2.png';
+    const magicLogo = 'img/magic.png';
     const shieldSVG = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666'><path d='M12 2L2 22h20L12 2z'/></svg>`;
     const flagSVG = `<svg viewBox="0 0 100 70" style="width:24px; height:16px; border-radius:2px; display:inline-block; vertical-align:middle; margin-right:8px;"><rect width="100" height="23.3" fill="#fff"/><rect y="23.3" width="100" height="23.3" fill="#0039a6"/><rect y="46.6" width="100" height="23.4" fill="#d52b1e"/></svg>`;
 
     const playerAges = { 'bomba69': 14, 'Хомяк с авт': 14, 'uxaxaxaxa': 14, 'AFKE': 14, 'abdalbek': 14, 'Gonduras228': 14, 'baksyhanovvand...': 14, 'Adjiare Gudju': 15, 'balchuqov_valera': 13, 'RUS_ENZO': 14, 'andrejlybisin3': 14 };
 
-    // Нейтральная иконка для новых команд (пока без логотипов)
-    function getTeamLogo() { return shieldSVG; }
+    const tf2RosterOld = ['bomba69', 'Хомяк с авт', 'uxaxaxaxa', 'AFKE'];
+    const magicRosterOld = ['abdalbek', 'Gonduras228', 'Adjiare Gudju', 'baksyhanovvand...'];
 
-    function getPlayerTeam(player) {
+    function getTeamLogo(teamName) {
+        if (!teamName) return shieldSVG;
+        if (teamName.includes('Fortress') || teamName === 'Team Fortress 2') return tf2Logo;
+        if (teamName.includes('Magic') || teamName === 'Team Magic') return magicLogo;
+        return shieldSVG;
+    }
+
+    function getCurrentTeam(player) {
         if (typeof teamsData !== 'undefined' && player.teamId) {
             const t = teamsData.find(x => x.id === player.teamId);
-            if (t) return t.name;
+            if (t) return t;
         }
-        return 'Без команды';
+        return null;
     }
 
     function renderPlayerPage(name) {
@@ -151,8 +257,9 @@
             return;
         }
 
-        const teamName = getPlayerTeam(player);
-        const teamLogo = getTeamLogo();
+        const currentTeam = getCurrentTeam(player);
+        const teamName = currentTeam ? currentTeam.name : 'Без команды';
+        const teamShort = currentTeam ? (currentTeam.shortName || teamName.replace('Team ', 'T')) : '—';
         const age = playerAges[player.name] || 14;
         const allSorted = [...playersData].sort((a, b) => b.rating - a.rating);
         const rank = allSorted.findIndex(p => p.name === player.name) + 1;
@@ -180,11 +287,12 @@
         playedMatches.sort((a, b) => new Date(b.data.date) - new Date(a.data.date));
 
         const recentMatchesHTML = playedMatches.slice(0, 5).map(m => {
+            const enemyLogo = getTeamLogo(m.enemyTeamName);
             return `
                 <div class="hltv-match-row-simple">
                     <div class="hltv-match-team-simple">
                         <span style="color:var(--muted); width: 30px; font-size:10px;">VS</span>
-                        <img src="${shieldSVG}" onerror="this.src='${shieldSVG}';">
+                        <img src="${enemyLogo}" onerror="this.src='${shieldSVG}';">
                         <span>${m.enemyTeamName}</span>
                     </div>
                     <div style="display:flex; flex-direction:column; align-items:flex-end;">
@@ -194,34 +302,95 @@
                 </div>`;
         }).join('');
 
-        let matchTableHTML = `
+        const matchTableHTML = `
             <div class="hltv-event-header">MPL Season 1</div>
             <table class="hltv-match-table">
                 <thead>
                     <tr><th style="width: 100px;">Date</th><th>Matches</th><th style="width: 60px; text-align:right;"></th></tr>
                 </thead>
                 <tbody>
-                    ${playedMatches.map(m => `
+                    ${playedMatches.map(m => {
+                        const playerLogo = getTeamLogo(m.playerTeamName);
+                        const enemyLogo = getTeamLogo(m.enemyTeamName);
+                        return `
                         <tr>
                             <td style="color:var(--muted); font-family:var(--mono);">${m.data.date}</td>
                             <td>
                                 <div style="display:flex; align-items:center; justify-content:space-between; padding-right:20px;">
                                     <div class="hltv-match-team-cell" style="width: 40%; justify-content:flex-end; padding-right: 10px;">
                                         <span>${m.playerTeamName}</span>
-                                        <img src="${shieldSVG}" onerror="this.src='${shieldSVG}';">
+                                        <img src="${playerLogo}" onerror="this.src='${shieldSVG}';">
                                     </div>
                                     <div class="hltv-match-vs-cell" style="width: 20%;">
                                         <span class="${m.isWin ? 'win' : 'loss'}">${m.playerScore}</span> : <span class="${m.isWin ? 'loss' : 'win'}">${m.enemyScore}</span>
                                     </div>
                                     <div class="hltv-match-team-cell" style="width: 40%; padding-left: 10px;">
-                                        <img src="${shieldSVG}" onerror="this.src='${shieldSVG}';">
+                                        <img src="${enemyLogo}" onerror="this.src='${shieldSVG}';">
                                         <span>${m.enemyTeamName}</span>
                                     </div>
                                 </div>
                             </td>
                             <td style="text-align:right;"><button class="btn-stats" onclick="location.href='match.html?id=${m.id}'">Stats</button></td>
+                        </tr>`;
+                    }).join('')}
+                </tbody>
+            </table>`;
+
+        // История команд (HLTV-стиль)
+        let teamsHistory = [];
+
+        // Текущая команда
+        if (currentTeam) {
+            teamsHistory.push({
+                period: 'Декабрь 2026 - Present',
+                teamName: currentTeam.name,
+                logoHTML: `<div class="tb-team-badge">${teamShort}</div>`,
+                trophies: '—',
+                isCurrent: true
+            });
+        }
+
+        // Старые команды (TF2 / Magic) как история: июль 2026 — декабрь 2026
+        let oldTeams = [];
+        if (tf2RosterOld.includes(player.name)) oldTeams.push({ name: 'Team Fortress 2', logo: tf2Logo });
+        if (magicRosterOld.includes(player.name)) oldTeams.push({ name: 'Team Magic', logo: magicLogo });
+
+        oldTeams.forEach(t => {
+            teamsHistory.push({
+                period: 'Июль 2026 - Декабрь 2026',
+                teamName: t.name,
+                logoHTML: `<img src="${t.logo}" class="tb-team-logo" onerror="this.src='${shieldSVG}';">`,
+                trophies: '—',
+                isCurrent: false
+            });
+        });
+
+        const teamsBreakdownHTML = `
+            <div class="teams-breakdown-title">Breakdown of ${player.name}'s teams</div>
+            <table class="teams-breakdown">
+                <thead>
+                    <tr>
+                        <th style="width: 180px;">Time period</th>
+                        <th>Team</th>
+                        <th style="width: 140px;">Trophies</th>
+                        <th style="width: 90px;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${teamsHistory.length ? teamsHistory.map(row => `
+                        <tr>
+                            <td class="tb-period">${row.period}</td>
+                            <td>
+                                <div class="tb-team">
+                                    ${row.logoHTML}
+                                    <span>${row.teamName}</span>
+                                    ${row.isCurrent ? '<span class="tb-current">current</span>' : ''}
+                                </div>
+                            </td>
+                            <td class="tb-trophies">${row.trophies}</td>
+                            <td style="text-align:right;"><button class="tb-stats-btn" onclick="location.href='player-stats.html?name=${encodeURIComponent(player.name)}'">Stats</button></td>
                         </tr>
-                    `).join('')}
+                    `).join('') : '<tr><td colspan="4" style="color:var(--muted);">Нет данных о командах</td></tr>'}
                 </tbody>
             </table>`;
 
@@ -297,16 +466,7 @@
             </div>
 
             <div class="tab-content" id="content-teams">
-                <div class="hltv-stat-box">
-                    <div class="hltv-stat-title">История команд</div>
-                    <div style="display:flex; align-items:center; gap:16px; padding:12px; background:var(--surface-2); border:1px solid var(--border); margin-bottom:10px;">
-                        <div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:var(--surface); border:1px solid var(--border); font-family:var(--mono); font-weight:800; color:var(--accent);">${teamName !== 'Без команды' ? teamName.replace('Team ', 'T') : '—'}</div>
-                        <div>
-                            <div style="font-size:16px; font-weight:700; color:var(--text);">${teamName}</div>
-                            <div style="font-size:12px; color:var(--success);">Текущая команда</div>
-                        </div>
-                    </div>
-                </div>
+                ${teamsBreakdownHTML}
             </div>
 
             <div class="tab-content" id="content-matches">
