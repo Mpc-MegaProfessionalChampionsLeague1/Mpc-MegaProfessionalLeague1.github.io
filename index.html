@@ -410,6 +410,51 @@
     renderTransfers();
     renderMonthFilter();
     renderTopPlayers('rating');
+
+    // ===== ТАЙМЕР ДО НОВОГО ГОДА (безопасно) =====
+    function startNewYearTimer() {
+        const banner = document.getElementById('heroBanner');
+        if (!banner) return;
+        if (document.getElementById('nyTimerBox')) return;
+
+        const box = document.createElement('div');
+        box.id = 'nyTimerBox';
+        box.style.cssText = 'position:relative; z-index:2; text-align:right; min-width:120px;';
+        box.innerHTML = `
+            <div style="font-family:var(--mono); font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px;">До Нового года</div>
+            <div id="nyTimerValue" style="font-family:var(--mono); font-size:22px; font-weight:800; color:var(--accent); line-height:1.2;">--:--:--</div>
+        `;
+        banner.appendChild(box);
+
+        function update() {
+            const now = new Date();
+            const year = now.getFullYear();
+            let target = new Date(year + 1, 0, 1, 0, 0, 0);
+            if (now >= target) target = new Date(year + 2, 0, 1, 0, 0, 0);
+            const diff = target - now;
+            const valueEl = document.getElementById('nyTimerValue');
+            if (!valueEl) return;
+            if (diff <= 0) { valueEl.textContent = '00:00:00'; return; }
+            const totalSec = Math.floor(diff / 1000);
+            const days = Math.floor(totalSec / 86400);
+            const hours = Math.floor((totalSec % 86400) / 3600);
+            const minutes = Math.floor((totalSec % 3600) / 60);
+            const seconds = totalSec % 60;
+            const pad = n => String(n).padStart(2, '0');
+            valueEl.textContent = days > 0
+                ? `${days}д ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
+                : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+        }
+
+        update();
+        setInterval(update, 1000);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startNewYearTimer);
+    } else {
+        startNewYearTimer();
+    }
 </script>
 
 <script src="js/nav.js"></script>
