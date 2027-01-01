@@ -76,103 +76,20 @@
         .btn-stats { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 4px; font-size: 11px; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: 0.2s; float: right; padding: 4px 12px; }
         .btn-stats:hover { background: var(--accent); color: #000; border-color: var(--accent); }
 
-        /* ===== ТАБЛИЦА КОМАНД (как на HLTV) ===== */
-        .teams-breakdown-title {
-            font-family: var(--sans);
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 12px;
-        }
-        .teams-breakdown {
-            width: 100%;
-            border-collapse: collapse;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            font-size: 13px;
-        }
-        .teams-breakdown thead th {
-            text-align: left;
-            padding: 10px 14px;
-            font-family: var(--mono);
-            font-size: 10px;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 1px solid var(--border);
-            background: var(--surface-2);
-        }
-        .teams-breakdown tbody td {
-            padding: 12px 14px;
-            border-bottom: 1px solid var(--border);
-            color: var(--text);
-            vertical-align: middle;
-        }
+        .teams-breakdown-title { font-family: var(--sans); font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+        .teams-breakdown { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: 13px; }
+        .teams-breakdown thead th { text-align: left; padding: 10px 14px; font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+        .teams-breakdown tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
         .teams-breakdown tbody tr:last-child td { border-bottom: none; }
         .teams-breakdown tbody tr:hover td { background: var(--surface-2); }
-        .teams-breakdown .tb-period {
-            font-family: var(--mono);
-            font-size: 12px;
-            color: var(--muted);
-            white-space: nowrap;
-        }
-        .teams-breakdown .tb-team {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 600;
-            color: var(--text);
-        }
-        .teams-breakdown .tb-team-logo {
-            width: 28px;
-            height: 28px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-        .teams-breakdown .tb-team-badge {
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--accent);
-            flex-shrink: 0;
-        }
-        .teams-breakdown .tb-current {
-            color: var(--success);
-            font-family: var(--mono);
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            margin-left: 6px;
-        }
-        .teams-breakdown .tb-trophies {
-            color: var(--muted);
-            font-family: var(--mono);
-            font-size: 12px;
-        }
-        .teams-breakdown .tb-stats-btn {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 4px 12px;
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: 0.15s;
-        }
-        .teams-breakdown .tb-stats-btn:hover {
-            background: var(--accent);
-            color: #000;
-            border-color: var(--accent);
-        }
+        .teams-breakdown .tb-period { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+        .teams-breakdown .tb-team { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); }
+        .teams-breakdown .tb-team-logo { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
+        .teams-breakdown .tb-team-badge { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: var(--surface-2); border: 1px solid var(--border); font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+        .teams-breakdown .tb-current { color: var(--success); font-family: var(--mono); font-size: 10px; font-weight: 800; text-transform: uppercase; margin-left: 6px; }
+        .teams-breakdown .tb-trophies { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+        .teams-breakdown .tb-stats-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 4px 12px; font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: 0.15s; }
+        .teams-breakdown .tb-stats-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
 
         @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
@@ -206,7 +123,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<script src="js/data.js?v=2"></script>
+<script src="js/data.js?v=3"></script>
 <script>
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
     window.addEventListener('DOMContentLoaded', () => {
@@ -264,7 +181,6 @@
         const allSorted = [...playersData].sort((a, b) => b.rating - a.rating);
         const rank = allSorted.findIndex(p => p.name === player.name) + 1;
 
-        // Матчи игрока
         const playedMatches = [];
         Object.keys(matchData).forEach(key => {
             const m = matchData[key];
@@ -305,9 +221,7 @@
         const matchTableHTML = `
             <div class="hltv-event-header">MPL Season 1</div>
             <table class="hltv-match-table">
-                <thead>
-                    <tr><th style="width: 100px;">Date</th><th>Matches</th><th style="width: 60px; text-align:right;"></th></tr>
-                </thead>
+                <thead><tr><th style="width: 100px;">Date</th><th>Matches</th><th style="width: 60px; text-align:right;"></th></tr></thead>
                 <tbody>
                     ${playedMatches.map(m => {
                         const playerLogo = getTeamLogo(m.playerTeamName);
@@ -336,10 +250,7 @@
                 </tbody>
             </table>`;
 
-        // История команд (HLTV-стиль)
         let teamsHistory = [];
-
-        // Текущая команда
         if (currentTeam) {
             teamsHistory.push({
                 period: 'Декабрь 2026 - Present',
@@ -349,12 +260,9 @@
                 isCurrent: true
             });
         }
-
-        // Старые команды (TF2 / Magic) как история: июль 2026 — декабрь 2026
         let oldTeams = [];
         if (tf2RosterOld.includes(player.name)) oldTeams.push({ name: 'Team Fortress 2', logo: tf2Logo });
         if (magicRosterOld.includes(player.name)) oldTeams.push({ name: 'Team Magic', logo: magicLogo });
-
         oldTeams.forEach(t => {
             teamsHistory.push({
                 period: 'Июль 2026 - Декабрь 2026',
@@ -369,12 +277,7 @@
             <div class="teams-breakdown-title">Breakdown of ${player.name}'s teams</div>
             <table class="teams-breakdown">
                 <thead>
-                    <tr>
-                        <th style="width: 180px;">Time period</th>
-                        <th>Team</th>
-                        <th style="width: 140px;">Trophies</th>
-                        <th style="width: 90px;"></th>
-                    </tr>
+                    <tr><th style="width: 180px;">Time period</th><th>Team</th><th style="width: 140px;">Trophies</th><th style="width: 90px;"></th></tr>
                 </thead>
                 <tbody>
                     ${teamsHistory.length ? teamsHistory.map(row => `
