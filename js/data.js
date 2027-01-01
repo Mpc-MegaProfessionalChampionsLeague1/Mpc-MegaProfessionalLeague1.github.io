@@ -1,60 +1,11 @@
-
-// ===== КОМАНДЫ (НОВЫЕ, ПО 2 ИГРОКА) =====
+// ===== КОМАНДЫ =====
 const teamsData = [
-    {
-        id: "team1",
-        name: "Team 1",
-        shortName: "T1",
-        logo: "",
-        players: ["bomba69", "baksyhanovvand..."],
-        points: 1000,
-        description: "Новый состав на MPL KICKOFF 2027. Опытный лидер + молодой напарник."
-    },
-    {
-        id: "team2",
-        name: "Team 2",
-        shortName: "T2",
-        logo: "",
-        players: ["uxaxaxaxa", "balchuqov_valera"],
-        points: 1000,
-        description: "Стабильный второй номер + игрок с потенциалом."
-    },
-    {
-        id: "team3",
-        name: "Team 3",
-        shortName: "T3",
-        logo: "",
-        players: ["Хомяк с авт", "abdalbek"],
-        points: 1000,
-        description: "Крепкий средний состав с высоким суммарным рейтингом."
-    },
-    {
-        id: "team4",
-        name: "Team 4",
-        shortName: "T4",
-        logo: "",
-        players: ["Gonduras228", "Adjiare Gudju"],
-        points: 1000,
-        description: "Два стабильных игрока без явных звёзд, но с хорошей синергией."
-    },
-    {
-        id: "team5",
-        name: "Team 5",
-        shortName: "T5",
-        logo: "",
-        players: ["wadsf", "AFKE"],
-        points: 1000,
-        description: "Тёмная лошадка турнира."
-    },
-    {
-        id: "team6",
-        name: "Team 6",
-        shortName: "T6",
-        logo: "",
-        players: ["Danya", "RUS_ENZO"],
-        points: 1000,
-        description: "Danya — тёмная лошадка (статы TBD), RUS_ENZO — второй номер."
-    }
+    { id: "team1", name: "QCOLD TEAM", shortName: "QC", players: ["bomba69", "baksyhanovvand..."], points: 1000, description: "Новый состав на MPL KICKOFF 2027. Опытный лидер + молодой напарник." },
+    { id: "team2", name: "BRAZZERS", shortName: "BR", players: ["uxaxaxaxa", "balchuqov_valera"], points: 1000, description: "Стабильный второй номер + игрок с потенциалом." },
+    { id: "team3", name: "BIG", shortName: "BIG", players: ["Хомяк с авт", "abdalbek"], points: 1000, description: "Крепкий средний состав." },
+    { id: "team4", name: "DEKO TEAM", shortName: "DK", players: ["Gonduras228", "Adjiare Gudju"], points: 1000, description: "Два стабильных игрока." },
+    { id: "team5", name: "Team 5", shortName: "T5", players: ["wadsf", "AFKE"], points: 1000, description: "Тёмная лошадка турнира." },
+    { id: "team6", name: "Team 6", shortName: "T6", players: ["Danya", "RUS_ENZO"], points: 1000, description: "Danya — тёмная лошадка (статы TBD)." }
 ];
 
 // ===== ДАННЫЕ ИГРОКОВ =====
@@ -133,6 +84,6 @@ function saveAvatar(playerName, dataUrl) {
 // ===== НОВОСТИ =====
 const newsData = [
     { id: "news-1", title: "MPL KICKOFF 2027 — даты объявлены", date: "2026-12-20", author: "admin", tags: ["турнир", "анонс"], excerpt: "Первый турнир 2027 года пройдёт 2–3 января. Формат — 6 команд по 2 игрока.", fullText: `<p>Первый турнир 2027 года <b>MPL KICKOFF 2027</b> официально назначен на <b>2–3 января</b>.</p><p>Формат: 6 команд по 2 игрока, сетка Single Elimination с bye. Все матчи — онлайн.</p><p>Окончательное составление пар — <b>1 января 2027</b>.</p>`, link: "tournament.html?id=mpl-kickoff-2027" },
-    { id: "news-2", title: "Новые команды: Team 1 — Team 6", date: "2026-12-22", author: "admin", tags: ["составы", "команды"], excerpt: "Старые TF2 и Team Magic ушли в историю. Сформированы 6 новых команд по 2 игрока.", fullText: `<p>Мы закрыли эпоху <b>Team Fortress 2</b> и <b>Team Magic</b> — они остаются в истории матча #0.</p><p>На MPL KICKOFF 2027 выступают 6 новых команд: <b>Team 1</b> … <b>Team 6</b>.</p><p>Составы: Team 1 — bomba69 + baksyhanovvand..., Team 2 — uxaxaxaxa + balchuqov_valera, Team 3 — Хомяк с авт + abdalbek, Team 4 — Gonduras228 + Adjiare Gudju, Team 5 — wadsf + AFKE, Team 6 — Danya + RUS_ENZO.</p>`, link: "players.html" },
+    { id: "news-2", title: "Новые команды: QCOLD TEAM, BRAZZERS, BIG, DEKO TEAM", date: "2026-12-22", author: "admin", tags: ["составы", "команды"], excerpt: "Сформированы новые команды. Team 5 и Team 6 получат названия позже.", fullText: `<p>Новые команды: <b>QCOLD TEAM</b>, <b>BRAZZERS</b>, <b>BIG</b>, <b>DEKO TEAM</b>, а также Team 5 и Team 6 (названия позже).</p>`, link: "players.html" },
     { id: "news-3", title: "Итоги года: кто тащил сезон", date: "2026-12-18", author: "admin", tags: ["статистика", "итоги"], excerpt: "Собрали статистику сезона: лучший рейтинг, худший матч, серии побед.", fullText: `<p>Мы подвели <b>итоги года</b> и собрали всю статистику сезона в одном месте.</p><p>Смотри в разделе <b>«Итоги года»</b>.</p>`, link: "awards.html" }
 ];
