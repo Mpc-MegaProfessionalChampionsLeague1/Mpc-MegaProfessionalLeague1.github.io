@@ -21,14 +21,10 @@
         .hltv-player-card { display: flex; flex-direction: column; align-items: center; width: 110px; flex-shrink: 0; }
         .hltv-player-photo { width: 50px; height: 50px; background: #1a1a1a; border: 2px solid #777; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; z-index: 1; overflow: hidden; border-radius: 6px; position: relative; }
         .hltv-player-photo .photo-player { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
-        .hltv-player-nick {
-            background: #111; width: 100%; text-align: center; padding: 4px 6px;
-            font-family: var(--mono); font-size: 10px; font-weight: 700; color: #fff;
-            z-index: 2; display: flex; justify-content: center; align-items: center; gap: 4px;
-            border: 1px solid #333; border-radius: 4px; white-space: nowrap; overflow: hidden;
-        }
+        .hltv-player-nick { background: #111; width: 100%; text-align: center; padding: 4px 6px; font-family: var(--mono); font-size: 10px; font-weight: 700; color: #fff; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 4px; border: 1px solid #333; border-radius: 4px; white-space: nowrap; overflow: hidden; }
         .hltv-player-nick .nick-flag { flex-shrink: 0; display: inline-flex; align-items: center; }
         .hltv-player-nick .nick-text { overflow: hidden; text-overflow: ellipsis; }
+        .hltv-player-nick.reserve { color: var(--muted); }
 
         .hltv-team-info { display: flex; align-items: center; padding: 20px 30px; background: #171a21; gap: 20px; }
         .hltv-team-logo { width: 50px; height: 50px; background: #222; border: 2px solid #555; display: flex; align-items: center; justify-content: center; border-radius: 6px; overflow: hidden; padding: 4px; font-family: var(--mono); font-weight: 800; color: var(--accent); font-size: 16px; }
@@ -66,7 +62,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<script src="js/data.js?v=3"></script>
+<script src="js/data.js?v=4"></script>
 <script>
     const urlParams = new URLSearchParams(window.location.search);
     const teamId = urlParams.get('id');
@@ -78,9 +74,7 @@
         document.getElementById('content-' + tabId).classList.add('active');
     }
 
-    function calcTeamPoints(team) {
-        return (team && team.points) ? team.points : 1000;
-    }
+    function calcTeamPoints(team) { return (team && team.points) ? team.points : 1000; }
 
     function renderTeam(id) {
         const container = document.getElementById('teamContent');
@@ -94,19 +88,21 @@
         const flagSVG = `<svg viewBox="0 0 100 70" style="width:18px; height:12px; border-radius:2px; display:inline-block; vertical-align:middle; flex-shrink:0;"><rect width="100" height="23.3" fill="#fff"/><rect y="23.3" width="100" height="23.3" fill="#0039a6"/><rect y="46.6" width="100" height="23.4" fill="#d52b1e"/></svg>`;
         const flagSVGSmall = `<svg viewBox="0 0 100 70" style="width:14px; height:10px; border-radius:2px; display:inline-block; vertical-align:middle; flex-shrink:0;"><rect width="100" height="23.3" fill="#fff"/><rect y="23.3" width="100" height="23.3" fill="#0039a6"/><rect y="46.6" width="100" height="23.4" fill="#d52b1e"/></svg>`;
 
-        const roster = (team.players || []).map(name => playersData.find(p => p.name === name) || { name, matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0 });
+        const mainRoster = (team.players || []).map(name => playersData.find(p => p.name === name) || { name, matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0 });
+        const reserveRoster = (team.reserve || []).map(name => playersData.find(p => p.name === name) || { name, matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0 });
 
-        let playersStripHTML = roster.map(p => `
-            <div class="hltv-player-card" onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'" style="cursor:pointer;">
+        const allStrip = [...mainRoster, ...reserveRoster];
+        const playersStripHTML = allStrip.map((p, idx) => `
+            <div class="hltv-player-card" onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'" style="cursor:pointer; opacity:${idx < mainRoster.length ? 1 : 0.6};">
                 <div class="hltv-player-photo"><img src="${defaultImg}" class="photo-player"></div>
-                <div class="hltv-player-nick">
+                <div class="hltv-player-nick ${idx >= mainRoster.length ? 'reserve' : ''}">
                     <span class="nick-flag">${flagSVGSmall}</span>
                     <span class="nick-text">${p.name.split(' ')[0]}</span>
                 </div>
             </div>
         `).join('');
 
-        let teamHeaderHTML = `
+        const teamHeaderHTML = `
             <div class="hltv-team-info">
                 <div class="hltv-team-logo">${team.shortName || '?'}</div>
                 <div>
@@ -119,41 +115,51 @@
                 </div>
             </div>`;
 
-        let tabsHTML = `
+        const tabsHTML = `
             <div class="hltv-tabs">
                 <div class="hltv-tab active" id="tab-info" onclick="switchTeamTab('info')">Info</div>
                 <div class="hltv-tab" id="tab-roster" onclick="switchTeamTab('roster')">Roster</div>
                 <div class="hltv-tab" id="tab-matches" onclick="switchTeamTab('matches')">Matches</div>
             </div>`;
 
-        let contentHTML = `
+        const rosterCard = (p) => `
+            <div style="background:var(--surface-2); border:1px solid var(--border); padding:12px 16px; min-width:180px; cursor:pointer;" onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'">
+                <div style="font-family:var(--mono); font-size:14px; font-weight:800; color:#fff;">${p.name}</div>
+                <div style="font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:4px;">Rating ${p.rating ? p.rating.toFixed(2) : 'TBD'} · K/D ${p.kd ? p.kd.toFixed(2) : 'TBD'}</div>
+            </div>`;
+
+        const rosterRows = (list, label) => list.length ? `
+            <tr><td colspan="4" style="font-family:var(--mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;background:var(--surface-2);">${label}</td></tr>
+            ${list.map(p => `
+                <tr onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'">
+                    <td>${flagSVG} <span class="hltv-roster-name" style="margin-left:6px;">${p.name}</span></td>
+                    <td style="font-family:var(--mono);">${p.k} / ${p.d}</td>
+                    <td style="font-family:var(--mono);">${p.adr || '—'}</td>
+                    <td style="font-family:var(--mono); color:${p.diff > 0 ? 'var(--success)' : (p.diff < 0 ? 'var(--danger)' : 'var(--muted)')}; font-weight:700;">${p.diff > 0 ? '+' : ''}${p.diff || 0}</td>
+                </tr>`).join('')}` : '';
+
+        const contentHTML = `
             <div class="hltv-tab-content active" id="content-info">
                 <h3 style="font-family:var(--mono); font-size:16px; margin-bottom:12px; color:#fff;">О команде</h3>
                 <p style="color:#8b9bb0; font-size:14px; line-height:1.6; margin-bottom:24px;">${team.description || 'Описание команды.'}</p>
 
-                <h3 style="font-family:var(--mono); font-size:14px; margin-bottom:12px; color:var(--accent); text-transform:uppercase; letter-spacing:1px;">Состав</h3>
+                <h3 style="font-family:var(--mono); font-size:14px; margin-bottom:12px; color:var(--accent); text-transform:uppercase; letter-spacing:1px;">Основной состав</h3>
                 <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                    ${roster.map(p => `
-                        <div style="background:var(--surface-2); border:1px solid var(--border); padding:12px 16px; min-width:180px; cursor:pointer;" onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'">
-                            <div style="font-family:var(--mono); font-size:14px; font-weight:800; color:#fff;">${p.name}</div>
-                            <div style="font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:4px;">Rating ${p.rating ? p.rating.toFixed(2) : 'TBD'} · K/D ${p.kd ? p.kd.toFixed(2) : 'TBD'}</div>
-                        </div>
-                    `).join('')}
+                    ${mainRoster.map(rosterCard).join('')}
                 </div>
+                ${reserveRoster.length ? `
+                <h3 style="font-family:var(--mono); font-size:14px; margin:20px 0 12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px;">Запасные</h3>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    ${reserveRoster.map(rosterCard).join('')}
+                </div>` : ''}
             </div>
 
             <div class="hltv-tab-content" id="content-roster">
                 <table class="hltv-roster-table">
                     <thead><tr><th>Игрок</th><th>K / D</th><th>ADR</th><th>Разница</th></tr></thead>
                     <tbody>
-                        ${roster.map(p => `
-                            <tr onclick="location.href='player.html?name=${encodeURIComponent(p.name)}'">
-                                <td>${flagSVG} <span class="hltv-roster-name" style="margin-left:6px;">${p.name}</span></td>
-                                <td style="font-family:var(--mono);">${p.k} / ${p.d}</td>
-                                <td style="font-family:var(--mono);">${p.adr}</td>
-                                <td style="font-family:var(--mono); color:${p.diff > 0 ? 'var(--success)' : 'var(--danger)'}; font-weight:700;">${p.diff > 0 ? '+' : ''}${p.diff}</td>
-                            </tr>
-                        `).join('')}
+                        ${rosterRows(mainRoster, 'Основной состав')}
+                        ${rosterRows(reserveRoster, 'Запасные')}
                     </tbody>
                 </table>
             </div>
