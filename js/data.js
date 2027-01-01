@@ -5,7 +5,7 @@ const teamsData = [
     { id: "team3", name: "BIG", shortName: "BIG", players: ["Хомяк с авт", "abdalbek"], reserve: [], points: 1000, description: "Крепкий средний состав." },
     { id: "team4", name: "DEKO TEAM", shortName: "DK", players: ["Gonduras228", "Adjiare Gudju"], reserve: [], points: 1000, description: "Два стабильных игрока." },
     { id: "team5", name: "Team 5", shortName: "T5", players: ["kolpoikot", "AFKE"], reserve: ["wadsf"], points: 1000, description: "Тёмная лошадка турнира (запас — wadsf)." },
-    { id: "team6", name: "Team 6", shortName: "T6", players: ["One1daY", "RUS_ENZO"], reserve: [], points: 1000, description: "One1daY (TBD) — тёмная лошадка." }
+    { id: "team6", name: "Team 6", shortName: "T6", players: ["maksutka_42", "RUS_ENZO"], reserve: ["One1daY"], points: 1000, description: "maksutka_42 + RUS_ENZO (запас — One1daY)." }
 ];
 
 // ===== ДАННЫЕ ИГРОКОВ =====
@@ -24,7 +24,8 @@ const playersData = [
     { name: 'RUS_ENZO', matches: 1, k: 8, d: 16, a: 2, kd: 0.50, adr: 66, diff: -8, rating: -0.58, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561198650384820', teamId: 'team6' },
     { name: 'One1daY', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team6' },
     { name: 'kolpoikot', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team5' },
-    { name: 'FlixTry', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team2' }
+    { name: 'FlixTry', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team2' },
+    { name: 'maksutka_42', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team6' }
 ];
 
 // ===== ИСТОРИЯ МАТЧЕЙ ИГРОКОВ =====
