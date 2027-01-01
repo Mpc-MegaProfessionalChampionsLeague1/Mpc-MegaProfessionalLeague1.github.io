@@ -1,7 +1,7 @@
 // ===== КОМАНДЫ =====
 const teamsData = [
     { id: "team1", name: "QCOLD TEAM", shortName: "QC", players: ["bomba69", "baksyhanovvand..."], reserve: [], points: 1000, description: "Новый состав на MPL KICKOFF 2027. Опытный лидер + молодой напарник." },
-    { id: "team2", name: "BRAZZERS", shortName: "BR", players: ["uxaxaxaxa", "FlixTry"], reserve: ["balchuqov_valera"], points: 1000, description: "Стабильный второй номер + FlixTry (запас — balchuqov_valera)." },
+    { id: "team2", name: "BRAZZERS", shortName: "BR", players: ["uxaxaxaxa", "FlixTry"], reserve: ["balchuqov_valera"], points: 1000, description: "BRAZZERS — приехали ебать валерку." },
     { id: "team3", name: "BIG", shortName: "BIG", players: ["Хомяк с авт", "abdalbek"], reserve: [], points: 1000, description: "Крепкий средний состав." },
     { id: "team4", name: "DEKO TEAM", shortName: "DK", players: ["Gonduras228", "Adjiare Gudju"], reserve: [], points: 1000, description: "Два стабильных игрока." },
     { id: "team5", name: "Team 5", shortName: "T5", players: ["kolpoikot", "AFKE"], reserve: ["wadsf"], points: 1000, description: "Тёмная лошадка турнира (запас — wadsf)." },
