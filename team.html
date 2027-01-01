@@ -25,8 +25,7 @@
             background: #111; width: 100%; text-align: center; padding: 4px 6px;
             font-family: var(--mono); font-size: 10px; font-weight: 700; color: #fff;
             z-index: 2; display: flex; justify-content: center; align-items: center; gap: 4px;
-            border: 1px solid #333; border-radius: 4px;
-            white-space: nowrap; overflow: hidden;
+            border: 1px solid #333; border-radius: 4px; white-space: nowrap; overflow: hidden;
         }
         .hltv-player-nick .nick-flag { flex-shrink: 0; display: inline-flex; align-items: center; }
         .hltv-player-nick .nick-text { overflow: hidden; text-overflow: ellipsis; }
@@ -67,7 +66,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<script src="js/data.js"></script>
+<script src="js/data.js?v=3"></script>
 <script>
     const urlParams = new URLSearchParams(window.location.search);
     const teamId = urlParams.get('id');
@@ -80,7 +79,7 @@
     }
 
     function calcTeamPoints(team) {
-        return team.points || 1000;
+        return (team && team.points) ? team.points : 1000;
     }
 
     function renderTeam(id) {
