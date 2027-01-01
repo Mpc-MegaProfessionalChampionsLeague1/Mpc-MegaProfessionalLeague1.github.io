@@ -9,7 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=27">
     <style>
-        /* ===== ШАПКА МАТЧА ===== */
         .hltv-match-header { background: #1f232b; border: 1px solid var(--border); display: flex; align-items: stretch; position: relative; margin-bottom: 20px; }
         .hltv-team-side { flex: 1; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 24px; }
         .hltv-team-side.win { background: rgba(125, 223, 160, 0.05); }
@@ -22,7 +21,6 @@
         .hltv-match-date { font-size: 11px; color: #8b9bb0; margin-top: 4px; }
         .hltv-match-status { font-size: 12px; font-weight: 700; color: var(--dim); margin-top: 8px; text-transform: uppercase; letter-spacing: 1px; }
 
-        /* ===== КАРТЫ ===== */
         .hltv-maps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
         .hltv-maps-list { background: var(--surface); border: 1px solid var(--border); padding: 16px; }
         .hltv-info-box { background: var(--surface); border: 1px solid var(--border); padding: 16px; }
@@ -31,13 +29,11 @@
         .hltv-map-name { font-weight: 600; color: var(--text); }
         .hltv-map-score { font-family: var(--mono); font-weight: 700; color: var(--success); }
 
-        /* ===== ВКЛАДКИ КАРТ ===== */
         .map-tabs { display: flex; gap: 4px; margin-bottom: 12px; flex-wrap: wrap; }
         .map-tab { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 8px 20px; font-family: var(--mono); font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; text-transform: uppercase; }
         .map-tab:hover { color: var(--text); border-color: var(--accent); }
         .map-tab.active { background: var(--accent); color: #000; border-color: var(--accent); }
 
-        /* ===== ТАБЛИЦА СТАТИСТИКИ ===== */
         .hltv-table-wrapper { margin-bottom: 30px; border: 1px solid var(--border); }
         .hltv-table-header { display: flex; align-items: center; gap: 10px; background: #1a1e26; padding: 12px 16px; border-bottom: 1px solid var(--border); }
         .hltv-table-header img { width: 28px; height: 28px; }
@@ -52,7 +48,6 @@
         .stat-good { color: var(--success); font-weight: 700; }
         .stat-bad { color: var(--danger); font-weight: 700; }
 
-        /* ===== LINEUPS (СОСТАВЫ) ===== */
         .hltv-lineups-title { font-size: 18px; font-weight: 700; color: #fff; margin: 30px 0 16px 0; display: flex; align-items: center; gap: 10px; }
         .hltv-lineup-team { margin-bottom: 30px; }
         .hltv-lineup-header { display: flex; justify-content: space-between; align-items: center; background: #1a1e26; padding: 10px 16px; border: 1px solid var(--border); border-bottom: none; }
@@ -67,20 +62,16 @@
 
         .hltv-lineup-cards { display: flex; gap: 2px; background: var(--border); border: 1px solid var(--border); }
         .hltv-player-card { flex: 1; background: #2a2e37; position: relative; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
-
         .hltv-card-photo { width: 100%; height: 140px; background: #222; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; position: relative; }
         .hltv-card-photo img { width: 100%; height: 100%; object-fit: cover; }
-
         .hltv-card-icons { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; z-index: 2; }
         .hltv-icon { width: 18px; height: 18px; background: rgba(0,0,0,0.5); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 10px; }
         .hltv-icon.green { background: #1e8b4c; color: #fff; }
         .hltv-icon.blue { background: #2980b9; color: #fff; }
-
         .hltv-card-footer { width: 100%; display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #111; border-top: 1px solid #333; z-index: 2; }
         .hltv-card-footer .flag-svg { width: 18px; height: 12px; border-radius: 1px; }
         .hltv-card-footer .player-nick { font-size: 12px; font-weight: 700; color: #fff; font-family: var(--mono); }
 
-        /* ===== MVP ===== */
         .hltv-mvp { background: var(--surface); border: 1px solid var(--accent); padding: 20px; display: flex; align-items: center; gap: 20px; margin-top: 20px; position: relative; overflow: hidden; }
         .hltv-mvp::before { content: 'MVP'; position: absolute; right: -10px; top: -20px; font-size: 120px; font-weight: 900; font-family: var(--mono); color: rgba(200, 255, 0, 0.05); z-index: 0; }
         .hltv-mvp-avatar { width: 80px; height: 80px; border-radius: 8px; border: 2px solid #777; position: relative; overflow: hidden; z-index: 1; }
@@ -89,10 +80,7 @@
         .hltv-mvp-name { font-size: 24px; font-weight: 800; color: #fff; }
         .hltv-mvp-stats { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-top: 4px; }
 
-        /* ===== TBD СТИЛИ ===== */
         .tbd-text { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--muted); }
-        .team-title-header { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
-        .team-title-header .triangle { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 14px solid var(--muted); }
 
         #settingsPanel { display: none; position: absolute; top: 60px; right: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8); width: 250px; flex-direction: column; gap: 12px; }
     </style>
@@ -146,7 +134,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<script src="js/data.js?v=2"></script>
+<script src="js/data.js?v=3"></script>
 <script>
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
     let lang = 'ru';
@@ -208,21 +196,14 @@
 
         const name1 = t1Param || (team1 ? team1.name : 'TBD');
         const name2 = t2Param || (team2 ? team2.name : 'TBD');
-        const logo1 = fallbackSVG;
-        const logo2 = fallbackSVG;
 
-        const generateStatsTable = (teamName, roster, logo) => {
+        const generateStatsTable = (teamName, roster) => {
             const rows = roster.length ? roster.map(name => {
                 const p = findPlayer(name) || { name, k: 0, d: 0, diff: 0, adr: 0, a: 0, rating: null };
                 const kd = p.kd !== undefined ? p.kd : (p.k / (p.d || 1));
                 return `
                     <tr onclick="location.href='player.html?name=${encodeURIComponent(name)}'">
-                        <td>
-                            <div class="hltv-stats-player">
-                                <img src="${defaultImg}">
-                                <span>${name}</span>
-                            </div>
-                        </td>
+                        <td><div class="hltv-stats-player"><img src="${defaultImg}"><span>${name}</span></div></td>
                         <td>${p.k}-${p.d}</td>
                         <td class="${p.diff > 0 ? 'stat-good' : 'stat-bad'}">${p.diff > 0 ? '+' : ''}${p.diff}</td>
                         <td>${p.adr || '—'}</td>
@@ -234,23 +215,21 @@
             return `
                 <div class="hltv-table-wrapper">
                     <div class="hltv-table-header">
-                        <img src="${logo}" onerror="this.src='${fallbackSVG}';">
+                        <img src="${fallbackSVG}" onerror="this.src='${fallbackSVG}';">
                         <span>${teamName}</span>
                     </div>
                     <table class="hltv-stats-table">
-                        <thead>
-                            <tr><th>Игрок</th><th>K-D</th><th>Разница</th><th>ADR</th><th>Ассисты</th><th>Rating</th></tr>
-                        </thead>
+                        <thead><tr><th>Игрок</th><th>K-D</th><th>Разница</th><th>ADR</th><th>Ассисты</th><th>Rating</th></tr></thead>
                         <tbody>${rows}</tbody>
                     </table>
                 </div>`;
         };
 
-        const lineupCard = (teamName, roster, logo) => `
+        const lineupCard = (teamName, roster) => `
             <div class="hltv-lineup-team">
                 <div class="hltv-lineup-header">
                     <div class="team-info">
-                        <img src="${logo}" onerror="this.src='${fallbackSVG}';">
+                        <img src="${fallbackSVG}" onerror="this.src='${fallbackSVG}';">
                         <span>${teamName}</span>
                     </div>
                 </div>
@@ -259,21 +238,15 @@
                         <div class="hltv-player-card" onclick="location.href='player.html?name=${encodeURIComponent(name)}'" style="cursor:pointer;">
                             <div class="hltv-card-photo">
                                 <img src="${defaultImg}">
-                                <div class="hltv-card-icons">
-                                    ${i === 0 ? '<div class="hltv-icon green">★</div>' : ''}
-                                </div>
+                                <div class="hltv-card-icons">${i === 0 ? '<div class="hltv-icon green">★</div>' : ''}</div>
                             </div>
-                            <div class="hltv-card-footer">
-                                ${flagSVG}
-                                <span class="player-nick">${name}</span>
-                            </div>
+                            <div class="hltv-card-footer">${flagSVG}<span class="player-nick">${name}</span></div>
                         </div>`).join('') : `
                         <div class="hltv-player-card"><div class="hltv-card-photo"><img src="${defaultImg}"></div><div class="hltv-card-footer"><span class="player-nick">TBD</span></div></div>
                         <div class="hltv-player-card"><div class="hltv-card-photo"><img src="${defaultImg}"></div><div class="hltv-card-footer"><span class="player-nick">TBD</span></div></div>`}
                 </div>
             </div>`;
 
-        // Карты: BO1 — 1, BO3 — 3, BO5 — 5
         const mapCount = format === 'BO5' ? 5 : (format === 'BO3' ? 3 : 1);
         let mapsRows = '';
         for (let i = 1; i <= mapCount; i++) {
@@ -285,7 +258,7 @@
 
             <div class="hltv-match-header">
                 <div class="hltv-team-side" onclick="location.href='team.html?id=${team1 ? team1.id : ''}'" style="cursor:pointer;">
-                    <img src="${logo1}" class="hltv-logo" onerror="this.src='${fallbackSVG}';">
+                    <img src="${fallbackSVG}" class="hltv-logo" onerror="this.src='${fallbackSVG}';">
                     <div><div class="hltv-team-name">${name1}</div></div>
                 </div>
                 <div class="hltv-match-center">
@@ -295,7 +268,7 @@
                 </div>
                 <div class="hltv-team-side" onclick="location.href='team.html?id=${team2 ? team2.id : ''}'" style="cursor:pointer;">
                     <div><div class="hltv-team-name">${name2}</div></div>
-                    <img src="${logo2}" class="hltv-logo" onerror="this.src='${fallbackSVG}';">
+                    <img src="${fallbackSVG}" class="hltv-logo" onerror="this.src='${fallbackSVG}';">
                 </div>
             </div>
 
@@ -319,12 +292,12 @@
                 <button class="map-tab active" style="background:var(--surface-2); color:var(--muted); cursor:default;">TBD</button>
             </div>
 
-            ${generateStatsTable(name1, roster1, logo1)}
-            ${generateStatsTable(name2, roster2, logo2)}
+            ${generateStatsTable(name1, roster1)}
+            ${generateStatsTable(name2, roster2)}
 
             <div class="hltv-lineups-title">Составы команд</div>
-            ${lineupCard(name1, roster1, logo1)}
-            ${lineupCard(name2, roster2, logo2)}
+            ${lineupCard(name1, roster1)}
+            ${lineupCard(name2, roster2)}
         `;
     }
 
@@ -467,9 +440,7 @@
                         <span>${teamName}</span>
                     </div>
                     <table class="hltv-stats-table">
-                        <thead>
-                            <tr><th>Игрок</th><th>K-D</th><th>Разница</th><th>ADR</th><th>Ассисты</th><th>Rating</th></tr>
-                        </thead>
+                        <thead><tr><th>Игрок</th><th>K-D</th><th>Разница</th><th>ADR</th><th>Ассисты</th><th>Rating</th></tr></thead>
                         <tbody>
                             ${sorted.map(p => {
                                 const rating = p.rating || (p.k / (p.d || 1));
@@ -520,8 +491,7 @@
                                     ${flagSVG}
                                     <span class="player-nick">${p.name}</span>
                                 </div>
-                            </div>
-                        `).join('')}
+                            </div>`).join('')}
                     </div>
                 </div>`;
 
