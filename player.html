@@ -123,7 +123,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<script src="js/data.js?v=3"></script>
+<script src="js/data.js?v=4"></script>
 <script>
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
     window.addEventListener('DOMContentLoaded', () => {
@@ -142,7 +142,7 @@
     const shieldSVG = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666'><path d='M12 2L2 22h20L12 2z'/></svg>`;
     const flagSVG = `<svg viewBox="0 0 100 70" style="width:24px; height:16px; border-radius:2px; display:inline-block; vertical-align:middle; margin-right:8px;"><rect width="100" height="23.3" fill="#fff"/><rect y="23.3" width="100" height="23.3" fill="#0039a6"/><rect y="46.6" width="100" height="23.4" fill="#d52b1e"/></svg>`;
 
-    const playerAges = { 'bomba69': 14, 'Хомяк с авт': 14, 'uxaxaxaxa': 14, 'AFKE': 14, 'abdalbek': 14, 'Gonduras228': 14, 'baksyhanovvand...': 14, 'Adjiare Gudju': 15, 'balchuqov_valera': 13, 'RUS_ENZO': 14, 'andrejlybisin3': 14 };
+    const playerAges = { 'bomba69': 14, 'Хомяк с авт': 14, 'uxaxaxaxa': 14, 'AFKE': 14, 'abdalbek': 14, 'Gonduras228': 14, 'baksyhanovvand...': 14, 'Adjiare Gudju': 15, 'balchuqov_valera': 13, 'RUS_ENZO': 14, 'andrejlybisin3': 14, 'One1daY': 14, 'kolpoikot': 14, 'FlixTry': 14 };
 
     const tf2RosterOld = ['bomba69', 'Хомяк с авт', 'uxaxaxaxa', 'AFKE'];
     const magicRosterOld = ['abdalbek', 'Gonduras228', 'Adjiare Gudju', 'baksyhanovvand...'];
@@ -297,6 +297,11 @@
                 </tbody>
             </table>`;
 
+        const ratingValue = player.rating ? player.rating.toFixed(2) : 'TBD';
+        const kdValue = player.kd ? player.kd.toFixed(2) : 'TBD';
+        const adrValue = player.adr ? player.adr : '—';
+        const killsValue = player.k ? player.k : '—';
+
         container.innerHTML = `
             <a href="players.html" class="back-btn">← Назад к списку игроков</a>
 
@@ -344,19 +349,19 @@
                     <div class="hltv-stat-box">
                         <div class="hltv-stat-title">Статистика игрока (Rating 3.0)</div>
                         <div class="hltv-stat-row">
-                            <div class="hltv-stat-label"><span>Rating 3.0</span><span>${player.rating.toFixed(2)}</span></div>
+                            <div class="hltv-stat-label"><span>Rating 3.0</span><span>${ratingValue}</span></div>
                             <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (player.rating / 2) * 100)}%; background:${player.rating > 1.2 ? 'var(--success)' : '#66c0f4'};"></div></div>
                         </div>
                         <div class="hltv-stat-row">
-                            <div class="hltv-stat-label"><span>Firepower (K/D)</span><span>${player.kd.toFixed(2)}</span></div>
+                            <div class="hltv-stat-label"><span>Firepower (K/D)</span><span>${kdValue}</span></div>
                             <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (player.kd / 2) * 100)}%;"></div></div>
                         </div>
                         <div class="hltv-stat-row">
-                            <div class="hltv-stat-label"><span>ADR</span><span>${player.adr}</span></div>
+                            <div class="hltv-stat-label"><span>ADR</span><span>${adrValue}</span></div>
                             <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (player.adr / 150) * 100)}%;"></div></div>
                         </div>
                         <div class="hltv-stat-row">
-                            <div class="hltv-stat-label"><span>Entrying (Убийства)</span><span>${player.k}</span></div>
+                            <div class="hltv-stat-label"><span>Entrying (Убийства)</span><span>${killsValue}</span></div>
                             <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (player.k / 150) * 100)}%;"></div></div>
                         </div>
                     </div>
