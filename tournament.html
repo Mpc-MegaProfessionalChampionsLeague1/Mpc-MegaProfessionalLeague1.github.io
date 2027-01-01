@@ -117,7 +117,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TOURNAMENT</b></div>
 </div>
 
-<script src="js/data.js?v=2"></script>
+<script src="js/data.js?v=3"></script>
 <script src="js/tournaments.js"></script>
 <script>
     function toggleTheme() {
@@ -210,7 +210,6 @@
         `).join('');
     }
 
-    // ===== СЕТКА С КОМАНДАМИ =====
     const matchLineups = JSON.parse(localStorage.getItem('mpl_lineups')) || {};
     let activePopover = null;
 
@@ -218,30 +217,26 @@
         const container = document.getElementById('bracket-container');
         container.innerHTML = '';
 
-        // ЧФ (2 матча)
         const col1 = document.createElement('div');
         col1.className = 'bracket-col';
         col1.innerHTML = '<div class="bracket-title">ЧЕТВЕРТЬФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:360px;">' +
-            createMatchHTML('qf1', '2 Января • 14:00', 'Team 4', 'Team 6') +
-            createMatchHTML('qf2', '2 Января • 15:30', 'Team 2', 'Team 5') +
+            createMatchHTML('qf1', '2 Января • 14:00', 'DEKO TEAM', 'Team 6') +
+            createMatchHTML('qf2', '2 Января • 15:30', 'BRAZZERS', 'Team 5') +
             '</div>';
 
-        // ПФ (2 матча)
         const col2 = document.createElement('div');
         col2.className = 'bracket-col';
         col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:360px;">' +
-            createMatchHTML('sf1', '2 Января • 18:30', 'Team 1 ', 'Победитель ЧФ1') +
-            createMatchHTML('sf2', '2 Января • 20:00', 'Team 3 ', 'Победитель ЧФ2') +
+            createMatchHTML('sf1', '2 Января • 18:30', 'QCOLD TEAM', 'Победитель ЧФ1') +
+            createMatchHTML('sf2', '2 Января • 20:00', 'BIG', 'Победитель ЧФ2') +
             '</div>';
 
-        // Финал
         const col3 = document.createElement('div');
         col3.className = 'bracket-col';
         col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div><div class="bracket-matches" style="justify-content:center; height:360px;">' +
             createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2') +
             '</div>';
 
-        // Чемпион
         const col4 = document.createElement('div');
         col4.className = 'bracket-col';
         col4.innerHTML = '<div class="bracket-title">ЧЕМПИОН</div><div class="bracket-matches" style="justify-content:center; height:360px;">' +
@@ -321,7 +316,6 @@
         if (final && champ) drawArrow(final.right, final.cy, champ.left, champ.cy);
     }
 
-    // ===== ПОПОВЕР =====
     function openPopover(event, matchId, team1, team2) {
         event.stopPropagation();
         if (activePopover) { activePopover.remove(); activePopover = null; }
