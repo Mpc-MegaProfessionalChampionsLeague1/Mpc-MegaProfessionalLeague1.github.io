@@ -1,11 +1,11 @@
 // ===== КОМАНДЫ =====
 const teamsData = [
-    { id: "team1", name: "QCOLD TEAM", shortName: "QC", players: ["bomba69", "baksyhanovvand..."], points: 1000, description: "Новый состав на MPL KICKOFF 2027. Опытный лидер + молодой напарник." },
-    { id: "team2", name: "BRAZZERS", shortName: "BR", players: ["uxaxaxaxa", "balchuqov_valera"], points: 1000, description: "Стабильный второй номер + игрок с потенциалом." },
-    { id: "team3", name: "BIG", shortName: "BIG", players: ["Хомяк с авт", "abdalbek"], points: 1000, description: "Крепкий средний состав." },
-    { id: "team4", name: "DEKO TEAM", shortName: "DK", players: ["Gonduras228", "Adjiare Gudju"], points: 1000, description: "Два стабильных игрока." },
-    { id: "team5", name: "Team 5", shortName: "T5", players: ["wadsf", "AFKE"], points: 1000, description: "Тёмная лошадка турнира." },
-    { id: "team6", name: "Team 6", shortName: "T6", players: ["Danya", "RUS_ENZO"], points: 1000, description: "Danya — тёмная лошадка (статы TBD)." }
+    { id: "team1", name: "QCOLD TEAM", shortName: "QC", players: ["bomba69", "baksyhanovvand..."], reserve: [], points: 1000, description: "Новый состав на MPL KICKOFF 2027. Опытный лидер + молодой напарник." },
+    { id: "team2", name: "BRAZZERS", shortName: "BR", players: ["uxaxaxaxa", "FlixTry"], reserve: ["balchuqov_valera"], points: 1000, description: "Стабильный второй номер + FlixTry (запас — balchuqov_valera)." },
+    { id: "team3", name: "BIG", shortName: "BIG", players: ["Хомяк с авт", "abdalbek"], reserve: [], points: 1000, description: "Крепкий средний состав." },
+    { id: "team4", name: "DEKO TEAM", shortName: "DK", players: ["Gonduras228", "Adjiare Gudju"], reserve: [], points: 1000, description: "Два стабильных игрока." },
+    { id: "team5", name: "Team 5", shortName: "T5", players: ["kolpoikot", "AFKE"], reserve: ["wadsf"], points: 1000, description: "Тёмная лошадка турнира (запас — wadsf)." },
+    { id: "team6", name: "Team 6", shortName: "T6", players: ["One1daY", "RUS_ENZO"], reserve: [], points: 1000, description: "One1daY (TBD) — тёмная лошадка." }
 ];
 
 // ===== ДАННЫЕ ИГРОКОВ =====
@@ -21,10 +21,13 @@ const playersData = [
     { name: 'balchuqov_valera', matches: 2, k: 15, d: 31, a: 5, kd: 0.48, adr: 49, diff: -16, rating: 0.62, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199813046829/', teamId: 'team2' },
     { name: 'baksyhanovvand...', matches: 4, k: 25, d: 75, a: 8, kd: 0.33, adr: 41, diff: -50, rating: 0.35, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199859714337/', teamId: 'team1' },
     { name: 'andrejlybisin3', matches: 1, k: 7, d: 12, a: 1, kd: 0.58, adr: 38, diff: -5, rating: -0.61, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199859593609/', teamId: '' },
-    { name: 'RUS_ENZO', matches: 1, k: 8, d: 16, a: 2, kd: 0.50, adr: 66, diff: -8, rating: -0.58, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561198650384820', teamId: 'team6' }
+    { name: 'RUS_ENZO', matches: 1, k: 8, d: 16, a: 2, kd: 0.50, adr: 66, diff: -8, rating: -0.58, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561198650384820', teamId: 'team6' },
+    { name: 'One1daY', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team6' },
+    { name: 'kolpoikot', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team5' },
+    { name: 'FlixTry', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team2' }
 ];
 
-// ===== ИСТОРИЯ МАТЧЕЙ ИГРОКОВ (как было) =====
+// ===== ИСТОРИЯ МАТЧЕЙ ИГРОКОВ =====
 const playerMatchHistory = {
     'bomba69': [ { match: '#0 BO3', k: 37, d: 15, diff: 22, map: 'Ancient + Anubis' }, { match: '#1', k: 10, d: 13, diff: -3, map: 'Mirage' }, { match: '#2', k: 24, d: 4, diff: 20, map: 'Mirage' }, { match: '#3', k: 12, d: 7, diff: 5, map: 'Mirage' }, { match: '#4', k: 16, d: 12, diff: 4, map: 'Mirage' }, { match: '#5', k: 26, d: 11, diff: 15, map: 'Mirage' } ],
     'Хомяк с авт': [ { match: '#0 BO3', k: 35, d: 19, diff: 16, map: 'Ancient + Anubis' }, { match: '#1', k: 14, d: 9, diff: 5, map: 'Mirage' }, { match: '#2', k: 14, d: 15, diff: -1, map: 'Mirage' }, { match: '#5', k: 6, d: 17, diff: -11, map: 'Mirage' } ],
@@ -56,6 +59,7 @@ const matchData = {
     match5: { title: 'Матч #5', date: '01.09.2026', map: 'Mirage', score: '13:5', winner: 'Team 1', loser: 'Team 2', detail: 'Карта: Mirage', teams: { win: { name: 'Team 1 — WIN', players: [ { name: 'bomba69', k: 26, d: 11, a: 5, adr: 153, diff: 75, highlight: true }, { name: 'uxaxaxaxa', k: 23, d: 7, a: 2, adr: 127, diff: 66 }, { name: 'Gonduras228', k: 18, d: 13, a: 6, adr: 103, diff: 24 }, { name: 'AFKE', k: 11, d: 9, a: 3, adr: 67, diff: 7 } ] }, loss: { name: 'Team 2 — LOSS', players: [ { name: 'abdalbek', k: 11, d: 16, a: 2, adr: 58, diff: -33 }, { name: 'andrejlybisin3', k: 7, d: 12, a: 1, adr: 38, diff: -38 }, { name: 'RUS_ENZO', k: 8, d: 16, a: 2, adr: 66, diff: -28 }, { name: 'wadsf', k: 7, d: 17, a: 3, adr: 55, diff: -40 }, { name: 'Хомяк с авт', k: 6, d: 17, a: 6, adr: 56, diff: -35, worst: true } ] } } }
 };
 
+// ===== ДОСТИЖЕНИЯ =====
 function getAchievements(player) {
     const ach = [];
     if (player.kd > 1.5) ach.push({ icon: '🥇', name: 'Элитный K/D' });
@@ -68,6 +72,7 @@ function getAchievements(player) {
     return ach;
 }
 
+// ===== АВАТАРКИ =====
 function loadAvatars() {
     const saved = localStorage.getItem('mpl_avatars');
     if (saved) { try { const avatars = JSON.parse(saved); playersData.forEach(p => { if (avatars[p.name]) p.avatar = avatars[p.name]; }); } catch(e) {} }
@@ -84,6 +89,5 @@ function saveAvatar(playerName, dataUrl) {
 // ===== НОВОСТИ =====
 const newsData = [
     { id: "news-1", title: "MPL KICKOFF 2027 — даты объявлены", date: "2026-12-20", author: "admin", tags: ["турнир", "анонс"], excerpt: "Первый турнир 2027 года пройдёт 2–3 января. Формат — 6 команд по 2 игрока.", fullText: `<p>Первый турнир 2027 года <b>MPL KICKOFF 2027</b> официально назначен на <b>2–3 января</b>.</p><p>Формат: 6 команд по 2 игрока, сетка Single Elimination с bye. Все матчи — онлайн.</p><p>Окончательное составление пар — <b>1 января 2027</b>.</p>`, link: "tournament.html?id=mpl-kickoff-2027" },
-    { id: "news-2", title: "Новые команды: QCOLD TEAM, BRAZZERS, BIG, DEKO TEAM", date: "2026-12-22", author: "admin", tags: ["составы", "команды"], excerpt: "Сформированы новые команды. Team 5 и Team 6 получат названия позже.", fullText: `<p>Новые команды: <b>QCOLD TEAM</b>, <b>BRAZZERS</b>, <b>BIG</b>, <b>DEKO TEAM</b>, а также Team 5 и Team 6 (названия позже).</p>`, link: "players.html" },
-    { id: "news-3", title: "Итоги года: кто тащил сезон", date: "2026-12-18", author: "admin", tags: ["статистика", "итоги"], excerpt: "Собрали статистику сезона: лучший рейтинг, худший матч, серии побед.", fullText: `<p>Мы подвели <b>итоги года</b> и собрали всю статистику сезона в одном месте.</p><p>Смотри в разделе <b>«Итоги года»</b>.</p>`, link: "awards.html" }
+    { id: "news-2", title: "Новые команды: QCOLD TEAM, BRAZZERS, BIG, DEKO TEAM", date: "2026-12-22", author: "admin", tags: ["составы", "команды"], excerpt: "Обновлены составы: FlixTry в BRAZZERS, kolpoikot в Team 5, One1daY в Team 6. balchuqov_valera и wadsf — запасные.", fullText: `<p>Обновлены составы команд перед MPL KICKOFF 2027:</p><ul><li><b>QCOLD TEAM:</b> bomba69 + baksyhanovvand...</li><li><b>BRAZZERS:</b> uxaxaxaxa + FlixTry (запас — balchuqov_valera)</li><li><b>BIG:</b> Хомяк с авт + abdalbek</li><li><b>DEKO TEAM:</b> Gonduras228 + Adjiare Gudju</li><li><b>Team 5:</b> kolpoikot + AFKE (запас — wadsf)</li><li><b>Team 6:</b> One1daY (TBD) + RUS_ENZO</li></ul>`, link: "players.html" }
 ];
