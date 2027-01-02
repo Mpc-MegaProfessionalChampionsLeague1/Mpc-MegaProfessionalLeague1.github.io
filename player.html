@@ -91,6 +91,23 @@
         .teams-breakdown .tb-stats-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 4px 12px; font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: 0.15s; }
         .teams-breakdown .tb-stats-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
 
+        /* Фильтр по годам в профиле */
+        .year-filter { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+        .year-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 6px 14px;
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .year-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .year-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
         @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
@@ -123,7 +140,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<script src="js/data.js?v=6"></script>
+<script src="js/data.js?v=7"></script>
 <script>
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
     window.addEventListener('DOMContentLoaded', () => {
@@ -142,10 +159,13 @@
     const shieldSVG = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666'><path d='M12 2L2 22h20L12 2z'/></svg>`;
     const flagSVG = `<svg viewBox="0 0 100 70" style="width:24px; height:16px; border-radius:2px; display:inline-block; vertical-align:middle; margin-right:8px;"><rect width="100" height="23.3" fill="#fff"/><rect y="23.3" width="100" height="23.3" fill="#0039a6"/><rect y="46.6" width="100" height="23.4" fill="#d52b1e"/></svg>`;
 
-    const playerAges = { 'bomba69': 14, 'Хомяк с авт': 14, 'uxaxaxaxa': 14, 'AFKE': 14, 'abdalbek': 14, 'Gonduras228': 14, 'baksyhanovvand...': 14, 'Adjiare Gudju': 15, 'balchuqov_valera': 13, 'RUS_ENZO': 14, 'andrejlybisin3': 14, 'One1daY': 14, 'kolpoikot': 14, 'FlixTry': 14 };
+    const playerAges = { 'bomba69': 14, 'Хомяк с авт': 14, 'uxaxaxaxa': 14, 'AFKE': 14, 'abdalbek': 14, 'Gonduras228': 14, 'baksyhanovvand...': 14, 'Adjiare Gudju': 15, 'balchuqov_valera': 13, 'RUS_ENZO': 14, 'andrejlybisin3': 14, 'One1daY': 14, 'kolpoikot': 14, 'FlixTry': 14, 'maksutka_42': 14, 'BRon4ick_(BR4)': 14 };
 
     const tf2RosterOld = ['bomba69', 'Хомяк с авт', 'uxaxaxaxa', 'AFKE'];
     const magicRosterOld = ['abdalbek', 'Gonduras228', 'Adjiare Gudju', 'baksyhanovvand...'];
+
+    let currentPlayerYear = 'all';
+    let currentPlayerName = null;
 
     function getTeamLogo(teamName) {
         if (!teamName) return shieldSVG;
@@ -162,7 +182,68 @@
         return null;
     }
 
+    function getPlayerStatsForYear(player, year) {
+        if (year === 'all') {
+            return {
+                matches: player.matches,
+                k: player.k,
+                d: player.d,
+                a: player.a,
+                kd: player.kd,
+                adr: player.adr,
+                diff: player.diff,
+                rating: player.rating
+            };
+        }
+
+        const matchKeys = Object.keys(matchData).filter(key => {
+            const m = matchData[key];
+            if (!m || !m.date) return false;
+            const parts = m.date.split('.');
+            return parts.length === 3 && parts[2] === year;
+        });
+
+        let k = 0, d = 0, a = 0, matches = 0, adrSum = 0, diff = 0, ratingSum = 0;
+
+        matchKeys.forEach(key => {
+            const m = matchData[key];
+            const teams = m.teams || (m.total && m.total.teams);
+            if (!teams) return;
+            ['win', 'loss'].forEach(side => {
+                const team = teams[side];
+                if (!team || !team.players) return;
+                const p = team.players.find(x => x.name === player.name);
+                if (p) {
+                    k += p.k || 0;
+                    d += p.d || 0;
+                    a += p.a || 0;
+                    adrSum += p.adr || 0;
+                    diff += p.diff || 0;
+                    ratingSum += (p.rating || 0);
+                    matches++;
+                }
+            });
+        });
+
+        return {
+            matches,
+            k,
+            d,
+            a,
+            kd: d ? k / d : 0,
+            adr: matches ? Math.round(adrSum / matches) : 0,
+            diff,
+            rating: matches ? parseFloat((ratingSum / matches).toFixed(2)) : 0
+        };
+    }
+
+    function setPlayerYear(year) {
+        currentPlayerYear = year;
+        renderPlayerPage(currentPlayerName);
+    }
+
     function renderPlayerPage(name) {
+        currentPlayerName = name;
         const container = document.getElementById('playerContent');
         if (!name) {
             container.innerHTML = `<div style="text-align:center;padding:40px 0;"><div style="font-size:20px;font-weight:700;color:var(--text);">Игрок не выбран</div><div style="color:var(--muted);margin-top:8px;"><a href="players.html" style="color:var(--accent);">Вернуться к списку</a></div></div>`;
@@ -297,10 +378,11 @@
                 </tbody>
             </table>`;
 
-        const ratingValue = player.rating ? player.rating.toFixed(2) : 'TBD';
-        const kdValue = player.kd ? player.kd.toFixed(2) : 'TBD';
-        const adrValue = player.adr ? player.adr : '—';
-        const killsValue = player.k ? player.k : '—';
+        const stats = getPlayerStatsForYear(player, currentPlayerYear);
+        const ratingValue = stats.rating ? stats.rating.toFixed(2) : 'TBD';
+        const kdValue = stats.kd ? stats.kd.toFixed(2) : 'TBD';
+        const adrValue = stats.adr || '—';
+        const killsValue = stats.k || '—';
 
         container.innerHTML = `
             <a href="players.html" class="back-btn">← Назад к списку игроков</a>
@@ -345,24 +427,30 @@
             </div>
 
             <div class="tab-content active" id="content-info">
+                <div class="year-filter">
+                    <button class="year-btn ${currentPlayerYear === 'all' ? 'active' : ''}" onclick="setPlayerYear('all')">Всё время</button>
+                    <button class="year-btn ${currentPlayerYear === '2026' ? 'active' : ''}" onclick="setPlayerYear('2026')">2026</button>
+                    <button class="year-btn ${currentPlayerYear === '2027' ? 'active' : ''}" onclick="setPlayerYear('2027')">2027</button>
+                </div>
+
                 <div class="hltv-stats-grid">
                     <div class="hltv-stat-box">
                         <div class="hltv-stat-title">Статистика игрока (Rating 3.0)</div>
                         <div class="hltv-stat-row">
                             <div class="hltv-stat-label"><span>Rating 3.0</span><span>${ratingValue}</span></div>
-                            <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (player.rating / 2) * 100)}%; background:${player.rating > 1.2 ? 'var(--success)' : '#66c0f4'};"></div></div>
+                            <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (stats.rating / 2) * 100)}%; background:${stats.rating > 1.2 ? 'var(--success)' : '#66c0f4'};"></div></div>
                         </div>
                         <div class="hltv-stat-row">
                             <div class="hltv-stat-label"><span>Firepower (K/D)</span><span>${kdValue}</span></div>
-                            <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (player.kd / 2) * 100)}%;"></div></div>
+                            <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (stats.kd / 2) * 100)}%;"></div></div>
                         </div>
                         <div class="hltv-stat-row">
                             <div class="hltv-stat-label"><span>ADR</span><span>${adrValue}</span></div>
-                            <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (player.adr / 150) * 100)}%;"></div></div>
+                            <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (stats.adr / 150) * 100)}%;"></div></div>
                         </div>
                         <div class="hltv-stat-row">
                             <div class="hltv-stat-label"><span>Entrying (Убийства)</span><span>${killsValue}</span></div>
-                            <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (player.k / 150) * 100)}%;"></div></div>
+                            <div class="hltv-stat-bar-bg"><div class="hltv-stat-bar-fill" style="width:${Math.min(100, (stats.k / 150) * 100)}%;"></div></div>
                         </div>
                     </div>
 
