@@ -4,25 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPL - Турнир</title>
-
     <script>
         (function() {
             const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
-
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=55">
-
     <style>
         #bracket-wrapper { position: relative; overflow-x: auto; padding: 20px 0 40px; }
         .bracket-container { display: flex; gap: 80px; min-width: 1000px; position: relative; align-items: flex-start; padding: 0 20px; }
         .bracket-col { display: flex; flex-direction: column; position: relative; width: 220px; flex-shrink: 0; }
         .bracket-title { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; text-transform: uppercase; margin-bottom: 20px; font-weight: 800; letter-spacing: 1px; }
         .bracket-matches { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 20px; height: 360px; }
-
         .bracket-match-wrapper { display: flex; flex-direction: column; width: 100%; position: relative; cursor: pointer; z-index: 2; }
         .bracket-match-date { font-family: var(--mono); font-size: 10px; color: var(--accent); text-align: center; margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
         .bracket-match { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
@@ -32,11 +28,9 @@
         .bracket-score { font-weight: 800; color: var(--muted); background: var(--bg); padding: 2px 6px; border-radius: 2px; border: 1px solid var(--border); font-size: 12px; }
         .bracket-match.champ { border: 1px solid var(--accent); background: rgba(200,255,0,0.05); text-align: center; }
         .bracket-match.champ .bracket-team { justify-content: center; color: var(--accent); font-weight: 800; font-size: 14px; padding: 20px 10px; }
-
         #bracket-arrows { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
         .bracket-arrow-path { fill: none; stroke: var(--danger); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
         .bracket-arrow-head { fill: var(--danger); opacity: 0.85; }
-
         .hltv-info-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .hltv-info-table td { padding: 6px 0; border-bottom: 1px solid var(--border); }
     </style>
@@ -95,7 +89,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TOURNAMENT</b></div>
 </div>
 
-<script src="js/data.js?v=6"></script>
+<script src="js/data.js?v=7"></script>
 <script src="js/tournaments.js"></script>
 <script>
     function toggleTheme() {
@@ -227,9 +221,19 @@
         container.appendChild(col4);
     }
 
-    // Клик ведёт на match.html с параметрами
+    const playedByStage = {
+        qf1: 'match6',
+        qf2: 'match8',
+        sf1: 'match7',
+        sf2: null,
+        final: null
+    };
+
     function createMatchHTML(id, dateLabel, team1, team2, format, dateTime) {
-        const url = `match.html?upcoming=true&id=${id}&format=${encodeURIComponent(format)}&t1=${encodeURIComponent(team1)}&t2=${encodeURIComponent(team2)}&date=${encodeURIComponent(dateTime)}&tour=${encodeURIComponent('MPL KICKOFF 2027')}`;
+        const playedId = playedByStage[id];
+        const url = playedId && typeof matchData !== 'undefined' && matchData[playedId]
+            ? `match.html?id=${playedId}`
+            : `match.html?upcoming=true&id=${id}&format=${encodeURIComponent(format)}&t1=${encodeURIComponent(team1)}&t2=${encodeURIComponent(team2)}&date=${encodeURIComponent(dateTime)}&tour=${encodeURIComponent('MPL KICKOFF 2027')}`;
         return `
             <div class="bracket-match-wrapper" onclick="location.href='${url}'">
                 <div class="bracket-match-date">${dateLabel}</div>
