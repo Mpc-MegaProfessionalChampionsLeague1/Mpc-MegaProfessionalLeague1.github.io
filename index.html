@@ -19,10 +19,8 @@
         .team-card .tc-name { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--text); }
         .team-card .tc-players { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .team-card .tc-points { font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--accent); }
-
         #heroBanner { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent); padding: 24px 30px; display: flex; align-items: center; gap: 24px; position: relative; overflow: hidden; margin-bottom: 16px; border-radius: 8px; transition: transform 0.1s ease; transform-style: preserve-3d; }
         #settingsPanel { display: none; position: absolute; top: 60px; right: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8); width: 250px; flex-direction: column; gap: 12px; }
-
         .news-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99999; justify-content: center; align-items: center; padding: 20px; }
         .news-modal-overlay.active { display: flex; }
         .news-modal { background: var(--surface); border: 1px solid var(--accent); max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px 28px; position: relative; animation: fadeUp 0.25s ease; }
@@ -57,7 +55,6 @@
             </div>
             <div style="font-family:'JetBrains Mono', monospace; font-size:9px; color:#00d2ff; letter-spacing: 3px; margin-top:-6px; margin-left: 2px;">FRIENDLY MATCHES</div>
         </div>
-
         <div class="header-right">
             <span>📅 Май-Сентябрь 2026</span>
             <span class="status">● LIVE</span>
@@ -148,7 +145,7 @@
     </div>
 </div>
 
-<script src="js/data.js?v=7"></script>
+<script src="js/data.js?v=8"></script>
 <script src="js/mvp.js"></script>
 <script>
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
@@ -249,7 +246,7 @@
         qf1: 'match6',
         qf2: 'match8',
         sf1: 'match7',
-        sf2: null,
+        sf2: 'match9',
         final: null
     };
 
@@ -260,13 +257,13 @@
             { id: 'qf2', date: "2 Янв", time: "16:30", t1: "BRAZZERS", t2: "Tier 1 team", format: "BO1" },
             { id: 'sf1', date: "2 Янв", time: "18:30", t1: "QCOLD TEAM", t2: "Победитель ЧФ1", format: "BO3" },
             { id: 'sf2', date: "2 Янв", time: "20:30", t1: "BIG", t2: "Победитель ЧФ2", format: "BO3" },
-            { id: 'final', date: "3 Янв", time: "12:00", t1: "Победитель ПФ1", t2: "Победитель ПФ2", format: "BO5" }
+            { id: 'final', date: "3 Янв", time: "12:00", t1: "DEKO TEAM", t2: "BRAZZERS", format: "BO5" }
         ];
         container.innerHTML = scheduleData.map(item => {
-const playedId = playedByStage[item.id];
-const link = playedId && matchData[playedId]
-    ? `match.html?id=${playedId}`
-    : `match.html?upcoming=true&id=${item.id}&format=${encodeURIComponent(item.format)}&t1=${encodeURIComponent(item.t1)}&t2=${encodeURIComponent(item.t2)}&date=${encodeURIComponent(item.date + " " + item.time)}`;
+            const playedId = playedByStage[item.id];
+            const link = playedId && matchData[playedId]
+                ? `match.html?id=${playedId}`
+                : `match.html?upcoming=true&id=${item.id}&format=${encodeURIComponent(item.format)}&t1=${encodeURIComponent(item.t1)}&t2=${encodeURIComponent(item.t2)}&date=${encodeURIComponent(item.date + " " + item.time)}`;
             return `
             <a href="${link}" style="text-decoration:none;">
                 <div style="background:var(--surface); border:1px solid var(--border); padding:10px 12px; border-radius:6px; display:flex; align-items:center; gap:12px; border-left:3px solid var(--accent); transition:0.2s;" onmouseover="this.style.transform='translateX(4px)'; this.style.borderLeftColor='#fff';" onmouseout="this.style.transform='none'; this.style.borderLeftColor='var(--accent)';">
@@ -379,13 +376,16 @@ const link = playedId && matchData[playedId]
                     if (!team) return;
                     const player = team.players.find(p2 => p2.name === p.name);
                     if (player) {
-                        copy.k += player.k || 0;
-                        copy.d += player.d || 0;
+                        const k = player.k || 0;
+                        const d = player.d || 0;
+                        const r = player.rating !== undefined ? player.rating : (d ? k / d : 0);
+                        copy.k += k;
+                        copy.d += d;
                         copy.a += player.a || 0;
                         copy.diff += player.diff || 0;
                         copy.matches++;
                         copy.adr += player.adr || 0;
-                        copy.rating += player.rating || 0;
+                        copy.rating += r;
                     }
                 });
             });
