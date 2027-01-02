@@ -4,53 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPL — Профиль игрока</title>
-
     <script>
         (function() {
             const savedTheme = localStorage.getItem('mpl_theme') || 'theme-terminal';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
-
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-weight='bold'>+</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=55">
-
     <style>
         .hltv-profile-header { background: var(--surface); border: 1px solid var(--border); display: flex; align-items: stretch; margin-bottom: 20px; border-radius: 4px; overflow: hidden; }
         .hltv-profile-photo { width: 180px; background: var(--bg); position: relative; display: flex; align-items: flex-end; }
         .hltv-profile-photo img.player { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
         .hltv-profile-info { flex: 1; padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; position: relative; }
-
         .hltv-profile-name { font-size: 32px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-
         .btn-steam { position: absolute; top: 20px; right: 24px; display: inline-flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid #66c0f4; color: #66c0f4; padding: 6px 14px; font-family: var(--mono); font-size: 11px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s; border-radius: 4px; }
         .btn-steam:hover { background: #66c0f4; color: #000; box-shadow: 0 0 15px rgba(102, 192, 244, 0.4); }
         .btn-steam svg { width: 14px; height: 14px; fill: currentColor; }
-
         .hltv-info-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .hltv-info-table td { padding: 6px 0; border-bottom: 1px solid var(--border); }
         .hltv-info-table td:first-child { color: var(--muted); width: 140px; }
         .hltv-info-table td:last-child { color: var(--text); font-weight: 600; text-align: right; }
-
         .hltv-tabs { display: flex; background: var(--surface); border: 1px solid var(--border); border-top: none; border-bottom: 2px solid var(--border); margin-bottom: 20px; }
         .hltv-tab { padding: 12px 24px; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: 0.15s; }
         .hltv-tab:hover { color: var(--text); background: var(--surface-2); }
         .hltv-tab.active { color: var(--text); border-bottom-color: var(--accent); }
-
         .tab-content { display: none; animation: fadeUp 0.3s ease; }
         .tab-content.active { display: block; }
-
         .hltv-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         @media (max-width: 800px) { .hltv-stats-grid { grid-template-columns: 1fr; } }
-
         .hltv-stat-box { background: var(--surface); border: 1px solid var(--border); padding: 16px; }
         .hltv-stat-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 16px; display: flex; justify-content: space-between; }
         .hltv-stat-row { margin-bottom: 12px; }
         .hltv-stat-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text); margin-bottom: 4px; }
         .hltv-stat-bar-bg { width: 100%; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
         .hltv-stat-bar-fill { height: 100%; background: #66c0f4; }
-
         .hltv-matches-box { background: var(--surface); border: 1px solid var(--border); padding: 16px; }
         .hltv-match-row-simple { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
         .hltv-match-row-simple:last-child { border-bottom: none; }
@@ -59,23 +48,19 @@
         .hltv-match-score-simple { font-family: var(--mono); font-size: 14px; font-weight: 800; }
         .hltv-match-score-simple.win { color: var(--success); }
         .hltv-match-score-simple.loss { color: var(--danger); }
-
         .hltv-matches-tab-box { background: var(--surface); border: 1px solid var(--border); margin-bottom: 20px; }
         .hltv-matches-tab-title { background: var(--surface-2); padding: 12px 16px; font-size: 14px; font-weight: 700; color: var(--text); border-bottom: 1px solid var(--border); }
         .hltv-event-header { background: var(--surface-2); padding: 8px 16px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; border-bottom: 1px solid var(--border); }
         .hltv-match-table { width: 100%; border-collapse: collapse; }
         .hltv-match-table th { text-align: left; padding: 10px 16px; font-size: 11px; color: var(--muted); text-transform: uppercase; border-bottom: 1px solid var(--border); }
         .hltv-match-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text); vertical-align: middle; }
-
         .hltv-match-team-cell { display: flex; align-items: center; gap: 8px; justify-content: flex-start; }
         .hltv-match-team-cell img { width: 24px; height: 24px; object-fit: contain; }
         .hltv-match-vs-cell { text-align: center; font-family: var(--mono); font-weight: 800; }
         .hltv-match-vs-cell .win { color: var(--success); }
         .hltv-match-vs-cell .loss { color: var(--danger); }
-
         .btn-stats { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 4px; font-size: 11px; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: 0.2s; float: right; padding: 4px 12px; }
         .btn-stats:hover { background: var(--accent); color: #000; border-color: var(--accent); }
-
         .teams-breakdown-title { font-family: var(--sans); font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
         .teams-breakdown { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: 13px; }
         .teams-breakdown thead th { text-align: left; padding: 10px 14px; font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
@@ -90,24 +75,10 @@
         .teams-breakdown .tb-trophies { color: var(--muted); font-family: var(--mono); font-size: 12px; }
         .teams-breakdown .tb-stats-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 4px 12px; font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: 0.15s; }
         .teams-breakdown .tb-stats-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
-
-        /* Фильтр по годам в профиле */
         .year-filter { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-        .year-btn {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 6px 14px;
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: 0.15s;
-        }
+        .year-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: 0.15s; }
         .year-btn:hover { border-color: var(--accent); color: var(--accent); }
         .year-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
-
         @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
@@ -126,7 +97,6 @@
             </div>
             <div style="font-family:'JetBrains Mono', monospace; font-size:9px; color:#00d2ff; letter-spacing: 3px; margin-top:-6px; margin-left: 2px;">FRIENDLY MATCHES</div>
         </div>
-
         <div class="header-right">
             <span>📅 Май-Сентябрь 2026</span>
             <span class="status">● LIVE</span>
@@ -195,7 +165,6 @@
                 rating: player.rating
             };
         }
-
         const matchKeys = Object.keys(matchData).filter(key => {
             const m = matchData[key];
             if (!m || !m.date) return false;
