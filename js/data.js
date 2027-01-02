@@ -4,8 +4,8 @@ const teamsData = [
     { id: "team2", name: "BRAZZERS", shortName: "BR", players: ["uxaxaxaxa", "FlixTry"], reserve: ["balchuqov_valera"], points: 1000, description: "BRAZZERS — приехали ебать валерку." },
     { id: "team3", name: "BIG", shortName: "BIG", players: ["Хомяк с авт", "abdalbek"], reserve: [], points: 1000, description: "Крепкий средний состав." },
     { id: "team4", name: "DEKO TEAM", shortName: "DK", players: ["Gonduras228", "Adjiare Gudju"], reserve: [], points: 1000, description: "Два стабильных игрока." },
-    { id: "team5", name: "Team 5", shortName: "T5", players: ["kolpoikot", "AFKE"], reserve: ["wadsf"], points: 1000, description: "Тёмная лошадка турнира (запас — wadsf)." },
-    { id: "team6", name: "Team 6", shortName: "T6", players: ["maksutka_42", "RUS_ENZO"], reserve: ["One1daY"], points: 1000, description: "maksutka_42 + RUS_ENZO (запас — One1daY)." }
+    { id: "team5", name: "Tier 1 team", shortName: "T1", players: ["kolpoikot", "BRon4ick_(BR4)"], reserve: ["wadsf"], points: 1000, description: "Тёмная лошадка турнира (запас — wadsf)." },
+    { id: "team6", name: "Team 6", shortName: "T6", players: ["maksutka_42", "AFKE"], reserve: ["RUS_ENZO", "One1daY"], points: 1000, description: "maksutka_42 + AFKE (запас — RUS_ENZO, One1daY)." }
 ];
 
 // ===== ДАННЫЕ ИГРОКОВ =====
@@ -16,16 +16,18 @@ const playersData = [
     { name: 'Gonduras228', matches: 6, k: 74, d: 75, a: 24, kd: 0.99, adr: 77, diff: -1, rating: 1.05, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199557288610/', teamId: 'team4' },
     { name: 'abdalbek', matches: 6, k: 86, d: 97, a: 21, kd: 0.89, adr: 84, diff: -11, rating: 0.89, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199495034345/', teamId: 'team3' },
     { name: 'wadsf', matches: 5, k: 58, d: 61, a: 14, kd: 0.95, adr: 68, diff: -3, rating: 0.90, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199773230809/', teamId: 'team5' },
-    { name: 'AFKE', matches: 5, k: 33, d: 53, a: 21, kd: 0.62, adr: 61, diff: -20, rating: 0.83, you: false, avatar: '', steam: 'https://steamcommunity.com/id/geh69228/', teamId: 'team5' },
+    { name: 'AFKE', matches: 5, k: 33, d: 53, a: 21, kd: 0.62, adr: 61, diff: -20, rating: 0.83, you: false, avatar: '', steam: 'https://steamcommunity.com/id/geh69228/', teamId: 'team6' },
     { name: 'Adjiare Gudju', matches: 4, k: 59, d: 69, a: 17, kd: 0.86, adr: 73, diff: -10, rating: 0.96, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561198078027355/', teamId: 'team4' },
     { name: 'balchuqov_valera', matches: 2, k: 15, d: 31, a: 5, kd: 0.48, adr: 49, diff: -16, rating: 0.62, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199813046829/', teamId: 'team2' },
     { name: 'baksyhanovvand...', matches: 4, k: 25, d: 75, a: 8, kd: 0.33, adr: 41, diff: -50, rating: 0.35, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199859714337/', teamId: 'team1' },
     { name: 'andrejlybisin3', matches: 1, k: 7, d: 12, a: 1, kd: 0.58, adr: 38, diff: -5, rating: -0.61, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199859593609/', teamId: '' },
     { name: 'RUS_ENZO', matches: 1, k: 8, d: 16, a: 2, kd: 0.50, adr: 66, diff: -8, rating: -0.58, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561198650384820', teamId: 'team6' },
+    // Новые игроки (без статов)
     { name: 'One1daY', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team6' },
     { name: 'kolpoikot', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team5' },
     { name: 'FlixTry', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team2' },
-    { name: 'maksutka_42', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team6' }
+    { name: 'maksutka_42', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team6' },
+    { name: 'BRon4ick_(BR4)', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team5' }
 ];
 
 // ===== ИСТОРИЯ МАТЧЕЙ ИГРОКОВ =====
@@ -44,7 +46,7 @@ const playerMatchHistory = {
     'RUS_ENZO': [ { match: '#5', k: 8, d: 16, diff: -8, map: 'Mirage' } ]
 };
 
-// ===== ДАННЫЕ МАТЧЕЙ (как было) =====
+// ===== ДАННЫЕ МАТЧЕЙ =====
 const matchData = {
     match0: {
         title: '🏆 Матч #0 — BO3', date: '30.07.2026', map: 'Ancient + Anubis', score: '2:0',
@@ -90,5 +92,5 @@ function saveAvatar(playerName, dataUrl) {
 // ===== НОВОСТИ =====
 const newsData = [
     { id: "news-1", title: "MPL KICKOFF 2027 — даты объявлены", date: "2026-12-20", author: "admin", tags: ["турнир", "анонс"], excerpt: "Первый турнир 2027 года пройдёт 2–3 января. Формат — 6 команд по 2 игрока.", fullText: `<p>Первый турнир 2027 года <b>MPL KICKOFF 2027</b> официально назначен на <b>2–3 января</b>.</p><p>Формат: 6 команд по 2 игрока, сетка Single Elimination с bye. Все матчи — онлайн.</p><p>Окончательное составление пар — <b>1 января 2027</b>.</p>`, link: "tournament.html?id=mpl-kickoff-2027" },
-    { id: "news-2", title: "Новые команды: QCOLD TEAM, BRAZZERS, BIG, DEKO TEAM", date: "2026-12-22", author: "admin", tags: ["составы", "команды"], excerpt: "Обновлены составы: FlixTry в BRAZZERS, kolpoikot в Team 5, One1daY в Team 6. balchuqov_valera и wadsf — запасные.", fullText: `<p>Обновлены составы команд перед MPL KICKOFF 2027:</p><ul><li><b>QCOLD TEAM:</b> bomba69 + baksyhanovvand...</li><li><b>BRAZZERS:</b> uxaxaxaxa + FlixTry (запас — balchuqov_valera)</li><li><b>BIG:</b> Хомяк с авт + abdalbek</li><li><b>DEKO TEAM:</b> Gonduras228 + Adjiare Gudju</li><li><b>Team 5:</b> kolpoikot + AFKE (запас — wadsf)</li><li><b>Team 6:</b> One1daY (TBD) + RUS_ENZO</li></ul>`, link: "players.html" }
+    { id: "news-2", title: "Новые команды: QCOLD TEAM, BRAZZERS, BIG, DEKO TEAM, Tier 1 team", date: "2026-12-22", author: "admin", tags: ["составы", "команды"], excerpt: "Обновлены составы: FlixTry в BRAZZERS, kolpoikot и BRon4ick_(BR4) в Tier 1 team, maksutka_42 и AFKE в Team 6.", fullText: `<p>Обновлены составы команд перед MPL KICKOFF 2027:</p><ul><li><b>QCOLD TEAM:</b> bomba69 + baksyhanovvand...</li><li><b>BRAZZERS:</b> uxaxaxaxa + FlixTry (запас — balchuqov_valera)</li><li><b>BIG:</b> Хомяк с авт + abdalbek</li><li><b>DEKO TEAM:</b> Gonduras228 + Adjiare Gudju</li><li><b>Tier 1 team:</b> kolpoikot + BRon4ick_(BR4) (запас — wadsf)</li><li><b>Team 6:</b> maksutka_42 + AFKE (запас — RUS_ENZO, One1daY)</li></ul>`, link: "players.html" }
 ];
