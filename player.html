@@ -134,7 +134,7 @@
     const tf2RosterOld = ['bomba69', 'Хомяк с авт', 'uxaxaxaxa', 'AFKE'];
     const magicRosterOld = ['abdalbek', 'Gonduras228', 'Adjiare Gudju', 'baksyhanovvand...'];
 
-    let currentPlayerYear = 'all';
+    let currentPlayerYear = '2027';
     let currentPlayerName = null;
 
     function getTeamLogo(teamName) {
@@ -153,21 +153,10 @@
     }
 
     function getPlayerStatsForYear(player, year) {
-        if (year === 'all') {
-            return {
-                matches: player.matches,
-                k: player.k,
-                d: player.d,
-                a: player.a,
-                kd: player.kd,
-                adr: player.adr,
-                diff: player.diff,
-                rating: player.rating
-            };
-        }
         const matchKeys = Object.keys(matchData).filter(key => {
             const m = matchData[key];
             if (!m || !m.date) return false;
+            if (year === 'all') return true;
             const parts = m.date.split('.');
             return parts.length === 3 && parts[2] === year;
         });
