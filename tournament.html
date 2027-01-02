@@ -37,28 +37,6 @@
         .bracket-arrow-path { fill: none; stroke: var(--danger); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
         .bracket-arrow-head { fill: var(--danger); opacity: 0.85; }
 
-        .match-details-popover { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 10px; width: 360px; background: var(--surface); border: 1px solid var(--border-2); border-radius: 6px; padding: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.9); z-index: 9999 !important; max-height: 400px; overflow-y: auto; }
-        .match-details-popover.active { display: block; animation: popIn 0.2s ease-out; }
-        .match-details-popover::before { content: ''; position: absolute; top: -6px; left: 50%; width: 10px; height: 10px; background: var(--surface); border-left: 1px solid var(--border-2); border-top: 1px solid var(--border-2); transform: translateX(-50%) rotate(45deg); }
-        @keyframes popIn { from { opacity: 0; transform: translate(-50%, -5px); } to { opacity: 1; transform: translate(-50%, 0); } }
-        .panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
-        .panel-teams { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; font-weight: 800; color: #fff; }
-        .panel-team-logo { width: 24px; height: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); }
-        .panel-vs { color: var(--dim); font-size: 12px; }
-        .close-panel-btn { background: transparent; border: none; color: var(--muted); font-size: 16px; cursor: pointer; }
-        .lineups-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .lineup-side { display: flex; flex-direction: column; gap: 6px; }
-        .lineup-side-title { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
-        .player-select-row { display: flex; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1px solid var(--border); padding: 6px 8px; border-radius: 4px; font-family: var(--mono); font-size: 11px; }
-        .player-select-row select { background: transparent; border: none; color: var(--text); font-family: var(--mono); font-size: 11px; outline: none; cursor: pointer; flex: 1; width: 100px; }
-        .player-select-row select option { background: var(--bg); color: var(--text); }
-        .prob-section { margin-top: 10px; background: #1a1e26; padding: 8px; border-radius: 4px; border: 1px solid var(--border); }
-        .prob-title { font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
-        .prob-bars { display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; }
-        .prob-bar-left { background: #66c0f4; display: flex; align-items: center; justify-content: flex-start; padding-left: 4px; font-family: var(--mono); font-weight: 800; font-size: 9px; color: #000; transition: width 0.3s ease; }
-        .prob-bar-right { background: var(--accent); display: flex; align-items: center; justify-content: flex-end; padding-right: 4px; font-family: var(--mono); font-weight: 800; font-size: 9px; color: #000; transition: width 0.3s ease; }
-        .save-btn { width: 100%; margin-top: 10px; padding: 6px; background: var(--accent); color: #000; font-family: var(--mono); font-size: 11px; font-weight: 800; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; transition: 0.2s; }
-        .save-btn:hover { background: #fff; }
         .hltv-info-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         .hltv-info-table td { padding: 6px 0; border-bottom: 1px solid var(--border); }
     </style>
@@ -210,9 +188,6 @@
         `).join('');
     }
 
-    const matchLineups = JSON.parse(localStorage.getItem('mpl_lineups')) || {};
-    let activePopover = null;
-
     function renderBracket() {
         const container = document.getElementById('bracket-container');
         container.innerHTML = '';
@@ -220,21 +195,21 @@
         const col1 = document.createElement('div');
         col1.className = 'bracket-col';
         col1.innerHTML = '<div class="bracket-title">ЧЕТВЕРТЬФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:360px;">' +
-            createMatchHTML('qf1', '2 Января • 15:00', 'DEKO TEAM', 'Team 6') +
-            createMatchHTML('qf2', '2 Января • 16:30', 'BRAZZERS', 'Tier 1 team') +
+            createMatchHTML('qf1', '2 Января • 15:00', 'DEKO TEAM', 'Team 6', 'BO1', '2 Янв 15:00') +
+            createMatchHTML('qf2', '2 Января • 16:30', 'BRAZZERS', 'Tier 1 team', 'BO1', '2 Янв 16:30') +
             '</div>';
 
         const col2 = document.createElement('div');
         col2.className = 'bracket-col';
         col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:360px;">' +
-            createMatchHTML('sf1', '2 Января • 18:30', 'QCOLD TEAM', 'Победитель ЧФ1') +
-            createMatchHTML('sf2', '2 Января • 20:30', 'BIG', 'Победитель ЧФ2') +
+            createMatchHTML('sf1', '2 Января • 18:30', 'QCOLD TEAM', 'Победитель ЧФ1', 'BO3', '2 Янв 18:30') +
+            createMatchHTML('sf2', '2 Января • 20:30', 'BIG', 'Победитель ЧФ2', 'BO3', '2 Янв 20:30') +
             '</div>';
 
         const col3 = document.createElement('div');
         col3.className = 'bracket-col';
         col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div><div class="bracket-matches" style="justify-content:center; height:360px;">' +
-            createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2') +
+            createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2', 'BO5', '3 Янв 12:00') +
             '</div>';
 
         const col4 = document.createElement('div');
@@ -252,10 +227,12 @@
         container.appendChild(col4);
     }
 
-    function createMatchHTML(id, date, team1, team2) {
+    // Клик ведёт на match.html с параметрами
+    function createMatchHTML(id, dateLabel, team1, team2, format, dateTime) {
+        const url = `match.html?upcoming=true&id=${id}&format=${encodeURIComponent(format)}&t1=${encodeURIComponent(team1)}&t2=${encodeURIComponent(team2)}&date=${encodeURIComponent(dateTime)}&tour=${encodeURIComponent('MPL KICKOFF 2027')}`;
         return `
-            <div class="bracket-match-wrapper" onclick="openPopover(event, '${id}', '${team1}', '${team2}')">
-                <div class="bracket-match-date">${date}</div>
+            <div class="bracket-match-wrapper" onclick="location.href='${url}'">
+                <div class="bracket-match-date">${dateLabel}</div>
                 <div class="bracket-match" id="match-${id}">
                     <div class="bracket-team"><span>${team1}</span><span class="bracket-score">-</span></div>
                     <div class="bracket-team"><span>${team2}</span><span class="bracket-score">-</span></div>
@@ -314,119 +291,6 @@
         if (sf1 && final) drawArrow(sf1.right, sf1.cy, final.left, final.cy);
         if (sf2 && final) drawArrow(sf2.right, sf2.cy, final.left, final.cy);
         if (final && champ) drawArrow(final.right, final.cy, champ.left, champ.cy);
-    }
-
-    function openPopover(event, matchId, team1, team2) {
-        event.stopPropagation();
-        if (activePopover) { activePopover.remove(); activePopover = null; }
-
-        const players = (typeof playersData !== 'undefined')
-            ? playersData.map(p => `<option value="${p.name}">${p.name} (${p.rating.toFixed(2)})</option>`).join('')
-            : '<option value="">Нет игроков</option>';
-
-        const saved = matchLineups[matchId] || { left: [], right: [] };
-
-        const pop = document.createElement('div');
-        pop.className = 'match-details-popover active';
-        pop.onclick = e => e.stopPropagation();
-        pop.innerHTML = `
-            <div class="panel-header">
-                <div class="panel-teams">
-                    <div class="panel-team-logo">${team1[0] || '?'}</div>
-                    <span>${team1}</span>
-                    <span class="panel-vs">vs</span>
-                    <span>${team2}</span>
-                    <div class="panel-team-logo">${team2[0] || '?'}</div>
-                </div>
-                <button class="close-panel-btn" onclick="closePopover()">✕</button>
-            </div>
-            <div class="lineups-container">
-                <div class="lineup-side">
-                    <div class="lineup-side-title">${team1}</div>
-                    ${[0,1].map(i => `
-                        <div class="player-select-row">
-                            <select data-side="left" data-idx="${i}">
-                                <option value="">—</option>
-                                ${players}
-                            </select>
-                        </div>
-                    `).join('')}
-                </div>
-                <div class="lineup-side">
-                    <div class="lineup-side-title">${team2}</div>
-                    ${[0,1].map(i => `
-                        <div class="player-select-row">
-                            <select data-side="right" data-idx="${i}">
-                                <option value="">—</option>
-                                ${players}
-                            </select>
-                        </div>
-                    `).join('')}
-                </div>
-            </div>
-            <div class="prob-section">
-                <div class="prob-title">Вероятность победы</div>
-                <div class="prob-bars">
-                    <div class="prob-bar-left" id="prob-left" style="width:50%">50%</div>
-                    <div class="prob-bar-right" id="prob-right" style="width:50%">50%</div>
-                </div>
-            </div>
-            <button class="save-btn" onclick="saveLineup('${matchId}')">Сохранить состав</button>
-        `;
-        document.body.appendChild(pop);
-
-        const rect = event.currentTarget.getBoundingClientRect();
-        pop.style.left = (rect.left + rect.width / 2 + window.scrollX) + 'px';
-        pop.style.top = (rect.bottom + window.scrollY) + 'px';
-
-        pop.querySelectorAll('select').forEach(sel => {
-            const side = sel.dataset.side;
-            const idx = parseInt(sel.dataset.idx);
-            const val = saved[side] && saved[side][idx];
-            if (val) sel.value = val;
-            sel.onchange = () => calculateProb(pop);
-        });
-
-        calculateProb(pop);
-        activePopover = pop;
-
-        document.addEventListener('click', closePopover, { once: true });
-    }
-
-    function closePopover() {
-        if (activePopover) { activePopover.remove(); activePopover = null; }
-    }
-
-    function calculateProb(pop) {
-        const left = [], right = [];
-        pop.querySelectorAll('select[data-side="left"]').forEach(s => { if (s.value) left.push(s.value); });
-        pop.querySelectorAll('select[data-side="right"]').forEach(s => { if (s.value) right.push(s.value); });
-
-        const avg = (arr) => {
-            if (!arr.length || typeof playersData === 'undefined') return 1;
-            const vals = arr.map(n => { const p = playersData.find(x => x.name === n); return p ? p.rating : 1; });
-            return vals.reduce((a, b) => a + b, 0) / vals.length;
-        };
-
-        const l = avg(left), r = avg(right);
-        const total = l + r || 1;
-        const lp = Math.round((l / total) * 100);
-        const rp = 100 - lp;
-
-        const pl = pop.querySelector('#prob-left');
-        const pr = pop.querySelector('#prob-right');
-        if (pl) { pl.style.width = lp + '%'; pl.textContent = lp + '%'; }
-        if (pr) { pr.style.width = rp + '%'; pr.textContent = rp + '%'; }
-    }
-
-    function saveLineup(matchId) {
-        if (!activePopover) return;
-        const left = [], right = [];
-        activePopover.querySelectorAll('select[data-side="left"]').forEach(s => left.push(s.value));
-        activePopover.querySelectorAll('select[data-side="right"]').forEach(s => right.push(s.value));
-        matchLineups[matchId] = { left, right };
-        localStorage.setItem('mpl_lineups', JSON.stringify(matchLineups));
-        closePopover();
     }
 </script>
 
