@@ -89,7 +89,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TOURNAMENT</b></div>
 </div>
 
-<script src="js/data.js?v=7"></script>
+<script src="js/data.js?v=8"></script>
 <script src="js/tournaments.js"></script>
 <script>
     function toggleTheme() {
@@ -189,21 +189,21 @@
         const col1 = document.createElement('div');
         col1.className = 'bracket-col';
         col1.innerHTML = '<div class="bracket-title">ЧЕТВЕРТЬФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:360px;">' +
-            createMatchHTML('qf1', '2 Января • 15:00', 'DEKO TEAM', 'Team 6', 'BO1', '2 Янв 15:00') +
-            createMatchHTML('qf2', '2 Января • 16:30', 'BRAZZERS', 'Tier 1 team', 'BO1', '2 Янв 16:30') +
+            createMatchHTML('qf1', '2 Января • 15:00', 'DEKO TEAM', 'Team 6', 'BO1', '2 Янв 15:00', '13:9') +
+            createMatchHTML('qf2', '2 Января • 16:30', 'BRAZZERS', 'Tier 1 team', 'BO1', '2 Янв 16:30', '13:5') +
             '</div>';
 
         const col2 = document.createElement('div');
         col2.className = 'bracket-col';
         col2.innerHTML = '<div class="bracket-title">ПОЛУФИНАЛЫ</div><div class="bracket-matches" style="justify-content:space-between; height:360px;">' +
-            createMatchHTML('sf1', '2 Января • 18:30', 'QCOLD TEAM', 'Победитель ЧФ1', 'BO3', '2 Янв 18:30') +
-            createMatchHTML('sf2', '2 Января • 20:30', 'BIG', 'Победитель ЧФ2', 'BO3', '2 Янв 20:30') +
+            createMatchHTML('sf1', '2 Января • 18:30', 'QCOLD TEAM', 'DEKO TEAM', 'BO3', '2 Янв 18:30', '0:2') +
+            createMatchHTML('sf2', '2 Января • 20:30', 'BIG', 'BRAZZERS', 'BO3', '2 Янв 20:30', '0:2') +
             '</div>';
 
         const col3 = document.createElement('div');
         col3.className = 'bracket-col';
         col3.innerHTML = '<div class="bracket-title">ГРАНД-ФИНАЛ</div><div class="bracket-matches" style="justify-content:center; height:360px;">' +
-            createMatchHTML('final', '3 Января • 12:00', 'Победитель ПФ1', 'Победитель ПФ2', 'BO5', '3 Янв 12:00') +
+            createMatchHTML('final', '3 Января • 12:00', 'DEKO TEAM', 'BRAZZERS', 'BO5', '3 Янв 12:00') +
             '</div>';
 
         const col4 = document.createElement('div');
@@ -225,21 +225,26 @@
         qf1: 'match6',
         qf2: 'match8',
         sf1: 'match7',
-        sf2: null,
+        sf2: 'match9',
         final: null
     };
 
-    function createMatchHTML(id, dateLabel, team1, team2, format, dateTime) {
+    function createMatchHTML(id, dateLabel, team1, team2, format, dateTime, score) {
         const playedId = playedByStage[id];
         const url = playedId && typeof matchData !== 'undefined' && matchData[playedId]
             ? `match.html?id=${playedId}`
             : `match.html?upcoming=true&id=${id}&format=${encodeURIComponent(format)}&t1=${encodeURIComponent(team1)}&t2=${encodeURIComponent(team2)}&date=${encodeURIComponent(dateTime)}&tour=${encodeURIComponent('MPL KICKOFF 2027')}`;
+        let s1 = '-', s2 = '-';
+        if (score) {
+            const parts = score.split(':');
+            s1 = parts[0]; s2 = parts[1];
+        }
         return `
             <div class="bracket-match-wrapper" onclick="location.href='${url}'">
                 <div class="bracket-match-date">${dateLabel}</div>
                 <div class="bracket-match" id="match-${id}">
-                    <div class="bracket-team"><span>${team1}</span><span class="bracket-score">-</span></div>
-                    <div class="bracket-team"><span>${team2}</span><span class="bracket-score">-</span></div>
+                    <div class="bracket-team"><span>${team1}</span><span class="bracket-score">${s1}</span></div>
+                    <div class="bracket-team"><span>${team2}</span><span class="bracket-score">${s2}</span></div>
                 </div>
             </div>
         `;
