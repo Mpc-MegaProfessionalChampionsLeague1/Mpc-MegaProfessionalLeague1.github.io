@@ -310,13 +310,13 @@
 
         currentMatchData = matchData[id];
         const data = currentMatchData;
-        const isBo3 = id === 'match0';
+        const isBo3 = data.map1 !== undefined;
 
         const hasTeams = data.teams && data.teams.win && data.teams.loss;
         const team1Name = hasTeams ? data.teams.win.name : (data.winner || 'Team 1');
         const team2Name = hasTeams ? data.teams.loss.name : (data.loser || 'Team 2');
-        const team1Logo = isBo3 ? tf2Logo : fallbackSVG;
-        const team2Logo = isBo3 ? magicLogo : fallbackSVG;
+        const team1Logo = isBo3 && id === 'match0' ? tf2Logo : fallbackSVG;
+        const team2Logo = isBo3 && id === 'match0' ? magicLogo : fallbackSVG;
 
         const score1 = data.score.split(':')[0];
         const score2 = data.score.split(':')[1];
@@ -326,14 +326,14 @@
             mapsHTML = `
                 <div class="hltv-maps-list">
                     <div class="hltv-box-title">Карты</div>
-                    <div class="hltv-map-row"><span class="hltv-map-name">Ancient</span><span class="hltv-map-score">${data.map1.score}</span></div>
-                    <div class="hltv-map-row"><span class="hltv-map-name">Anubis</span><span class="hltv-map-score">${data.map2.score}</span></div>
+                    <div class="hltv-map-row"><span class="hltv-map-name">${data.map1.name}</span><span class="hltv-map-score">${data.map1.score}</span></div>
+                    <div class="hltv-map-row"><span class="hltv-map-name">${data.map2.name}</span><span class="hltv-map-score">${data.map2.score}</span></div>
                 </div>
                 <div class="hltv-info-box">
                     <div class="hltv-box-title">Информация</div>
                     <div style="font-size:12px; color:#8b9bb0; line-height:1.6;">
                         <p>Формат: <b style="color:#fff;">Best of 3 (BO3)</b></p>
-                        <p>Турнир: MPL Season 1</p>
+                        <p>Турнир: ${data.title.includes('MPL') ? 'MPL KICKOFF 2027' : 'MPL Season 1'}</p>
                         <p>Дата: ${data.date}</p>
                     </div>
                 </div>`;
@@ -424,8 +424,8 @@
             lossPlayers = data.map2.teams.loss.players;
         }
 
-        const team1Logo = isBo3 ? tf2Logo : fallbackSVG;
-        const team2Logo = isBo3 ? magicLogo : fallbackSVG;
+        const team1Logo = isBo3 && data.title.includes('BO3') && data.date === '30.07.2026' ? tf2Logo : fallbackSVG;
+        const team2Logo = isBo3 && data.title.includes('BO3') && data.date === '30.07.2026' ? magicLogo : fallbackSVG;
 
         const winTeamName = data.teams ? data.teams.win.name : (isBo3 ? 'Team Fortress 2' : (data.winner || 'Team 1'));
         const lossTeamName = data.teams ? data.teams.loss.name : (isBo3 ? 'Team Magic' : (data.loser || 'Team 2'));
