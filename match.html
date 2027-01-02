@@ -134,7 +134,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<script src="js/data.js?v=6"></script>
+<script src="js/data.js?v=7"></script>
 <script>
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
     let lang = 'ru';
@@ -311,10 +311,10 @@
         currentMatchData = matchData[id];
         const data = currentMatchData;
         const isBo3 = id === 'match0';
-        const isWinTeam1 = data.winner.includes('Team 1') || data.winner.includes('Team Fortress 2');
 
-        const team1Name = isBo3 ? 'Team Fortress 2' : (isWinTeam1 ? 'Team 1' : 'Team 2');
-        const team2Name = isBo3 ? 'Team Magic' : (isWinTeam1 ? 'Team 2' : 'Team 1');
+        const hasTeams = data.teams && data.teams.win && data.teams.loss;
+        const team1Name = hasTeams ? data.teams.win.name : (data.winner || 'Team 1');
+        const team2Name = hasTeams ? data.teams.loss.name : (data.loser || 'Team 2');
         const team1Logo = isBo3 ? tf2Logo : fallbackSVG;
         const team2Logo = isBo3 ? magicLogo : fallbackSVG;
 
@@ -347,7 +347,7 @@
                     <div class="hltv-box-title">Информация</div>
                     <div style="font-size:12px; color:#8b9bb0; line-height:1.6;">
                         <p>Формат: <b style="color:#fff;">Best of 1 (BO1)</b></p>
-                        <p>Турнир: MPL Season 1</p>
+                        <p>Турнир: MPL KICKOFF 2027</p>
                         <p>Дата: ${data.date}</p>
                     </div>
                 </div>`;
@@ -372,7 +372,7 @@
             <a href="matches.html" class="back-btn">← Назад ко всем матчам</a>
 
             <div class="hltv-match-header">
-                <div class="hltv-team-side ${isWinTeam1 ? 'win' : 'loss'}">
+                <div class="hltv-team-side win">
                     <img src="${team1Logo}" class="hltv-logo" onerror="this.src='${fallbackSVG}';">
                     <div><div class="hltv-team-name">${team1Name}</div></div>
                     <div class="hltv-score">${score1}</div>
@@ -382,7 +382,7 @@
                     <div class="hltv-match-date">${data.date}</div>
                     <div class="hltv-match-status">Match over</div>
                 </div>
-                <div class="hltv-team-side ${!isWinTeam1 ? 'win' : 'loss'}">
+                <div class="hltv-team-side loss">
                     <div class="hltv-score">${score2}</div>
                     <div><div class="hltv-team-name">${team2Name}</div></div>
                     <img src="${team2Logo}" class="hltv-logo" onerror="this.src='${fallbackSVG}';">
@@ -426,10 +426,9 @@
 
         const team1Logo = isBo3 ? tf2Logo : fallbackSVG;
         const team2Logo = isBo3 ? magicLogo : fallbackSVG;
-        const isWinTeam1 = data.winner.includes('Team 1') || data.winner.includes('Team Fortress 2');
 
-        const winTeamName = isBo3 ? 'Team Fortress 2' : (isWinTeam1 ? 'Team 1' : 'Team 2');
-        const lossTeamName = isBo3 ? 'Team Magic' : (isWinTeam1 ? 'Team 2' : 'Team 1');
+        const winTeamName = data.teams ? data.teams.win.name : (isBo3 ? 'Team Fortress 2' : (data.winner || 'Team 1'));
+        const lossTeamName = data.teams ? data.teams.loss.name : (isBo3 ? 'Team Magic' : (data.loser || 'Team 2'));
 
         const generateTable = (players, teamName, logo) => {
             const sorted = [...players].sort((a, b) => (b.rating || (b.k / b.d)) - (a.rating || (a.k / a.d)));
