@@ -263,10 +263,10 @@
             { id: 'final', date: "3 Янв", time: "12:00", t1: "Победитель ПФ1", t2: "Победитель ПФ2", format: "BO5" }
         ];
         container.innerHTML = scheduleData.map(item => {
-            const playedId = playedByStage[item.id];
-            const link = playedId && matchData[playedId]
-                ? `match.html?id=${playedId}`
-                : `match.html?upcoming=true&id=${item.id}&format=${encodeURIComponent(item.format)}&t1=${encodeURIComponent(item.t1)}&t2=${encodeURIComponent(item.t2)}&date=${encodeURIComponent(item.date + " " + item.time)}`;
+const playedId = playedByStage[item.id];
+const link = playedId && matchData[playedId]
+    ? `match.html?id=${playedId}`
+    : `match.html?upcoming=true&id=${item.id}&format=${encodeURIComponent(item.format)}&t1=${encodeURIComponent(item.t1)}&t2=${encodeURIComponent(item.t2)}&date=${encodeURIComponent(item.date + " " + item.time)}`;
             return `
             <a href="${link}" style="text-decoration:none;">
                 <div style="background:var(--surface); border:1px solid var(--border); padding:10px 12px; border-radius:6px; display:flex; align-items:center; gap:12px; border-left:3px solid var(--accent); transition:0.2s;" onmouseover="this.style.transform='translateX(4px)'; this.style.borderLeftColor='#fff';" onmouseout="this.style.transform='none'; this.style.borderLeftColor='var(--accent)';">
