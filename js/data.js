@@ -1,4 +1,4 @@
-// ===== КОМАНДЫ =====
+\// ===== КОМАНДЫ =====
 const teamsData = [
     { id: "team1", name: "QCOLD TEAM", shortName: "QC", players: ["bomba69", "baksyhanovvand..."], reserve: [], points: 1000, description: "Новый состав на MPL KICKOFF 2027. Опытный лидер + молодой напарник." },
     { id: "team2", name: "BRAZZERS", shortName: "BR", players: ["uxaxaxaxa", "FlixTry"], reserve: ["balchuqov_valera"], points: 1000, description: "BRAZZERS — приехали ебать валерку." },
@@ -59,7 +59,33 @@ const matchData = {
     match2: { title: 'Матч #2', date: '09.05.2026', map: 'Mirage', score: '13:3', winner: 'Team 1', loser: 'Team 2', detail: 'Карта: Mirage', teams: { win: { name: 'Team 1 — WIN', players: [ { name: 'bomba69', k: 24, d: 4, a: 0, adr: 117, diff: 80, highlight: true }, { name: 'abdalbek', k: 16, d: 11, a: 4, adr: 112, diff: 39 }, { name: 'Gonduras228', k: 9, d: 9, a: 5, adr: 79, diff: 15 }, { name: 'uxaxaxaxa', k: 10, d: 10, a: 1, adr: 64, diff: -19 } ] }, loss: { name: 'Team 2 — LOSS', players: [ { name: 'Хомяк с авт', k: 14, d: 15, a: 2, adr: 94, diff: 11 }, { name: 'wadsf', k: 10, d: 14, a: 1, adr: 50, diff: -37 }, { name: 'AFKE', k: 6, d: 15, a: 2, adr: 65, diff: -30 }, { name: 'baksyhanovvand...', k: 3, d: 15, a: 2, adr: 28, diff: -66, worst: true } ] } } },
     match3: { title: 'Матч #3', date: '17.05.2026', map: 'Mirage', score: '13:8', winner: 'Team 1', loser: 'Team 2', detail: 'Карта: Mirage', teams: { win: { name: 'Team 1 — WIN', players: [ { name: 'bomba69', k: 12, d: 7, a: 3, adr: 89, diff: 34, highlight: true }, { name: 'Gonduras228', k: 14, d: 10, a: 3, adr: 90, diff: 21 }, { name: 'wadsf', k: 17, d: 9, a: 6, adr: 114, diff: 51 }, { name: 'uxaxaxaxa', k: 13, d: 9, a: 1, adr: 74, diff: 7 } ] }, loss: { name: 'Team 2 — LOSS', players: [ { name: 'abdalbek', k: 15, d: 13, a: 5, adr: 112, diff: 17 }, { name: 'Adjiare Gudju', k: 13, d: 15, a: 3, adr: 89, diff: -8 }, { name: 'balchuqov_valera', k: 6, d: 14, a: 2, adr: 48, diff: -39 }, { name: 'baksyhanovvand...', k: 1, d: 14, a: 1, adr: 5, diff: -82, worst: true } ] } } },
     match4: { title: 'Матч #4', date: '17.05.2026', map: 'Mirage', score: '13:3', winner: 'Team 1', loser: 'Team 2', detail: 'Карта: Mirage', teams: { win: { name: 'Team 1 — WIN', players: [ { name: 'bomba69', k: 16, d: 12, a: 3, adr: 90, diff: 31, highlight: true }, { name: 'abdalbek', k: 16, d: 14, a: 1, adr: 73, diff: 1 }, { name: 'Adjiare Gudju', k: 11, d: 13, a: 5, adr: 71, diff: 8 }, { name: 'uxaxaxaxa', k: 11, d: 14, a: 2, adr: 46, diff: -22 } ] }, loss: { name: 'Team 2 — LOSS', players: [ { name: 'Gonduras228', k: 13, d: 14, a: 7, adr: 78, diff: 5 }, { name: 'balchuqov_valera', k: 9, d: 17, a: 3, adr: 49, diff: -40 }, { name: 'wadsf', k: 11, d: 15, a: 2, adr: 49, diff: -41 }, { name: 'baksyhanovvand...', k: 4, d: 17, a: 0, adr: 18, diff: -66, worst: true } ] } } },
-    match5: { title: 'Матч #5', date: '01.09.2026', map: 'Mirage', score: '13:5', winner: 'Team 1', loser: 'Team 2', detail: 'Карта: Mirage', teams: { win: { name: 'Team 1 — WIN', players: [ { name: 'bomba69', k: 26, d: 11, a: 5, adr: 153, diff: 75, highlight: true }, { name: 'uxaxaxaxa', k: 23, d: 7, a: 2, adr: 127, diff: 66 }, { name: 'Gonduras228', k: 18, d: 13, a: 6, adr: 103, diff: 24 }, { name: 'AFKE', k: 11, d: 9, a: 3, adr: 67, diff: 7 } ] }, loss: { name: 'Team 2 — LOSS', players: [ { name: 'abdalbek', k: 11, d: 16, a: 2, adr: 58, diff: -33 }, { name: 'andrejlybisin3', k: 7, d: 12, a: 1, adr: 38, diff: -38 }, { name: 'RUS_ENZO', k: 8, d: 16, a: 2, adr: 66, diff: -28 }, { name: 'wadsf', k: 7, d: 17, a: 3, adr: 55, diff: -40 }, { name: 'Хомяк с авт', k: 6, d: 17, a: 6, adr: 56, diff: -35, worst: true } ] } } }
+    match5: { title: 'Матч #5', date: '01.09.2026', map: 'Mirage', score: '13:5', winner: 'Team 1', loser: 'Team 2', detail: 'Карта: Mirage', teams: { win: { name: 'Team 1 — WIN', players: [ { name: 'bomba69', k: 26, d: 11, a: 5, adr: 153, diff: 75, highlight: true }, { name: 'uxaxaxaxa', k: 23, d: 7, a: 2, adr: 127, diff: 66 }, { name: 'Gonduras228', k: 18, d: 13, a: 6, adr: 103, diff: 24 }, { name: 'AFKE', k: 11, d: 9, a: 3, adr: 67, diff: 7 } ] }, loss: { name: 'Team 2 — LOSS', players: [ { name: 'abdalbek', k: 11, d: 16, a: 2, adr: 58, diff: -33 }, { name: 'andrejlybisin3', k: 7, d: 12, a: 1, adr: 38, diff: -38 }, { name: 'RUS_ENZO', k: 8, d: 16, a: 2, adr: 66, diff: -28 }, { name: 'wadsf', k: 7, d: 17, a: 3, adr: 55, diff: -40 }, { name: 'Хомяк с авт', k: 6, d: 17, a: 6, adr: 56, diff: -35, worst: true } ] } } },
+    // НОВЫЙ СЫГРАННЫЙ МАТЧ — ЧФ1 (DEKO TEAM 13:9 Team 6, Cache)
+    match6: {
+        title: 'ЧФ1 — Cache',
+        date: '02.01.2027',
+        map: 'Cache',
+        score: '13:9',
+        winner: 'DEKO TEAM',
+        loser: 'Team 6',
+        detail: 'BO1 · Cache',
+        teams: {
+            win: {
+                name: 'DEKO TEAM',
+                players: [
+                    { name: 'Gonduras228', k: 19, d: 10, a: 1, adr: 95.5, diff: 9, rating: 1.17, highlight: true },
+                    { name: 'Adjiare Gudju', k: 11, d: 12, a: 1, adr: 62.5, diff: -1, rating: 0.79 }
+                ]
+            },
+            loss: {
+                name: 'Team 6',
+                players: [
+                    { name: 'maksutka_42', k: 13, d: 15, a: 1, adr: 70.9, diff: -2, rating: 0.75 },
+                    { name: 'AFKE', k: 7, d: 15, a: 2, adr: 44.0, diff: -8, rating: 0.53, worst: true }
+                ]
+            }
+        }
+    }
 };
 
 // ===== ДОСТИЖЕНИЯ =====
@@ -92,5 +118,6 @@ function saveAvatar(playerName, dataUrl) {
 // ===== НОВОСТИ =====
 const newsData = [
     { id: "news-1", title: "MPL KICKOFF 2027 — даты объявлены", date: "2026-12-20", author: "admin", tags: ["турнир", "анонс"], excerpt: "Первый турнир 2027 года пройдёт 2–3 января. Формат — 6 команд по 2 игрока.", fullText: `<p>Первый турнир 2027 года <b>MPL KICKOFF 2027</b> официально назначен на <b>2–3 января</b>.</p><p>Формат: 6 команд по 2 игрока, сетка Single Elimination с bye. Все матчи — онлайн.</p><p>Окончательное составление пар — <b>1 января 2027</b>.</p>`, link: "tournament.html?id=mpl-kickoff-2027" },
-    { id: "news-2", title: "Новые команды: QCOLD TEAM, BRAZZERS, BIG, DEKO TEAM, Tier 1 team", date: "2026-12-22", author: "admin", tags: ["составы", "команды"], excerpt: "Обновлены составы: FlixTry в BRAZZERS, kolpoikot и BRon4ick_(BR4) в Tier 1 team, maksutka_42 и AFKE в Team 6.", fullText: `<p>Обновлены составы команд перед MPL KICKOFF 2027:</p><ul><li><b>QCOLD TEAM:</b> bomba69 + baksyhanovvand...</li><li><b>BRAZZERS:</b> uxaxaxaxa + FlixTry (запас — balchuqov_valera)</li><li><b>BIG:</b> Хомяк с авт + abdalbek</li><li><b>DEKO TEAM:</b> Gonduras228 + Adjiare Gudju</li><li><b>Tier 1 team:</b> kolpoikot + BRon4ick_(BR4) (запас — wadsf)</li><li><b>Team 6:</b> maksutka_42 + AFKE (запас — RUS_ENZO, One1daY)</li></ul>`, link: "players.html" }
+    { id: "news-2", title: "Новые команды: QCOLD TEAM, BRAZZERS, BIG, DEKO TEAM, Tier 1 team", date: "2026-12-22", author: "admin", tags: ["составы", "команды"], excerpt: "Обновлены составы: FlixTry в BRAZZERS, kolpoikot и BRon4ick_(BR4) в Tier 1 team, maksutka_42 и AFKE в Team 6.", fullText: `<p>Обновлены составы команд перед MPL KICKOFF 2027:</p><ul><li><b>QCOLD TEAM:</b> bomba69 + baksyhanovvand...</li><li><b>BRAZZERS:</b> uxaxaxaxa + FlixTry (запас — balchuqov_valera)</li><li><b>BIG:</b> Хомяк с авт + abdalbek</li><li><b>DEKO TEAM:</b> Gonduras228 + Adjiare Gudju</li><li><b>Tier 1 team:</b> kolpoikot + BRon4ick_(BR4) (запас — wadsf)</li><li><b>Team 6:</b> maksutka_42 + AFKE (запас — RUS_ENZO, One1daY)</li></ul>`, link: "players.html" },
+    { id: "news-3", title: "ЧФ1: DEKO TEAM 13:9 Team 6 (Cache)", date: "2027-01-02", author: "admin", tags: ["результат", "турнир"], excerpt: "DEKO TEAM обыграла Team 6 на Cache 13:9 в BO1. Gonduras228 — MVP матча (19-10, ADR 95.5, Rating 1.17).", fullText: `<p><b>DEKO TEAM</b> обыграла <b>Team 6</b> на карте <b>Cache</b> со счётом <b>13:9</b> (BO1, ЧФ1).</p><p>MVP матча — <b>Gonduras228</b> (19-10, ADR 95.5, Rating 1.17).</p><p>DEKO TEAM проходит в ПФ1 и встретится с <b>QCOLD TEAM</b>.</p>`, link: "match.html?id=match6" }
 ];
