@@ -95,7 +95,7 @@ const matchData = {
         }
     },
     match9: {
-        title: 'ПФ2 — BO3', date: '02.01.2027', map: 'de_mirage + de_anubis', score: '0:2',
+        title: 'ПФ2 — BO3', date: '02.01.2027', map: 'de_mirage + de_anubis', score: '2:0',
         winner: 'BRAZZERS', loser: 'BIG', detail: 'BO3 · 2 карты',
         map1: { name: 'de_mirage', score: '9:13', teams: { win: { name: 'BRAZZERS', players: [ { name: 'uxaxaxaxa', k: 17, d: 11, a: 1, adr: 82, diff: 6, rating: 1.26, highlight: true }, { name: 'FlixTry', k: 12, d: 16, a: 4, adr: 66, diff: -4, rating: 0.84 } ] }, loss: { name: 'BIG', players: [ { name: 'bomba69', k: 17, d: 15, a: 1, adr: 85, diff: 2, rating: 1.11 }, { name: 'abdalbek', k: 10, d: 15, a: 2, adr: 45, diff: -5, rating: 0.68, worst: true } ] } } },
         map2: { name: 'de_anubis', score: '9:13', teams: { win: { name: 'BRAZZERS', players: [ { name: 'uxaxaxaxa', k: 11, d: 13, a: 4, adr: 74, diff: -2, rating: 0.86 }, { name: 'FlixTry', k: 18, d: 13, a: 1, adr: 76, diff: 5, rating: 1.20, highlight: true } ] }, loss: { name: 'BIG', players: [ { name: 'bomba69', k: 9, d: 15, a: 1, adr: 68, diff: -6, rating: 0.70 }, { name: 'abdalbek', k: 17, d: 14, a: 0, adr: 87, diff: 3, rating: 1.14 } ] } } },
