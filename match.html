@@ -124,7 +124,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<script src="js/data.js?v=8"></script>
+<script src="js/data.js?v=9"></script>
 <script>
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
     let lang = 'ru';
@@ -305,8 +305,8 @@
         const hasTeams = data.teams && data.teams.win && data.teams.loss;
         const team1Name = hasTeams ? data.teams.win.name : (data.winner || 'Team 1');
         const team2Name = hasTeams ? data.teams.loss.name : (data.loser || 'Team 2');
-        const team1Logo = isBo3 && id === 'match0' ? tf2Logo : fallbackSVG;
-        const team2Logo = isBo3 && id === 'match0' ? magicLogo : fallbackSVG;
+        const team1Logo = fallbackSVG;
+        const team2Logo = fallbackSVG;
 
         const score1 = data.score.split(':')[0];
         const score2 = data.score.split(':')[1];
@@ -323,7 +323,7 @@
                     <div class="hltv-box-title">Информация</div>
                     <div style="font-size:12px; color:#8b9bb0; line-height:1.6;">
                         <p>Формат: <b style="color:#fff;">Best of 3 (BO3)</b></p>
-                        <p>Турнир: ${data.title.includes('Матч #0') ? 'MPL Season 1' : 'MPL KICKOFF 2027'}</p>
+                        <p>Турнир: ${id === 'match0' ? 'MPL Season 1' : 'MPL KICKOFF 2027'}</p>
                         <p>Дата: ${data.date}</p>
                     </div>
                 </div>`;
@@ -414,11 +414,11 @@
             lossPlayers = data.map2.teams.loss.players;
         }
 
-        const team1Logo = isBo3 && data.title.includes('Матч #0') ? tf2Logo : fallbackSVG;
-        const team2Logo = isBo3 && data.title.includes('Матч #0') ? magicLogo : fallbackSVG;
+        const team1Logo = fallbackSVG;
+        const team2Logo = fallbackSVG;
 
-        const winTeamName = data.teams ? data.teams.win.name : (isBo3 ? 'Team Fortress 2' : (data.winner || 'Team 1'));
-        const lossTeamName = data.teams ? data.teams.loss.name : (isBo3 ? 'Team Magic' : (data.loser || 'Team 2'));
+        const winTeamName = data.teams ? data.teams.win.name : (data.winner || 'Team 1');
+        const lossTeamName = data.teams ? data.teams.loss.name : (data.loser || 'Team 2');
 
         const generateTable = (players, teamName, logo) => {
             const sorted = [...players].sort((a, b) => (b.rating || (b.k / b.d)) - (a.rating || (a.k / a.d)));
