@@ -110,7 +110,7 @@
     <div class="footer">MPL · Mega Professional League · <b>TERMINAL</b> · Май-Сентябрь 2026</div>
 </div>
 
-<script src="js/data.js?v=7"></script>
+<script src="js/data.js?v=8"></script>
 <script>
     function toggleTheme() { document.body.classList.toggle('light'); document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '◐'; }
     window.addEventListener('DOMContentLoaded', () => {
@@ -183,12 +183,15 @@
                 if (!team || !team.players) return;
                 const p = team.players.find(x => x.name === player.name);
                 if (p) {
-                    k += p.k || 0;
-                    d += p.d || 0;
+                    const kk = p.k || 0;
+                    const dd = p.d || 0;
+                    const rr = p.rating !== undefined ? p.rating : (dd ? kk / dd : 0);
+                    k += kk;
+                    d += dd;
                     a += p.a || 0;
                     adrSum += p.adr || 0;
                     diff += p.diff || 0;
-                    ratingSum += (p.rating || 0);
+                    ratingSum += rr;
                     matches++;
                 }
             });
