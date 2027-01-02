@@ -22,7 +22,6 @@ const playersData = [
     { name: 'baksyhanovvand...', matches: 4, k: 25, d: 75, a: 8, kd: 0.33, adr: 41, diff: -50, rating: 0.35, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199859714337/', teamId: 'team1' },
     { name: 'andrejlybisin3', matches: 1, k: 7, d: 12, a: 1, kd: 0.58, adr: 38, diff: -5, rating: -0.61, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561199859593609/', teamId: '' },
     { name: 'RUS_ENZO', matches: 1, k: 8, d: 16, a: 2, kd: 0.50, adr: 66, diff: -8, rating: -0.58, you: false, avatar: '', steam: 'https://steamcommunity.com/profiles/76561198650384820', teamId: 'team6' },
-    // Новые игроки (без статов)
     { name: 'One1daY', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team6' },
     { name: 'kolpoikot', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team5' },
     { name: 'FlixTry', matches: 0, k: 0, d: 0, a: 0, kd: 0, adr: 0, diff: 0, rating: 0, you: false, avatar: '', steam: '', teamId: 'team2' },
@@ -60,30 +59,39 @@ const matchData = {
     match3: { title: 'Матч #3', date: '17.05.2026', map: 'Mirage', score: '13:8', winner: 'Team 1', loser: 'Team 2', detail: 'Карта: Mirage', teams: { win: { name: 'Team 1 — WIN', players: [ { name: 'bomba69', k: 12, d: 7, a: 3, adr: 89, diff: 34, highlight: true }, { name: 'Gonduras228', k: 14, d: 10, a: 3, adr: 90, diff: 21 }, { name: 'wadsf', k: 17, d: 9, a: 6, adr: 114, diff: 51 }, { name: 'uxaxaxaxa', k: 13, d: 9, a: 1, adr: 74, diff: 7 } ] }, loss: { name: 'Team 2 — LOSS', players: [ { name: 'abdalbek', k: 15, d: 13, a: 5, adr: 112, diff: 17 }, { name: 'Adjiare Gudju', k: 13, d: 15, a: 3, adr: 89, diff: -8 }, { name: 'balchuqov_valera', k: 6, d: 14, a: 2, adr: 48, diff: -39 }, { name: 'baksyhanovvand...', k: 1, d: 14, a: 1, adr: 5, diff: -82, worst: true } ] } } },
     match4: { title: 'Матч #4', date: '17.05.2026', map: 'Mirage', score: '13:3', winner: 'Team 1', loser: 'Team 2', detail: 'Карта: Mirage', teams: { win: { name: 'Team 1 — WIN', players: [ { name: 'bomba69', k: 16, d: 12, a: 3, adr: 90, diff: 31, highlight: true }, { name: 'abdalbek', k: 16, d: 14, a: 1, adr: 73, diff: 1 }, { name: 'Adjiare Gudju', k: 11, d: 13, a: 5, adr: 71, diff: 8 }, { name: 'uxaxaxaxa', k: 11, d: 14, a: 2, adr: 46, diff: -22 } ] }, loss: { name: 'Team 2 — LOSS', players: [ { name: 'Gonduras228', k: 13, d: 14, a: 7, adr: 78, diff: 5 }, { name: 'balchuqov_valera', k: 9, d: 17, a: 3, adr: 49, diff: -40 }, { name: 'wadsf', k: 11, d: 15, a: 2, adr: 49, diff: -41 }, { name: 'baksyhanovvand...', k: 4, d: 17, a: 0, adr: 18, diff: -66, worst: true } ] } } },
     match5: { title: 'Матч #5', date: '01.09.2026', map: 'Mirage', score: '13:5', winner: 'Team 1', loser: 'Team 2', detail: 'Карта: Mirage', teams: { win: { name: 'Team 1 — WIN', players: [ { name: 'bomba69', k: 26, d: 11, a: 5, adr: 153, diff: 75, highlight: true }, { name: 'uxaxaxaxa', k: 23, d: 7, a: 2, adr: 127, diff: 66 }, { name: 'Gonduras228', k: 18, d: 13, a: 6, adr: 103, diff: 24 }, { name: 'AFKE', k: 11, d: 9, a: 3, adr: 67, diff: 7 } ] }, loss: { name: 'Team 2 — LOSS', players: [ { name: 'abdalbek', k: 11, d: 16, a: 2, adr: 58, diff: -33 }, { name: 'andrejlybisin3', k: 7, d: 12, a: 1, adr: 38, diff: -38 }, { name: 'RUS_ENZO', k: 8, d: 16, a: 2, adr: 66, diff: -28 }, { name: 'wadsf', k: 7, d: 17, a: 3, adr: 55, diff: -40 }, { name: 'Хомяк с авт', k: 6, d: 17, a: 6, adr: 56, diff: -35, worst: true } ] } } },
-    // НОВЫЙ СЫГРАННЫЙ МАТЧ — ЧФ1 (DEKO TEAM 13:9 Team 6, Cache)
     match6: {
-        title: 'ЧФ1 — Cache',
-        date: '02.01.2027',
-        map: 'Cache',
-        score: '13:9',
-        winner: 'DEKO TEAM',
-        loser: 'Team 6',
-        detail: 'BO1 · Cache',
+        title: 'ЧФ1 — Cache', date: '02.01.2027', map: 'Cache', score: '13:9',
+        winner: 'DEKO TEAM', loser: 'Team 6', detail: 'BO1 · Cache',
         teams: {
-            win: {
-                name: 'DEKO TEAM',
-                players: [
-                    { name: 'Gonduras228', k: 19, d: 10, a: 1, adr: 95.5, diff: 9, rating: 1.17, highlight: true },
-                    { name: 'Adjiare Gudju', k: 11, d: 12, a: 1, adr: 62.5, diff: -1, rating: 0.79 }
-                ]
-            },
-            loss: {
-                name: 'Team 6',
-                players: [
-                    { name: 'maksutka_42', k: 13, d: 15, a: 1, adr: 70.9, diff: -2, rating: 0.75 },
-                    { name: 'AFKE', k: 7, d: 15, a: 2, adr: 44.0, diff: -8, rating: 0.53, worst: true }
-                ]
-            }
+            win: { name: 'DEKO TEAM', players: [
+                { name: 'Gonduras228', k: 19, d: 10, a: 1, adr: 95.5, diff: 9, rating: 1.17, highlight: true },
+                { name: 'Adjiare Gudju', k: 11, d: 12, a: 1, adr: 62.5, diff: -1, rating: 0.79 }
+            ]},
+            loss: { name: 'Team 6', players: [
+                { name: 'maksutka_42', k: 13, d: 15, a: 1, adr: 70.9, diff: -2, rating: 0.75 },
+                { name: 'AFKE', k: 7, d: 15, a: 2, adr: 44.0, diff: -8, rating: 0.53, worst: true }
+            ]}
+        }
+    },
+    match7: {
+        title: 'ПФ1 — BO3', date: '02.01.2027', map: 'de_anubis + de_ancient', score: '2:0',
+        winner: 'DEKO TEAM', loser: 'QCOLD TEAM', detail: 'BO3 · 2 карты',
+        map1: { name: 'de_anubis', score: '13:7', teams: { win: { name: 'DEKO TEAM', players: [ { name: 'Gonduras228', k: 17, d: 12, a: 3, adr: 93, diff: 5, rating: 1.30, highlight: true }, { name: 'Adjiare Gudju', k: 15, d: 8, a: 3, adr: 86, diff: 7, rating: 1.37 } ] }, loss: { name: 'QCOLD TEAM', players: [ { name: 'bomba69', k: 17, d: 14, a: 0, adr: 86, diff: 3, rating: 1.25 }, { name: 'baksyhanovvand...', k: 2, d: 19, a: 3, adr: 36, diff: -16, rating: 0.06, worst: true } ] } } },
+        map2: { name: 'de_ancient', score: '13:3', teams: { win: { name: 'DEKO TEAM', players: [ { name: 'Gonduras228', k: 14, d: 6, a: 2, adr: 109, diff: 8, rating: 1.60, highlight: true }, { name: 'Adjiare Gudju', k: 10, d: 6, a: 1, adr: 61, diff: 4, rating: 1.21 } ] }, loss: { name: 'QCOLD TEAM', players: [ { name: 'bomba69', k: 7, d: 14, a: 0, adr: 72, diff: -7, rating: 0.52 }, { name: 'baksyhanovvand...', k: 4, d: 12, a: 0, adr: 25, diff: -8, rating: 0.24, worst: true } ] } } },
+        total: { teams: { win: { name: 'DEKO TEAM — ОБЩАЯ', players: [ { name: 'Gonduras228', k: 31, d: 18, a: 5, adr: 101, diff: 13, rating: 1.45, highlight: true }, { name: 'Adjiare Gudju', k: 25, d: 14, a: 4, adr: 73.5, diff: 11, rating: 1.29 } ] }, loss: { name: 'QCOLD TEAM — ОБЩАЯ', players: [ { name: 'bomba69', k: 24, d: 28, a: 0, adr: 79, diff: -4, rating: 0.88 }, { name: 'baksyhanovvand...', k: 6, d: 31, a: 3, adr: 30.5, diff: -24, rating: 0.15, worst: true } ] } } }
+    },
+    match8: {
+        title: 'ЧФ2 — de_mirage', date: '02.01.2027', map: 'de_mirage', score: '13:5',
+        winner: 'BRAZZERS', loser: 'Tier 1 team', detail: 'BO1 · de_mirage',
+        teams: {
+            win: { name: 'BRAZZERS', players: [
+                { name: 'uxaxaxaxa', k: 16, d: 6, a: 2, adr: 87.7, diff: 10, rating: 1.29, highlight: true },
+                { name: 'FlixTry', k: 14, d: 11, a: 6, adr: 91.5, diff: 3, rating: 0.97 }
+            ]},
+            loss: { name: 'Tier 1 team', players: [
+                { name: 'BRon4ick_(BR4)', k: 9, d: 15, a: 0, adr: 55.0, diff: -6, rating: 0.55 },
+                { name: 'kolpoikot', k: 7, d: 16, a: 2, adr: 50.4, diff: -9, rating: 0.42, worst: true }
+            ]}
         }
     }
 };
@@ -119,5 +127,7 @@ function saveAvatar(playerName, dataUrl) {
 const newsData = [
     { id: "news-1", title: "MPL KICKOFF 2027 — даты объявлены", date: "2026-12-20", author: "admin", tags: ["турнир", "анонс"], excerpt: "Первый турнир 2027 года пройдёт 2–3 января. Формат — 6 команд по 2 игрока.", fullText: `<p>Первый турнир 2027 года <b>MPL KICKOFF 2027</b> официально назначен на <b>2–3 января</b>.</p><p>Формат: 6 команд по 2 игрока, сетка Single Elimination с bye. Все матчи — онлайн.</p><p>Окончательное составление пар — <b>1 января 2027</b>.</p>`, link: "tournament.html?id=mpl-kickoff-2027" },
     { id: "news-2", title: "Новые команды: QCOLD TEAM, BRAZZERS, BIG, DEKO TEAM, Tier 1 team", date: "2026-12-22", author: "admin", tags: ["составы", "команды"], excerpt: "Обновлены составы: FlixTry в BRAZZERS, kolpoikot и BRon4ick_(BR4) в Tier 1 team, maksutka_42 и AFKE в Team 6.", fullText: `<p>Обновлены составы команд перед MPL KICKOFF 2027:</p><ul><li><b>QCOLD TEAM:</b> bomba69 + baksyhanovvand...</li><li><b>BRAZZERS:</b> uxaxaxaxa + FlixTry (запас — balchuqov_valera)</li><li><b>BIG:</b> Хомяк с авт + abdalbek</li><li><b>DEKO TEAM:</b> Gonduras228 + Adjiare Gudju</li><li><b>Tier 1 team:</b> kolpoikot + BRon4ick_(BR4) (запас — wadsf)</li><li><b>Team 6:</b> maksutka_42 + AFKE (запас — RUS_ENZO, One1daY)</li></ul>`, link: "players.html" },
-    { id: "news-3", title: "ЧФ1: DEKO TEAM 13:9 Team 6 (Cache)", date: "2027-01-02", author: "admin", tags: ["результат", "турнир"], excerpt: "DEKO TEAM обыграла Team 6 на Cache 13:9 в BO1. Gonduras228 — MVP матча (19-10, ADR 95.5, Rating 1.17).", fullText: `<p><b>DEKO TEAM</b> обыграла <b>Team 6</b> на карте <b>Cache</b> со счётом <b>13:9</b> (BO1, ЧФ1).</p><p>MVP матча — <b>Gonduras228</b> (19-10, ADR 95.5, Rating 1.17).</p><p>DEKO TEAM проходит в ПФ1 и встретится с <b>QCOLD TEAM</b>.</p>`, link: "match.html?id=match6" }
+    { id: "news-3", title: "ЧФ1: DEKO TEAM 13:9 Team 6 (Cache)", date: "2027-01-02", author: "admin", tags: ["результат", "турнир"], excerpt: "DEKO TEAM обыграла Team 6 на Cache 13:9 в BO1. Gonduras228 — MVP матча (19-10, ADR 95.5, Rating 1.17).", fullText: `<p><b>DEKO TEAM</b> обыграла <b>Team 6</b> на карте <b>Cache</b> со счётом <b>13:9</b> (BO1, ЧФ1).</p><p>MVP матча — <b>Gonduras228</b> (19-10, ADR 95.5, Rating 1.17).</p><p>DEKO TEAM проходит в ПФ1 и встретится с <b>QCOLD TEAM</b>.</p>`, link: "match.html?id=match6" },
+    { id: "news-4", title: "ПФ1: DEKO TEAM 2:0 QCOLD TEAM (de_anubis, de_ancient)", date: "2027-01-02", author: "admin", tags: ["результат", "турнир"], excerpt: "DEKO TEAM обыграла QCOLD TEAM в BO3: de_anubis 13:7, de_ancient 13:3. Gonduras228 и Adjiare Gudju — ключевые игроки.", fullText: `<p><b>DEKO TEAM</b> обыграла <b>QCOLD TEAM</b> со счётом <b>2:0</b> (BO3, ПФ1):</p><ul><li>de_anubis: <b>13:7</b></li><li>de_ancient: <b>13:3</b></li></ul><p>DEKO TEAM выходит в Гранд-финал.</p>`, link: "match.html?id=match7" },
+    { id: "news-5", title: "ЧФ2: BRAZZERS 13:5 Tier 1 team (de_mirage)", date: "2027-01-02", author: "admin", tags: ["результат", "турнир"], excerpt: "BRAZZERS разгромила Tier 1 team на de_mirage 13:5. uxaxaxaxa — MVP (16-6, ADR 87.7, Rating 1.29).", fullText: `<p><b>BRAZZERS</b> обыграла <b>Tier 1 team</b> на <b>de_mirage</b> со счётом <b>13:5</b> (BO1, ЧФ2).</p><p>MVP — <b>uxaxaxaxa</b> (16-6, ADR 87.7, Rating 1.29).</p><p>BRAZZERS проходит в ПФ2 и встретится с <b>BIG</b>.</p>`, link: "match.html?id=match8" }
 ];
