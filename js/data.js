@@ -1,4 +1,4 @@
-\// ===== КОМАНДЫ =====
+// ===== КОМАНДЫ =====
 const teamsData = [
     { id: "team1", name: "QCOLD TEAM", shortName: "QC", players: ["bomba69", "baksyhanovvand..."], reserve: [], points: 1000, description: "Новый состав на MPL KICKOFF 2027. Опытный лидер + молодой напарник." },
     { id: "team2", name: "BRAZZERS", shortName: "BR", players: ["uxaxaxaxa", "FlixTry"], reserve: ["balchuqov_valera"], points: 1000, description: "BRAZZERS — приехали ебать валерку." },
